@@ -32,9 +32,17 @@ export const demoUrl = (d: Demo) => d.url ?? `${PAGES}/${d.repo}/#acceso`;
 
 const TODAS_DEMOS: Demo[] = [
   { id: 'mostrador', nombre: 'Comercios de mostrador', modelo: 'Vendés al consumidor final, en el mostrador o con autoservicio',
-    ejemplos: 'Almacén, kiosco, autoservicio, verdulería, bazar, ferretería, indumentaria',
+    ejemplos: 'Almacén, kiosco, autoservicio, verdulería, ferretería, librería',
     puntos: ['Venta rápida con lector y balanza', 'Caja, cierres y libreta de clientes', 'Stock, precios y etiquetas de góndola'],
     repo: 'VB-Demo-mostrador', estado: 'lista', acceso: 'Usuario ADMIN · PIN 1234', destacado: 'Factura ARCA, balanza y lector en la misma caja' },
+  { id: 'moda', nombre: 'Ropa y accesorios', modelo: 'Vendés en el local, por Instagram y TikTok, y en tu tienda online',
+    ejemplos: 'Indumentaria, accesorios, relojería, calzado, bijouterie, marroquinería',
+    puntos: ['Tienda online con checkout: Mercado Pago, transferencia con descuento y envíos por código postal', 'Variantes por talle y color, stock del local y online en un solo lugar', 'Videos de TikTok con código, Club de clientes y precio por mayor'],
+    repo: 'Accesoriosparaellos', estado: 'lista', url: 'https://raveholding.github.io/Accesoriosparaellos/', acceso: 'Abre la tienda · equipo: «Acceso del equipo», ADMIN · PIN 1234', destacado: 'Nuevo: tienda online que cobra sola y el pedido entra al sistema' },
+  { id: 'bazar', nombre: 'Bazar, hogar y temporada', modelo: 'Vendés artículos para la casa, electro y temporada, en el local y online',
+    ejemplos: 'Bazar, artículos de cocina, electro, regalería, cotillón, deco y temporada',
+    puntos: ['Tienda online con checkout y cuenta regresiva de temporada', 'Combos y 2x1 automáticos, precio por mayor y cupones', 'Pedidos online, envíos y retiro con el mismo stock del local'],
+    repo: 'BazarsaltaDemo', estado: 'lista', url: 'https://raveholding.github.io/BazarsaltaDemo/', acceso: 'Abre la tienda · equipo: «Acceso del equipo», ADMIN · PIN 1234', destacado: 'Nuevo: catálogo de temporada con Mercado Pago y transferencia' },
   { id: 'mayorista', nombre: 'Mayoristas', modelo: 'Vendés por mayor a comercios y también al público, desde el mismo mostrador',
     ejemplos: 'Mayorista de bebidas, almacén mayorista, golosinería, licorería y limpieza por mayor',
     puntos: ['Precio por display, fardo y pallet según la cantidad', 'Consumidor final o comercio con CUIT, crédito y plazo', 'Caja, cierres, stock y cuenta corriente de cada cliente'],
@@ -166,6 +174,8 @@ export type Rubro = { id: string; nombre: string; hoy: string[]; con: string[]; 
 export const RUBROS: Rubro[] = [
   { id: 'comercios', nombre: 'Comercios', hoy: ['Precios desactualizados en la góndola', 'Fiados anotados en un cuaderno', 'No sabés cuánto ganaste en el día'],
     con: ['Precios y etiquetas al día en un paso', 'Cuenta corriente con aviso por WhatsApp', 'Resumen de ventas y ganancia al cerrar la caja'] },
+  { id: 'tiendas', nombre: 'Ropa, accesorios y bazar', hoy: ['Ventas por Instagram y WhatsApp que se pierden en el chat', 'El stock del local y el de la web no coinciden', 'Cobrar y coordinar cada envío a mano, uno por uno'],
+    con: ['Tienda online que cobra sola: Mercado Pago o transferencia', 'Un solo stock para el local, la web y las redes', 'Envío cotizado por código postal y el pedido directo al sistema'], desde: 'crecer' },
   { id: 'mayoristas', nombre: 'Mayoristas y distribuidoras', hoy: ['Pedidos por WhatsApp que se pierden', 'Remitos a mano y errores al armar', 'Deudas de clientes difíciles de seguir'],
     con: ['Preventa con el celular y pedidos ordenados', 'Armado, remito y factura en el mismo circuito', 'Saldos y cobranzas al día por cliente'] },
   { id: 'gastronomia', nombre: 'Gastronomía', hoy: ['Comandas en papel que se traspapelan', 'Mesas que no cierran con la caja', 'Insumos que se terminan sin aviso'],
