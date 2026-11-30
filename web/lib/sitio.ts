@@ -47,6 +47,10 @@ const TODAS_DEMOS: Demo[] = [
     ejemplos: 'Mayorista de bebidas, almacén mayorista, golosinería, licorería y limpieza por mayor',
     puntos: ['Precio por display, fardo y pallet según la cantidad', 'Consumidor final o comercio con CUIT, crédito y plazo', 'Caja, cierres, stock y cuenta corriente de cada cliente'],
     repo: 'VB-Demo-Mayorista', estado: 'lista', acceso: 'Usuario ADMIN · PIN 1234', destacado: 'Precio por cantidad automático y cuenta corriente' },
+  { id: 'carniceria', nombre: 'Carnicerías, pollerías y pescaderías', modelo: 'Vendés por kilo al público y por mayor a parrillas, rotiserías y restaurantes',
+    ejemplos: 'Carnicería, pollería, pescadería, granja, fiambrería y frigorífico de barrio',
+    puntos: ['Balanza Systel o Kretz que pasa el peso sola y etiquetas con PLU', 'Precio por kilo según la cantidad: desde 5 kg, caja y bulto', 'Cuenta corriente con límite, stock en kilos y tienda online por peso'],
+    repo: 'SVB-Carniceria.Balanzas', estado: 'lista', acceso: 'Usuario ADMIN · PIN 1234', destacado: 'Nuevo: la balanza se conecta sola y el peso entra al ticket' },
   { id: 'distribuidora', nombre: 'Distribuidores', modelo: 'Tomás pedidos, los armás en el depósito y los repartís',
     ejemplos: 'Distribuidoras de bebidas, alimentos, limpieza, golosinas o materiales',
     puntos: ['Preventa con el celular y hoja de ruta', 'Pedidos, armado y remitos', 'Stock por depósito y cobranza'],
@@ -156,7 +160,7 @@ export const ELECCION = [
 // (cuenta como 1 módulo extra), así que arrancan en Crecer: Base no se ofrece y los planes lo dicen.
 export type RubroPlan = { id: string; txt: string; det: string; paquete?: string; incluye?: string };
 export const RUBRO_PLAN: RubroPlan[] = [
-  { id: 'comercio', txt: 'Comercio', det: 'Almacén, kiosco, despensa, tienda' },
+  { id: 'comercio', txt: 'Comercio', det: 'Almacén, kiosco, despensa, tienda, carnicería, pescadería' },
   { id: 'mayorista', txt: 'Mayorista o distribuidora', det: 'Venta por mayor, preventa y reparto' },
   { id: 'gastronomia', txt: 'Gastronomía', det: 'Restaurante, bar, pizzería, cafetería', paquete: 'Gastronomía', incluye: 'mesas, comandas a cocina y barra, y stock por receta' },
   { id: 'taller', txt: 'Taller', det: 'Mecánica, service, electrónica', paquete: 'Taller integral', incluye: 'órdenes de trabajo, presupuestos por WhatsApp e historial por patente o equipo' },
