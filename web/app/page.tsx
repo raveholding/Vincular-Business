@@ -13,6 +13,7 @@ const NAV = [
   { href: '#planes', txt: 'Planes' },
   { href: '#nosotros', txt: 'Cómo trabajamos' },
   { href: '#preguntas', txt: 'Preguntas' },
+  { href: '/gratis', txt: 'POS gratis' },
 ];
 
 function Encabezado({ n, etq, children, sub }: { n: string; etq: string; children: React.ReactNode; sub?: string }) {
@@ -121,6 +122,7 @@ export default function Inicio() {
               ))}
             </div>
             <p className="aclara">Datos de ejemplo: no emiten facturas reales ni se conectan con bancos ni ARCA.</p>
+            <a className="gratis-cta" href="/gratis"><span><b>¿Recién empezás?</b> Usá nuestro punto de venta gratis en el navegador: vendé, controlá stock y caja.</span><span className="btn btn-sec btn-chico">Usarlo gratis<Icono n="arrow" /></span></a>
           </div>
         </section>
 

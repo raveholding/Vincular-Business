@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VB Punto de Venta · Edición gratuita</title>
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='24' fill='%23000'/%3E%3Cg transform='translate(16.4 23) scale(.62)'%3E%3Cpath d='M8 20 L38 80 L68 20' fill='none' stroke='%23fff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg fill='none' stroke='%23FF7A1A' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M82 18a22 22 0 0 1 0 26'/%3E%3Cpath d='M97 7a40 40 0 0 1 0 48'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f4f1;--s1:#fff;--s2:#efefea;--ln:rgba(16,17,19,.12);--tx:#111214;--mut:#5b616c;--or:#ff7a1a;--ortx:#b8430a;--ors:rgba(255,122,26,.12);--ok:#15803d;--oks:rgba(21,128,61,.1);--no:#b42318;--nos:rgba(180,35,24,.09);--wa:#f59e0b;--was:rgba(245,158,11,.14);--r:14px;--sh:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.06)}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%}
+body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--ortx)}
+#app{display:flex;min-height:100vh}
+#side{width:220px;flex:none;background:#0b0b0c;color:#e9eaec;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+#side .brand{display:flex;gap:.6rem;align-items:center;padding:1rem .9rem .8rem;border-bottom:1px solid rgba(255,255,255,.08)}
+#side .brand svg{width:34px;height:34px;flex:none}
+#side .brand b{display:block;font-size:.98rem;line-height:1.15}#side .brand small{color:#9aa1ab;font-size:.74rem}
+#nav{flex:1;overflow:auto;padding:.5rem}
+#nav button{display:flex;gap:.65rem;align-items:center;width:100%;text-align:left;background:none;border:0;color:#cfd3d8;padding:.62rem .7rem;border-radius:10px;cursor:pointer;font-size:.95rem}
+#nav button:hover{background:rgba(255,255,255,.06)}#nav button.on{background:rgba(255,122,26,.16);color:#fff}
+#nav button .i{width:1.3rem;text-align:center}
+#nav .up{margin-top:.6rem;border:1px dashed rgba(255,122,26,.55);color:#ffb37a}
+#side .foot{padding:.75rem .9rem;font-size:.72rem;color:#8d949e;border-top:1px solid rgba(255,255,255,.08)}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+#bar{display:flex;align-items:center;gap:.6rem;padding:.7rem 1.1rem;background:var(--s1);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
+#bar h1{font-size:1.1rem;margin:0;flex:1}
+#banners{padding:0 1.1rem}
+.bn{display:flex;gap:.7rem;align-items:center;margin-top:.8rem;padding:.65rem .85rem;border-radius:12px;font-size:.9rem;border:1px solid}
+.bn.wa{background:var(--was);border-color:rgba(245,158,11,.45)}.bn.no{background:var(--nos);border-color:rgba(180,35,24,.35)}.bn.up{background:var(--ors);border-color:rgba(255,122,26,.4)}
+.bn span{flex:1}
+#view{padding:1.1rem;flex:1}
+.free{font-size:.72rem;padding:.18rem .5rem;border-radius:99px;background:var(--ors);color:var(--ortx);font-weight:700;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:1px solid var(--ln);background:var(--s1);padding:.55rem .95rem;border-radius:10px;cursor:pointer;font-weight:600;text-decoration:none;color:var(--tx);white-space:nowrap}
+.btn:hover{border-color:rgba(16,17,19,.3)}.btn.pr{background:var(--or);border-color:var(--or);color:#fff}.btn.pr:hover{filter:brightness(.95)}
+.btn.dk{background:#111214;border-color:#111214;color:#fff}.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}.btn.dg{color:var(--no);border-color:rgba(180,35,24,.35)}
+.btn.sm{padding:.35rem .65rem;font-size:.86rem;border-radius:8px}.btn.lg{padding:.85rem 1.2rem;font-size:1.05rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:1rem;box-shadow:var(--sh)}
+.card h3{margin:0 0 .6rem;font-size:1.02rem}
+.grid{display:grid;gap:1rem}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kpi small{color:var(--mut);display:block;font-size:.8rem}.kpi b{font-size:1.45rem}
+.mut{color:var(--mut)}.sm{font-size:.86rem}.ok-t{color:var(--ok)}.no-t{color:var(--no)}.r{text-align:right}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.sp{flex:1}
+label.f{display:block;margin:.55rem 0}label.f>span{display:block;font-size:.83rem;color:var(--mut);margin-bottom:.22rem}
+input.in,select.in,textarea.in{width:100%;padding:.58rem .7rem;border:1px solid var(--ln);border-radius:10px;background:var(--s1)}
+input.in:focus,select.in:focus,textarea.in:focus{outline:2px solid rgba(255,122,26,.45);border-color:var(--or)}
+table.t{width:100%;border-collapse:collapse;font-size:.92rem}table.t th{font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;color:var(--mut);text-align:left;font-weight:600}
+table.t th,table.t td{padding:.5rem .45rem;border-bottom:1px solid var(--ln);vertical-align:middle}
+table.t tr.off td{opacity:.5;text-decoration:line-through}
+.tag{display:inline-block;font-size:.74rem;padding:.1rem .45rem;border-radius:99px;background:var(--s2);color:var(--mut)}.tag.no{background:var(--nos);color:var(--no)}.tag.ok{background:var(--oks);color:var(--ok)}.tag.wa{background:var(--was);color:#92400e}
+.empty{padding:1.6rem;text-align:center;color:var(--mut)}
+/* vender */
+.pos{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:1rem;align-items:start}
+.cats{display:flex;gap:.4rem;flex-wrap:wrap;margin:.7rem 0}
+.cats button{border:1px solid var(--ln);background:var(--s1);border-radius:99px;padding:.32rem .8rem;cursor:pointer;font-size:.88rem}.cats button.on{background:#111214;color:#fff;border-color:#111214}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
+.pb{border:1px solid var(--ln);background:var(--s1);border-radius:12px;padding:.7rem;text-align:left;cursor:pointer;min-height:86px;display:flex;flex-direction:column;gap:.25rem}
+.pb:hover{border-color:var(--or)}.pb b{font-size:.92rem;line-height:1.2}.pb .p{font-weight:700;color:var(--ortx)}.pb .s{font-size:.75rem;color:var(--mut)}.pb.sin{opacity:.6}
+.cart{position:sticky;top:76px}
+.fbar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.4rem;margin-bottom:.9rem}
+.fk{min-height:54px;min-width:0;border:1px solid var(--ln);background:var(--s1);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;cursor:pointer;line-height:1.1;padding:.25rem;text-align:center}
+.fk:hover{border-color:var(--or)}.fk b{font-size:.76rem;overflow-wrap:anywhere}.fk small{font-size:.72rem;color:var(--mut);font-weight:800}
+.fk.on{background:var(--ors);border-color:var(--or);color:var(--ortx)}.fk.go{background:var(--ok);border-color:var(--ok);color:#fff}.fk.go small{color:#fff}
+.ci.sel{background:var(--ors);border-radius:8px;box-shadow:-6px 0 0 var(--ors),6px 0 0 var(--ors)}.ci .nm{cursor:pointer}
+kbd{display:inline-block;border:1px solid var(--ln);border-bottom-width:2px;border-radius:5px;padding:0 .35rem;font:700 .78rem system-ui;background:var(--s1)}
+@media (max-width:1100px){.fbar{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.ci{display:grid;grid-template-columns:1fr auto;gap:.2rem .6rem;padding:.55rem 0;border-bottom:1px solid var(--ln)}
+.ci .q{display:flex;align-items:center;gap:.3rem}.ci .q button{width:30px;height:30px;border-radius:8px;border:1px solid var(--ln);background:var(--s1);cursor:pointer;font-weight:700}
+.ci .q input{width:64px;text-align:center;padding:.3rem;border:1px solid var(--ln);border-radius:8px}
+.tot{font-size:1.7rem;font-weight:800}
+.pays{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.6rem 0}
+.pays button{padding:.6rem;border-radius:10px;border:1px solid var(--ln);background:var(--s1);cursor:pointer;font-weight:600}.pays button.on{border-color:var(--or);background:var(--ors);color:var(--ortx)}
+/* modal */
+#ov{position:fixed;inset:0;background:rgba(10,11,13,.55);display:none;align-items:center;justify-content:center;z-index:80;padding:1rem}
+#ov.on{display:flex}
+#md{background:var(--s1);border-radius:16px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:1.2rem;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#md h2{margin:0 0 .7rem;font-size:1.2rem}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111214;color:#fff;padding:.65rem 1rem;border-radius:12px;font-size:.92rem;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+/* upsell */
+.upc{background:linear-gradient(135deg,#0b0b0c,#22170f);color:#f3f5f8;border:0}
+.upc h3{color:#fff}.upc .mut{color:#b9c0ca}.upc ul{margin:.4rem 0 .8rem;padding-left:1.1rem}.upc li{margin:.18rem 0}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}
+.plan{border:1px solid var(--ln);border-radius:14px;padding:.9rem;background:var(--s1)}.plan.hl{border:2px solid var(--or)}
+.plan h4{margin:0 0 .2rem}.plan ul{padding-left:1.1rem;margin:.5rem 0;font-size:.9rem}
+.help h2{font-size:1.1rem;margin:1.3rem 0 .4rem}.help h2:first-child{margin-top:0}.help ol,.help ul{padding-left:1.2rem}.help li{margin:.25rem 0}
+.lock{position:fixed;inset:0;background:#0b0b0c;color:#fff;display:flex;align-items:center;justify-content:center;z-index:70;padding:1rem}
+.lock .box{width:100%;max-width:340px;text-align:center}
+.wz{max-width:640px;margin:2rem auto}
+@media (max-width:900px){.pos{grid-template-columns:1fr}.cart{position:static}}
+@media (max-width:760px){.fbar{display:none}#app{flex-direction:column}#side{width:auto;height:auto;position:fixed;bottom:0;left:0;right:0;top:auto;z-index:20;flex-direction:row}
+ #side .brand,#side .foot{display:none}#nav{display:flex;overflow-x:auto;padding:.3rem;gap:.15rem}#nav button{flex-direction:column;gap:.1rem;font-size:.68rem;padding:.4rem .5rem;min-width:62px;align-items:center;text-align:center}#nav .up{margin-top:0}
+ main{padding-bottom:72px}#view{padding:.8rem}#banners{padding:0 .8rem}#bar{padding:.6rem .8rem}}
+@media print{body>*{display:none!important}}
+</style>
+</head>
+<body>
+<div id="app" hidden>
+ <aside id="side">
+  <div class="brand"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#000" stroke="#333"/><g transform="translate(16.4 23) scale(.62)"><path d="M8 20 L38 80 L68 20" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#FF7A1A" stroke-width="8" stroke-linecap="round"><path d="M82 18a22 22 0 0 1 0 26"/><path d="M97 7a40 40 0 0 1 0 48"/></g></g></svg><div><b>VB Punto de Venta</b><small>Edición gratuita</small></div></div>
+  <nav id="nav"></nav>
+  <div class="foot">Tus datos se guardan sólo en esta computadora.<br>Hacé copias de seguridad seguido.</div>
+ </aside>
+ <main>
+  <div id="bar"><h1 id="ttl">Inicio</h1><span class="free">GRATIS</span><button class="btn sm" id="bkBtn" title="Guardar una copia de seguridad">💾 Copia</button><button class="btn sm" id="lockBtn" title="Bloquear" hidden>🔒</button></div>
+  <div id="banners"></div>
+  <div id="view"></div>
+ </main>
+</div>
+<div id="ov"><div id="md" role="dialog" aria-modal="true"></div></div>
+<div id="toast"></div>
+<input type="file" id="fileIn" hidden>
+<script>
+'use strict';
+/* =====================================================================
+   VB Punto de Venta · Edición gratuita
+   Vincular Business — vincularbusiness.com.ar
+   Funciona sin internet. Todos los datos quedan en ESTA computadora
+   (IndexedDB del navegador). No se envía nada a ningún servidor.
+   ===================================================================== */
+/* WEB = se usa desde el navegador (vincularbusiness.com.ar/gratis). Instalado = se abre desde file:// con el acceso directo. */
+const WEB=location.protocol!=='file:';
+const INSTALA=['Visita a tu negocio e instalación como programa en tu computadora','Carga de tus productos y precios desde la lista que nos pases','Impresora de tickets y lector de códigos configurados','Capacitación en el local: vender, caja, cierre y copias de seguridad','Copias de seguridad explicadas y la primera hecha con vos','Consultas por WhatsApp durante 30 días'];
+const APP={name:'VB Punto de Venta',ed:'Edición gratuita',ver:'1.1.0',web:'https://vincularbusiness.com.ar',wa:'5493874484132'};
+const DB='vb-puntodeventa',KEY='state';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const now=()=>Date.now();
+const NF=new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',minimumFractionDigits:2,maximumFractionDigits:2});
+const $m=c=>NF.format((c||0)/100);
+const QF=new Intl.NumberFormat('es-AR',{maximumFractionDigits:3});
+const $q=n=>QF.format(n||0);
+function pM(v){v=String(v==null?'':v).replace(/[$\s]/g,'');if(!v)return 0;if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');else if((v.match(/\./g)||[]).length>1)v=v.replace(/\./g,'');const n=parseFloat(v);return isFinite(n)?Math.round(n*100):NaN;}
+function pQ(v){v=String(v==null?'':v).trim().replace(',','.');const n=parseFloat(v);return isFinite(n)?n:NaN;}
+const mIn=c=>c?String((c/100).toFixed(2)).replace('.',','):'';
+const d0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime();};
+const fD=t=>new Date(t).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
+const fT=t=>new Date(t).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
+const fDT=t=>fD(t)+' '+fT(t);
+const PAYS=[['ef','Efectivo'],['deb','Débito'],['cre','Crédito'],['tr','Transferencia / QR']];
+const payN=k=>(PAYS.find(p=>p[0]===k)||[k,k])[1];
+
+/* ---------- datos ---------- */
+const DEF=()=>({v:1,created:now(),setup:{done:false},biz:{name:'',addr:'',phone:'',cuit:'',msg:'¡Gracias por tu compra!',w:80,ticket:true},
+ pin:'',cats:['General'],products:[],sales:[],caja:{open:null},cierres:[],seq:{sale:0,caja:0},backup:{last:0,mark:0},changes:0,upsell:{snooze:0},log:[]});
+let S=DEF();
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function load(){try{const db=await idb();return await new Promise(res=>{const q=db.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null);});}catch(e){return null;}}
+let svT,svOk=true;
+function save(chg){if(chg!==false)S.changes=(S.changes||0)+1;clearTimeout(svT);svT=setTimeout(async()=>{/* se guarda al instante: el programa se puede cerrar en cualquier momento */try{const db=await idb();await new Promise((res,rej)=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(JSON.parse(JSON.stringify(S)),KEY);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});svOk=true;}catch(e){svOk=false;toast('⚠ No se pudo guardar. Hacé una copia de seguridad ya.');}banners();},0);}
+function fix(st){const d=DEF();for(const k in d)if(st[k]===undefined)st[k]=d[k];for(const k in d.biz)if(st.biz[k]===undefined)st.biz[k]=d.biz[k];return st;}
+function lg(t){S.log.unshift({ts:now(),t});if(S.log.length>300)S.log.length=300;}
+
+/* ---------- ui base ---------- */
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600);}
+function modal(html,onOpen){$('#md').innerHTML=html;$('#ov').classList.add('on');const f=$('#md').querySelector('[autofocus]');if(f)setTimeout(()=>f.focus(),30);if(onOpen)onOpen($('#md'));}
+function close(){$('#ov').classList.remove('on');$('#md').innerHTML='';}
+$('#ov').addEventListener('mousedown',e=>{if(e.target.id==='ov'&&!$('#md [data-fixed]'))close();});
+function ask(title,msg,ok,okTxt,danger){modal(`<h2>${esc(title)}</h2><p>${msg}</p><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn ${danger?'dg':'pr'}" data-ok autofocus>${esc(okTxt||'Aceptar')}</button></div>`,m=>{m.querySelector('[data-x]').onclick=close;m.querySelector('[data-ok]').onclick=()=>{close();ok();};});}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on')&&!$('#md [data-fixed]'))close();});
+
+const NAV=[['inicio','🏠','Inicio'],['vender','🛒','Vender'],['productos','📦','Productos'],['caja','💵','Caja'],['ventas','🧾','Ventas'],['reportes','📊','Reportes'],['config','⚙️','Configuración'],['ayuda','❓','Ayuda'],['mejorar','🚀','Mejorá tu sistema']];
+let cur='inicio';
+function nav(){$('#nav').innerHTML=NAV.map(n=>`<button data-go="${n[0]}" class="${n[0]===cur?'on':''} ${n[0]==='mejorar'?'up':''}"><span class="i">${n[1]}</span><span>${n[2]}</span></button>`).join('');}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
+function go(v){cur=v;nav();$('#ttl').textContent=(NAV.find(n=>n[0]===v)||[,,''])[2];banners();(V[v]||V.inicio)();window.scrollTo(0,0);}
+
+/* ---------- avisos (copias de seguridad, responsabilidad, mejora) ---------- */
+function bkState(){const days=S.backup.last?Math.floor((now()-S.backup.last)/864e5):null;const pend=(S.changes||0)-(S.backup.mark||0);return{days,pend};}
+function banners(){if(!S.setup.done)return;const b=[],k=bkState();
+ if(!svOk)b.push(`<div class="bn no"><span>⚠ <b>No se pudo guardar el último cambio.</b> Guardá una copia de seguridad ahora y no cierres el programa.</span><button class="btn sm dk" data-bk>💾 Guardar copia</button></div>`);
+ if(k.pend>0&&(k.days===null?(S.products.length>0||S.sales.length>0):k.days>=3)){
+  const urg=k.days===null?S.sales.length>=1:k.days>=7;
+  b.push(`<div class="bn ${urg?'no':'wa'}"><span>💾 <b>${k.days===null?'Todavía no hiciste ninguna copia de seguridad.':'Tu última copia de seguridad es de hace '+k.days+' días.'}</b> Tus datos están sólo en esta computadora: si se rompe, se formatea o se pierde, se pierden. Guardá una copia en un pendrive o en tu correo.</span><button class="btn sm ${urg?'dk':''}" data-bk>Guardar copia ahora</button></div>`);}
+ if(WEB&&cur==='inicio')b.push(`<div class="bn wa"><span>🌐 <b>Estás usando la versión en el navegador.</b> Los datos quedan guardados en este navegador: si borrás el historial o cambiás de computadora, se pierden. Hacé copias seguido, o <b>pedí que te lo instalemos</b> como programa en tu computadora.</span><button class="btn sm pr" data-go2="mejorar">Que me lo instalen</button></div>`);
+ if(cur==='inicio'&&S.sales.length>=20&&now()>(S.upsell.snooze||0))b.push(`<div class="bn up"><span>🚀 <b>¿Tu negocio está creciendo?</b> Con el Sistema VB completo tenés nube (copias automáticas), varias cajas, tienda online, clientes y mucho más.</span><button class="btn sm pr" data-go2="mejorar">Ver opciones</button><button class="btn sm" data-snz title="Ocultar por 15 días">✕</button></div>`);
+ $('#banners').innerHTML=b.join('');}
+$('#banners').addEventListener('click',e=>{if(e.target.closest('[data-bk]'))backup();const g=e.target.closest('[data-go2]');if(g)go(g.dataset.go2);if(e.target.closest('[data-snz]')){S.upsell.snooze=now()+15*864e5;save(false);banners();}});
+$('#bkBtn').onclick=()=>backup();
+
+/* ---------- copias de seguridad ---------- */
+function dl(name,data,type){const b=new Blob([data],{type:type||'application/octet-stream'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);}
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+'-'+p(d.getMinutes());}
+function slug(s){return String(s||'negocio').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'negocio';}
+function backup(){S.backup.last=now();S.backup.mark=S.changes||0;const data={app:'vb-puntodeventa',ver:APP.ver,exported:now(),state:S};
+ dl('VB-copia_'+slug(S.biz.name)+'_'+stamp()+'.vbpv',JSON.stringify(data),'application/json');lg('Copia de seguridad guardada');save(false);banners();
+ modal(`<h2>💾 Copia guardada</h2><p>Se guardó el archivo <b>VB-copia_…vbpv</b> en tu carpeta <b>Descargas</b>.</p><div class="card" style="background:var(--was);border-color:rgba(245,158,11,.4);box-shadow:none"><b>Importante:</b> si la copia queda sólo en esta computadora no te protege. <b>Pasala a un pendrive, mandátela por correo o subila a tu Drive.</b> Te recomendamos hacerlo al cerrar la caja de cada día.</div><div class="row" style="justify-content:flex-end;margin-top:1rem"><button class="btn pr" data-x autofocus>Entendido</button></div>`,m=>m.querySelector('[data-x]').onclick=close);}
+function restore(){const f=$('#fileIn');f.accept='.vbpv,.json';f.value='';f.onchange=async()=>{const file=f.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(!d||d.app!=='vb-puntodeventa'||!d.state||!Array.isArray(d.state.products))throw 0;
+ ask('Restaurar copia',`Vas a reemplazar <b>todos</b> los datos actuales por los de la copia del <b>${fDT(d.exported)}</b> (${d.state.products.length} productos, ${d.state.sales.length} ventas). Lo que cargaste después de esa fecha se pierde.<br><br>Consejo: antes guardá una copia de lo actual.`,()=>{S=fix(d.state);S.setup.done=true;unlocked=true;const l0=$('#lk');if(l0)l0.remove();lg('Copia restaurada ('+fDT(d.exported)+')');save(false);toast('✔ Copia restaurada');start();},'Restaurar',true);}catch(e){toast('Ese archivo no es una copia válida de VB Punto de Venta');}};f.click();}
+
+/* ---------- vistas ---------- */
+const V={};
+const card=(t,b,cls)=>`<div class="card ${cls||''}">${t?`<h3>${t}</h3>`:''}${b}</div>`;
+const okSales=()=>S.sales.filter(s=>!s.voided);
+function sumR(a,b){const L=okSales().filter(s=>s.ts>=a&&s.ts<b);return{n:L.length,t:L.reduce((x,s)=>x+s.total,0),c:L.reduce((x,s)=>x+s.items.reduce((y,i)=>y+Math.round((i.cost||0)*i.qty),0),0),L};}
+const lowStock=()=>S.products.filter(p=>p.active!==false&&p.min>0&&p.stock<=p.min);
+
+V.inicio=function(){const t=d0(now()),h=sumR(t,t+864e5),k=bkState(),ls=lowStock(),c=S.caja.open;
+ $('#view').innerHTML=`<div class="grid g4">
+  ${card('',`<div class="kpi"><small>Vendido hoy</small><b>${$m(h.t)}</b><div class="mut sm">${h.n} venta${h.n===1?'':'s'}</div></div>`)}
+  ${card('',`<div class="kpi"><small>Caja</small><b class="${c?'ok-t':'mut'}">${c?'Abierta':'Cerrada'}</b><div class="mut sm">${c?'desde '+fT(c.ts):'Abrila para vender'}</div></div>`)}
+  ${card('',`<div class="kpi"><small>Productos</small><b>${S.products.filter(p=>p.active!==false).length}</b><div class="sm ${ls.length?'no-t':'mut'}">${ls.length?ls.length+' con poco stock':'stock en orden'}</div></div>`)}
+  ${card('',`<div class="kpi"><small>Copia de seguridad</small><b class="${k.days===null||k.days>=7?'no-t':k.days>=3?'':'ok-t'}" style="font-size:1.15rem">${k.days===null?'Nunca':k.days===0?'Hoy':'Hace '+k.days+' d'}</b><div><button class="btn sm" data-bk2>💾 Guardar ahora</button></div></div>`)}
+ </div>
+ <div class="row" style="margin:1rem 0"><button class="btn pr lg" data-go3="vender">🛒 Vender</button><button class="btn lg" data-go3="productos">📦 Productos</button><button class="btn lg" data-go3="caja">💵 ${c?'Cerrar caja':'Abrir caja'}</button></div>
+ <div class="grid g2">
+  ${S.products.length?card('Poco stock',ls.length?`<table class="t">${ls.slice(0,8).map(p=>`<tr><td>${esc(p.name)}</td><td class="r no-t">${$q(p.stock)} ${p.unit==='kg'?'kg':'u'}</td></tr>`).join('')}</table>`:'<p class="mut">Ningún producto por debajo del mínimo.</p>'):card('Primeros pasos',`<ol class="sm"><li>Cargá tus productos en <b>Productos</b> (uno por uno o con una planilla).</li><li>Abrí la caja con el efectivo inicial.</li><li>Vendé desde <b>Vender</b>: buscá, escaneá o tocá el producto.</li><li>Al terminar el día cerrá la caja y <b>guardá una copia de seguridad</b>.</li></ol><button class="btn pr" data-go3="productos">Cargar productos</button> <button class="btn" data-go3="ayuda">Ver la ayuda</button>`)}
+  ${card('🚀 Llevá tu negocio al siguiente nivel',`<p class="mut">${WEB?'¿Preferís que te lo dejemos instalado? Vamos a tu negocio, lo instalamos como programa, cargamos tus productos y te enseñamos (pago único). ':''}Estás usando la edición gratuita. Cuando lo necesites, pasate al <b>Sistema VB</b>: nube con copias automáticas, varias cajas y usuarios, cuenta corriente de clientes, tienda online, facturación y reportes avanzados. Tus datos se pasan sin perder nada.</p><div class="row"><button class="btn pr" data-go3="mejorar">${WEB?'Ver opciones':'Ver qué incluye'}</button><button class="btn" data-wa="Hola Vincular Business, uso VB Punto de Venta (gratis) y quiero conocer el Sistema VB completo.">💬 Consultar por WhatsApp</button></div>`,'upc')}
+ </div>`;
+ bindCommon();};
+function bindCommon(){$$('#view [data-go3]').forEach(b=>b.onclick=()=>go(b.dataset.go3));$$('#view [data-bk2]').forEach(b=>b.onclick=backup);$$('#view [data-wa]').forEach(b=>b.onclick=()=>wa(b.dataset.wa));}
+function wa(text){const t=text+(S.biz.name?'\n\nNegocio: '+S.biz.name:'')+(S.biz.phone?'\nTeléfono: '+S.biz.phone:'')+'\n(Enviado desde '+APP.name+' '+APP.ver+')';window.open('https://wa.me/'+APP.wa+'?text='+encodeURIComponent(t),'_blank','noopener');}
+
+/* ----- Vender ----- */
+let CART=[],cat='*',PAY='ef',DISC=0,RECV='';
+V.vender=function(){
+ $('#view').innerHTML=`<div class="fbar" id="fbar"></div><div class="pos"><div>
+  <div class="row"><input class="in" id="q" placeholder="Buscar o escanear código… (Enter agrega · 3*código = 3 unidades)" autocomplete="off" style="flex:1;min-width:220px;font-size:1.05rem;padding:.75rem .85rem"><button class="btn" id="libre" title="Vender un importe sin producto cargado">＋ Importe libre</button></div>
+  <div class="cats" id="cats"></div><div class="prods" id="prods"></div></div>
+  <div class="card cart" id="cart"></div></div>`;
+ const q=$('#q');q.focus();
+ q.oninput=()=>prods();
+ q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();let v=q.value.trim();if(!v)return;let mul=0;const mm=/^(\d+(?:[.,]\d+)?)\s*\*\s*(.+)$/.exec(v);if(mm){mul=pQ(mm[1]);v=mm[2].trim();}const L=findP(v);const ex=S.products.find(p=>p.active!==false&&p.code&&p.code===v);const p=ex||(L.length===1?L[0]:null);if(p){if(p.unit==='kg'&&!mul)pesar(p);else addC(p,mul>0?mul:1);q.value='';prods();}else toast(L.length?'Hay varios: tocá el que querés':'No se encontró "'+v+'"');}};
+ $('#libre').onclick=libre;
+ cats();prods();cart();};
+function findP(v){v=v.toLowerCase().trim();const A=S.products.filter(p=>p.active!==false);if(!v)return A;return A.filter(p=>(p.name||'').toLowerCase().includes(v)||(p.code||'').toLowerCase()===v||(p.code||'').toLowerCase().startsWith(v));}
+function cats(){const used=[...new Set(S.products.filter(p=>p.active!==false).map(p=>p.cat||'General'))];$('#cats').innerHTML=used.length>1?['*'].concat(used).map(c=>`<button data-c="${esc(c)}" class="${c===cat?'on':''}">${c==='*'?'Todos':esc(c)}</button>`).join(''):'';$$('#cats button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;cats();prods();});}
+function prods(){const v=($('#q')||{}).value||'';let L=findP(v);if(cat!=='*'&&!v)L=L.filter(p=>(p.cat||'General')===cat);L=L.slice().sort((a,b)=>a.name.localeCompare(b.name,'es'));
+ $('#prods').innerHTML=L.length?L.slice(0,120).map(p=>`<button class="pb ${p.stock<=0?'sin':''}" data-p="${p.id}"><b>${esc(p.name)}</b><span class="p">${$m(p.price)}${p.unit==='kg'?' /kg':''}</span><span class="s">${p.stock<=0?'Sin stock':'Stock: '+$q(p.stock)}${p.code?' · '+esc(p.code):''}</span></button>`).join(''):`<div class="empty card" style="grid-column:1/-1">${S.products.length?'No hay productos con esa búsqueda.':'Todavía no cargaste productos. <br><br><button class="btn pr" data-go3="productos">Cargar productos</button>'}</div>`;
+ $$('#prods [data-p]').forEach(b=>b.onclick=()=>{const p=S.products.find(x=>x.id===b.dataset.p);if(p.unit==='kg')pesar(p);else addC(p);});bindCommon();}
+let SEL=-1;
+function addC(p,qty){qty=qty||1;const i=CART.findIndex(x=>x.pid===p.id&&!x.free);if(i>=0&&p.unit!=='kg'){CART[i].qty+=qty;SEL=i;}else{CART.push({pid:p.id,name:p.name,price:p.price,cost:p.cost||0,qty,unit:p.unit});SEL=CART.length-1;}if(p.stock-qty<0)toast('Ojo: «'+p.name+'» queda sin stock');cart();}
+function pesar(p){modal(`<h2>${esc(p.name)}</h2><p class="mut">${$m(p.price)} por kg</p><label class="f"><span>Cantidad en kg (ej.: 0,350)</span><input class="in" id="kg" inputmode="decimal" autofocus></label><label class="f"><span>…o importe a vender ($)</span><input class="in" id="imp" inputmode="decimal"></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Agregar</button></div>`,m=>{m.querySelector('[data-x]').onclick=close;const ok=()=>{let kg=pQ(m.querySelector('#kg').value);const imp=pM(m.querySelector('#imp').value);if(!(kg>0)&&imp>0)kg=Math.round(imp/p.price*1000)/1000;if(!(kg>0))return toast('Ingresá los kg o el importe');close();addC(p,kg);};m.querySelector('[data-ok]').onclick=ok;m.querySelectorAll('input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')ok();});});}
+function libre(){modal(`<h2>Importe libre</h2><p class="mut sm">Para vender algo que no está cargado. No descuenta stock.</p><label class="f"><span>Descripción</span><input class="in" id="ld" value="Varios"></label><label class="f"><span>Importe ($)</span><input class="in" id="li" inputmode="decimal" autofocus></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Agregar</button></div>`,m=>{m.querySelector('[data-x]').onclick=close;const ok=()=>{const v=pM(m.querySelector('#li').value);if(!(v>0))return toast('Ingresá un importe');CART.push({pid:'',free:1,name:m.querySelector('#ld').value.trim()||'Varios',price:v,cost:0,qty:1,unit:'u'});SEL=CART.length-1;close();cart();};m.querySelector('[data-ok]').onclick=ok;m.querySelector('#li').onkeydown=e=>{if(e.key==='Enter')ok();};});}
+const lineT=l=>Math.round(l.price*l.qty);
+function totals(){const sub=CART.reduce((a,l)=>a+lineT(l),0);const disc=Math.round(sub*(DISC||0)/100);return{sub,disc,total:sub-disc};}
+function cart(){const T=totals(),rc=pM(RECV),ch=PAY==='ef'&&rc>0?rc-T.total:0;
+ $('#cart').innerHTML=`<div class="row"><h3 style="margin:0;flex:1">Venta actual</h3>${CART.length?'<button class="btn sm dg" id="clr">Vaciar</button>':''}</div>
+ ${CART.length?CART.map((l,i)=>`<div class="ci ${i===SEL?'sel':''}"><div class="nm" data-sel="${i}" title="Elegir esta línea (F9 cantidad · F10 precio)"><b>${esc(l.name)}</b><div class="mut sm">${$m(l.price)}${l.unit==='kg'?' /kg':''}${l.chg?' · precio cambiado':''}</div></div><div class="r"><b>${$m(lineT(l))}</b></div>
+  <div class="q"><button data-d="${i}" aria-label="menos">−</button><input data-qi="${i}" value="${String(l.qty).replace('.',',')}" inputmode="decimal"><button data-u="${i}" aria-label="más">+</button><span class="mut sm">${l.unit==='kg'?'kg':''}</span></div><div class="r"><button class="btn sm" data-rm="${i}" title="Quitar">✕</button></div></div>`).join(''):'<div class="empty">Tocá un producto o escaneá un código para empezar.</div>'}
+ <div class="row" style="margin-top:.7rem"><span class="mut">Subtotal</span><span class="sp"></span><span>${$m(T.sub)}</span></div>
+ <div class="row"><span class="mut">Descuento</span><span class="sp"></span><select class="in" id="disc" style="width:auto;padding:.3rem .5rem">${[0,5,10,15,20,25,30].map(d=>`<option value="${d}" ${d===DISC?'selected':''}>${d} %</option>`).join('')}</select>${T.disc?`<span class="no-t">−${$m(T.disc)}</span>`:''}</div>
+ <div class="row" style="margin-top:.4rem"><span>Total</span><span class="sp"></span><span class="tot">${$m(T.total)}</span></div>
+ <div class="pays">${PAYS.map(p=>`<button data-pay="${p[0]}" class="${p[0]===PAY?'on':''}">${p[1]}</button>`).join('')}</div>
+ ${PAY==='ef'?`<label class="f"><span>Paga con ($) — opcional</span><input class="in" id="recv" inputmode="decimal" value="${esc(RECV)}" placeholder="${mIn(T.total)}"></label><div class="row"><span class="mut">Vuelto</span><span class="sp"></span><b class="${ch<0?'no-t':''}" id="chg">${rc>0?$m(ch):'—'}</b></div>`:''}
+ <button class="btn ok lg" id="cobrar" style="width:100%;margin-top:.8rem" ${CART.length?'':'disabled'}>✔ Cobrar ${$m(T.total)} <kbd style="color:#111">F12</kbd></button>
+ ${S.caja.open?'':'<p class="sm mut" style="margin:.5rem 0 0">La caja está cerrada: al cobrar te pedimos abrirla.</p>'}`;
+ if(SEL>=CART.length)SEL=CART.length-1;fbar();
+ const c=$('#cart');
+ c.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{SEL=+b.dataset.sel;cart();});
+ c.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const l=CART[b.dataset.u];l.qty=l.unit==='kg'?Math.round((l.qty+0.1)*1000)/1000:l.qty+1;cart();});
+ c.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const l=CART[b.dataset.d];const st=l.unit==='kg'?0.1:1;if(l.qty-st<=0)CART.splice(b.dataset.d,1);else l.qty=Math.round((l.qty-st)*1000)/1000;cart();});
+ c.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{CART.splice(b.dataset.rm,1);cart();});
+ c.querySelectorAll('[data-qi]').forEach(i=>i.onchange=()=>{const n=pQ(i.value);const l=CART[i.dataset.qi];if(n>0)l.qty=l.unit==='kg'?Math.round(n*1000)/1000:Math.max(1,Math.round(n));cart();});
+ c.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{PAY=b.dataset.pay;cart();});
+ const dsc=$('#disc');if(dsc)dsc.onchange=()=>{DISC=+dsc.value;cart();};
+ const r=$('#recv');if(r){r.oninput=()=>{RECV=r.value;const T2=totals(),v=pM(RECV),e=$('#chg');e.textContent=v>0?$m(v-T2.total):'—';e.className=v>0&&v<T2.total?'no-t':'';};r.onkeydown=e=>{if(e.key==='Enter')cobrar();};}
+ const cl=$('#clr');if(cl)cl.onclick=()=>vaciar();
+ $('#cobrar').onclick=cobrar;}
+function cobrar(){if(!CART.length)return;if(!S.caja.open)return abrirCaja(()=>cobrar());const T=totals();const rc=pM(RECV);if(PAY==='ef'&&rc>0&&rc<T.total)return toast('El pago en efectivo es menor que el total');
+ S.seq.sale=(S.seq.sale||0)+1;const sale={id:uid(),n:S.seq.sale,ts:now(),items:CART.map(l=>({pid:l.pid,name:l.name,qty:l.qty,price:l.price,cost:l.cost,unit:l.unit})),sub:T.sub,discPct:DISC,disc:T.disc,total:T.total,pay:PAY,recv:PAY==='ef'&&rc>0?rc:0,change:PAY==='ef'&&rc>0?rc-T.total:0,caja:S.caja.open.id};
+ sale.items.forEach(i=>{const p=S.products.find(x=>x.id===i.pid);if(p)p.stock=Math.round((p.stock-i.qty)*1000)/1000;});
+ S.sales.push(sale);save();CART=[];SEL=-1;DISC=0;RECV='';PAY='ef';
+ modal(`<div data-fixed></div><h2 class="ok-t">✔ Venta N.º ${sale.n} registrada</h2><p style="font-size:1.4rem;margin:.2rem 0"><b>${$m(sale.total)}</b> · ${payN(sale.pay)}</p>${sale.recv?`<p style="font-size:1.25rem">Vuelto: <b>${$m(sale.change)}</b></p>`:''}<div class="row" style="justify-content:flex-end;margin-top:1rem">${S.biz.ticket?'<button class="btn" data-pr>🖨 Imprimir ticket</button>':''}<button class="btn pr" data-x autofocus>Nueva venta (Enter)</button></div>`,m=>{m.querySelector('[data-x]').onclick=()=>{close();V.vender();};const p=m.querySelector('[data-pr]');if(p)p.onclick=()=>ticket(sale);});}
+
+/* ----- teclas F (como en el Sistema VB) ----- */
+const FK=[[1,'Efectivo',()=>setPay('ef')],[2,'Débito',()=>setPay('deb')],[3,'Crédito',()=>setPay('cre')],[4,'Transf. / QR',()=>setPay('tr')],
+ [5,'Descuento',()=>fDesc()],[6,'Importe libre',()=>libre()],[7,'Borrar venta',()=>vaciar()],[8,'Reimprimir',()=>fReimp()],
+ [9,'Cantidad',()=>fCant()],[10,'Precio',()=>fPrecio()],[11,'Buscar',()=>fBuscar()],[12,'Cobrar',()=>cobrar()]];
+function fbar(){const b=$('#fbar');if(!b)return;b.innerHTML=FK.map(k=>{const on=(k[0]<=4&&['ef','deb','cre','tr'][k[0]-1]===PAY)||(k[0]===5&&DISC>0);return `<button type="button" class="fk ${on?'on':''} ${k[0]===12?'go':''}" data-fk="${k[0]}" title="${k[1]} (F${k[0]})"><b>${k[0]===5&&DISC?'Desc. '+DISC+' %':k[1]}</b><small>F${k[0]}</small></button>`;}).join('');
+ b.querySelectorAll('[data-fk]').forEach(x=>x.onclick=()=>FK[+x.dataset.fk-1][2]());}
+function setPay(k){PAY=k;cart();if(k==='ef'){const r=$('#recv');if(r){r.focus();r.select();}}}
+function vaciar(){if(!CART.length)return toast('La venta está vacía');ask('Borrar la venta','Se quitan todos los productos de la venta actual.',()=>{CART=[];SEL=-1;DISC=0;RECV='';cart();fBuscar();},'Borrar',true);}
+function fBuscar(){const q=$('#q');if(q){q.focus();q.select();}}
+function selL(){if(!CART.length){toast('Primero agregá un producto');return null;}if(SEL<0||SEL>=CART.length)SEL=CART.length-1;return CART[SEL];}
+function fCant(){const l=selL();if(!l)return;modal(`<h2>Cantidad · ${esc(l.name)}</h2><label class="f"><span>${l.unit==='kg'?'Kilos (ej.: 0,350)':'Unidades'}</span><input class="in" id="fq" inputmode="decimal" value="${String(l.qty).replace('.',',')}" autofocus></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Aceptar</button></div>`,m=>{const i=m.querySelector('#fq');setTimeout(()=>i.select(),40);m.querySelector('[data-x]').onclick=close;const ok=()=>{const n=pQ(i.value);if(!(n>0))return toast('Ingresá una cantidad');l.qty=l.unit==='kg'?Math.round(n*1000)/1000:Math.max(1,Math.round(n));close();cart();fBuscar();};m.querySelector('[data-ok]').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok();};});}
+function fPrecio(){const l=selL();if(!l)return;modal(`<h2>Precio · ${esc(l.name)}</h2><p class="mut sm">Cambia el precio sólo en esta venta. El precio del producto no se modifica.</p><label class="f"><span>Precio ${l.unit==='kg'?'por kg ':''}($)</span><input class="in" id="fpz" inputmode="decimal" value="${mIn(l.price)}" autofocus></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Aceptar</button></div>`,m=>{const i=m.querySelector('#fpz');setTimeout(()=>i.select(),40);m.querySelector('[data-x]').onclick=close;const ok=()=>{const v=pM(i.value);if(isNaN(v)||v<0)return toast('Revisá el precio');if(v!==l.price)l.chg=1;l.price=v;close();cart();fBuscar();};m.querySelector('[data-ok]').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok();};});}
+function fDesc(){if(!CART.length)return toast('Primero agregá un producto');modal(`<h2>Descuento a toda la venta</h2><div class="pays" style="grid-template-columns:repeat(4,1fr)">${[0,5,10,15,20,25,30,50].map(d=>`<button data-d="${d}" class="${d===DISC?'on':''}">${d} %</button>`).join('')}</div><label class="f"><span>Otro porcentaje</span><input class="in" id="dp" inputmode="decimal" autofocus placeholder="Ej.: 12"></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Aplicar</button></div>`,m=>{const set=d=>{if(!(d>=0&&d<=100))return toast('Entre 0 y 100');DISC=d;close();cart();fBuscar();};m.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>set(+b.dataset.d));m.querySelector('[data-x]').onclick=close;const ok=()=>{const v=m.querySelector('#dp').value.trim();set(v===''?DISC:pQ(v));};m.querySelector('[data-ok]').onclick=ok;m.querySelector('#dp').onkeydown=e=>{if(e.key==='Enter')ok();};});}
+function fReimp(){const s=okSales().slice(-1)[0];if(!s)return toast('Todavía no hay ventas');ticket(s);toast('Reimprimiendo la venta N.º '+s.n);}
+document.addEventListener('keydown',e=>{const m=/^F(\d{1,2})$/.exec(e.key);if(!m||$('#app').hidden||$('#lk'))return;const n=+m[1];if(n<1||n>12)return;
+ const md=$('#ov').classList.contains('on');
+ if(cur!=='vender'){if(n===1&&!md){e.preventDefault();go('vender');}return;}
+ e.preventDefault();
+ if(md){if(n===12){const b=$('#md [data-ok]')||($('#md [data-fixed]')&&$('#md [data-x]'));if(b)b.click();}return;}
+ FK[n-1][2]();});
+
+/* ----- ticket ----- */
+function ticket(s){const w=S.biz.w===58?58:80;const B=S.biz;const h=`<!DOCTYPE html><html><head><meta charset="utf-8"><style>@page{size:${w}mm auto;margin:3mm}body{font:12px/1.35 monospace;width:${w-6}mm;margin:0;color:#000}h1{font-size:15px;text-align:center;margin:0 0 2px}.c{text-align:center}.r{text-align:right}table{width:100%;border-collapse:collapse}td{vertical-align:top;padding:1px 0}hr{border:0;border-top:1px dashed #000;margin:4px 0}.t{font-size:15px;font-weight:bold}</style></head><body>
+ <h1>${esc(B.name)}</h1>${B.addr?`<div class="c">${esc(B.addr)}</div>`:''}${B.phone?`<div class="c">Tel. ${esc(B.phone)}</div>`:''}${B.cuit?`<div class="c">CUIT ${esc(B.cuit)}</div>`:''}<hr>
+ <div>Venta N.º ${s.n} · ${fDT(s.ts)}</div><hr><table>${s.items.map(i=>`<tr><td colspan="2">${esc(i.name)}</td></tr><tr><td>${$q(i.qty)}${i.unit==='kg'?' kg':''} x ${$m(i.price)}</td><td class="r">${$m(Math.round(i.price*i.qty))}</td></tr>`).join('')}</table><hr>
+ ${s.disc?`<table><tr><td>Subtotal</td><td class="r">${$m(s.sub)}</td></tr><tr><td>Descuento ${s.discPct}%</td><td class="r">-${$m(s.disc)}</td></tr></table>`:''}
+ <table><tr class="t"><td>TOTAL</td><td class="r">${$m(s.total)}</td></tr><tr><td>${esc(payN(s.pay))}</td><td></td></tr>${s.recv?`<tr><td>Paga con</td><td class="r">${$m(s.recv)}</td></tr><tr><td>Vuelto</td><td class="r">${$m(s.change)}</td></tr>`:''}</table><hr>
+ <div class="c">${esc(B.msg||'')}</div><div class="c" style="margin-top:4px;font-size:10px">Comprobante no válido como factura</div></body></html>`;
+ const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);f.srcdoc=h;f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print();}catch(e){toast('No se pudo abrir la impresión');}setTimeout(()=>f.remove(),60000);};}
+
+/* ----- Productos ----- */
+let pq='';
+V.productos=function(){const L=S.products.filter(p=>{const v=pq.toLowerCase();return !v||(p.name||'').toLowerCase().includes(v)||(p.code||'').toLowerCase().includes(v)||(p.cat||'').toLowerCase().includes(v);}).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+ $('#view').innerHTML=`<div class="row" style="margin-bottom:.8rem"><input class="in" id="pq" placeholder="Buscar producto, código o categoría…" value="${esc(pq)}" style="flex:1;min-width:200px"><button class="btn pr" id="pn">＋ Nuevo producto</button><button class="btn" id="pi">⬆ Importar planilla</button><button class="btn" id="pe">⬇ Exportar</button><button class="btn" id="pp">％ Aumentar precios</button></div>
+ <div class="card" style="padding:.4rem .8rem;overflow:auto">${L.length?`<table class="t"><thead><tr><th>Producto</th><th>Código</th><th>Categoría</th><th class="r">Precio</th><th class="r">Costo</th><th class="r">Stock</th><th></th></tr></thead><tbody>${L.map(p=>`<tr class="${p.active===false?'off':''}"><td><b>${esc(p.name)}</b></td><td class="mut sm">${esc(p.code||'')}</td><td><span class="tag">${esc(p.cat||'General')}</span></td><td class="r">${$m(p.price)}${p.unit==='kg'?'/kg':''}</td><td class="r mut">${p.cost?$m(p.cost):'—'}</td><td class="r ${p.min>0&&p.stock<=p.min?'no-t':''}">${$q(p.stock)}</td><td class="r"><button class="btn sm" data-ed="${p.id}">Editar</button> <button class="btn sm" data-st="${p.id}" title="Sumar o ajustar stock">± Stock</button></td></tr>`).join('')}</tbody></table>`:`<div class="empty">${S.products.length?'Sin resultados.':'Todavía no hay productos. Cargalos uno por uno con <b>＋ Nuevo producto</b> o todos juntos con <b>⬆ Importar planilla</b>.'}</div>`}</div>
+ <p class="mut sm">${S.products.length} producto${S.products.length===1?'':'s'} cargado${S.products.length===1?'':'s'}.</p>`;
+ const i=$('#pq');i.oninput=()=>{pq=i.value;const pos=i.selectionStart;V.productos();const j=$('#pq');j.focus();j.setSelectionRange(pos,pos);};
+ $('#pn').onclick=()=>edP();$('#pi').onclick=impP;$('#pe').onclick=expP;$('#pp').onclick=aumP;
+ $$('[data-ed]').forEach(b=>b.onclick=()=>edP(S.products.find(p=>p.id===b.dataset.ed)));
+ $$('[data-st]').forEach(b=>b.onclick=()=>stP(S.products.find(p=>p.id===b.dataset.st)));};
+function edP(p){const n=!p;p=p||{id:'',name:'',code:'',cat:S.cats[0]||'General',price:0,cost:0,stock:0,min:0,unit:'u',active:true};const cats=[...new Set(['General'].concat(S.cats,S.products.map(x=>x.cat||'General')))];
+ modal(`<h2>${n?'Nuevo producto':'Editar producto'}</h2>
+ <label class="f"><span>Nombre *</span><input class="in" id="fn" value="${esc(p.name)}" autofocus></label>
+ <div class="grid" style="grid-template-columns:1fr 1fr;gap:.6rem"><label class="f"><span>Código de barras o código interno</span><input class="in" id="fc" value="${esc(p.code||'')}" placeholder="Escaneá o escribí"></label>
+ <label class="f"><span>Categoría</span><input class="in" id="fk" list="cl" value="${esc(p.cat||'General')}"><datalist id="cl">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
+ <label class="f"><span>Precio de venta ($) *</span><input class="in" id="fp" inputmode="decimal" value="${mIn(p.price)}"></label>
+ <label class="f"><span>Costo ($) — opcional, para ver ganancia</span><input class="in" id="fo" inputmode="decimal" value="${mIn(p.cost)}"></label>
+ <label class="f"><span>Stock actual</span><input class="in" id="fs" inputmode="decimal" value="${String(p.stock||0).replace('.',',')}"></label>
+ <label class="f"><span>Avisar cuando quede (mínimo)</span><input class="in" id="fm" inputmode="decimal" value="${String(p.min||0).replace('.',',')}"></label>
+ <label class="f"><span>Se vende por</span><select class="in" id="fu"><option value="u" ${p.unit!=='kg'?'selected':''}>Unidad</option><option value="kg" ${p.unit==='kg'?'selected':''}>Kilo (a granel)</option></select></label>
+ <label class="f"><span>Estado</span><select class="in" id="fa"><option value="1" ${p.active!==false?'selected':''}>Activo (se vende)</option><option value="0" ${p.active===false?'selected':''}>Pausado (no aparece en Vender)</option></select></label></div>
+ <p class="mut sm" id="mg"></p>
+ <div class="row" style="justify-content:flex-end;margin-top:.6rem">${n?'':'<button class="btn dg" data-del style="margin-right:auto">Eliminar</button>'}<button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Guardar</button></div>`,m=>{
+  const g=id=>m.querySelector(id);const upd=()=>{const pr=pM(g('#fp').value),co=pM(g('#fo').value);g('#mg').textContent=pr>0&&co>0?'Ganancia por '+(g('#fu').value==='kg'?'kg':'unidad')+': '+$m(pr-co)+' ('+Math.round((pr-co)/pr*100)+' % del precio)':'';};g('#fp').oninput=g('#fo').oninput=upd;upd();
+  g('[data-x]').onclick=close;
+  const sv=()=>{const name=g('#fn').value.trim(),price=pM(g('#fp').value),cost=pM(g('#fo').value)||0,stock=pQ(g('#fs').value)||0,min=pQ(g('#fm').value)||0,code=g('#fc').value.trim();
+   if(!name)return toast('Falta el nombre');if(!(price>=0)||isNaN(price))return toast('Revisá el precio');
+   if(code&&S.products.some(x=>x.code===code&&x.id!==p.id))return toast('Ese código ya lo tiene otro producto');
+   const o=n?{id:uid(),created:now()}:S.products.find(x=>x.id===p.id);Object.assign(o,{name,code,cat:g('#fk').value.trim()||'General',price,cost,stock,min,unit:g('#fu').value,active:g('#fa').value==='1'});
+   if(n)S.products.push(o);if(!S.cats.includes(o.cat))S.cats.push(o.cat);lg((n?'Producto creado: ':'Producto editado: ')+name);save();close();V.productos();toast('✔ Guardado');};
+  g('[data-ok]').onclick=sv;m.querySelectorAll('input').forEach(i=>{if(i.id!=='fc')i.onkeydown=e=>{if(e.key==='Enter')sv();};});g('#fc').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();g('#fp').focus();}};
+  const d=g('[data-del]');if(d)d.onclick=()=>ask('Eliminar producto','¿Eliminar «'+esc(p.name)+'»? Las ventas ya hechas no se modifican. Si sólo querés que no aparezca, mejor pausalo.',()=>{S.products=S.products.filter(x=>x.id!==p.id);lg('Producto eliminado: '+p.name);save();V.productos();},'Eliminar',true);});}
+function stP(p){modal(`<h2>Stock · ${esc(p.name)}</h2><p>Stock actual: <b>${$q(p.stock)}</b></p><label class="f"><span>¿Qué querés hacer?</span><select class="in" id="sm"><option value="add">Sumar mercadería que entró</option><option value="set">Corregir: el stock real es…</option></select></label><label class="f"><span>Cantidad</span><input class="in" id="sq" inputmode="decimal" autofocus></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Guardar</button></div>`,m=>{m.querySelector('[data-x]').onclick=close;const ok=()=>{const q=pQ(m.querySelector('#sq').value);if(isNaN(q))return toast('Ingresá una cantidad');const set=m.querySelector('#sm').value==='set';const old=p.stock;p.stock=Math.round((set?q:p.stock+q)*1000)/1000;lg('Stock '+p.name+': '+$q(old)+' → '+$q(p.stock));save();close();V.productos();toast('✔ Stock actualizado');};m.querySelector('[data-ok]').onclick=ok;m.querySelector('#sq').onkeydown=e=>{if(e.key==='Enter')ok();};});}
+function csvSplit(line,sep){const out=[];let c='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(q){if(ch==='"'){if(line[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}else if(ch==='"')q=true;else if(ch===sep){out.push(c);c='';}else c+=ch;}out.push(c);return out.map(s=>s.trim());}
+function impP(){modal(`<h2>Importar productos desde una planilla</h2>
+ <p class="sm">Armá una planilla en Excel o Google Sheets con estas columnas (la primera fila con los títulos) y guardala como <b>CSV</b>:</p>
+ <div class="card" style="box-shadow:none;background:var(--s2);font-family:monospace;font-size:.85rem;overflow:auto">codigo;nombre;categoria;precio;costo;stock;minimo<br>7790001000012;Gaseosa cola 1,5 L;Bebidas;2500;1800;24;6<br>;Pan casero (kg);Panadería;3200;;10;2</div>
+ <ul class="sm"><li>Obligatorias: <b>nombre</b> y <b>precio</b>. El resto es opcional.</li><li>Si el <b>código</b> ya existe, se actualiza ese producto (precio, stock, etc.).</li><li>Si el nombre termina en <b>(kg)</b> se vende por kilo.</li><li>Separador: punto y coma o coma.</li></ul>
+ <div class="row" style="justify-content:flex-end"><button class="btn" data-tpl>⬇ Bajar planilla de ejemplo</button><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Elegir archivo CSV</button></div>`,m=>{
+ m.querySelector('[data-x]').onclick=close;m.querySelector('[data-tpl]').onclick=()=>dl('planilla-productos-VB.csv','﻿codigo;nombre;categoria;precio;costo;stock;minimo\n7790001000012;Gaseosa cola 1,5 L;Bebidas;2500;1800;24;6\n;Pan casero (kg);Panadería;3200;;10;2\n','text/csv');
+ m.querySelector('[data-ok]').onclick=()=>{const f=$('#fileIn');f.accept='.csv,.txt';f.value='';f.onchange=async()=>{const file=f.files[0];if(!file)return;let t=await file.text();t=t.replace(/^﻿/,'');const lines=t.split(/\r?\n/).filter(l=>l.trim());if(lines.length<2)return toast('El archivo está vacío');
+  const sep=(lines[0].match(/;/g)||[]).length>=(lines[0].match(/,/g)||[]).length?';':',';const H=csvSplit(lines[0],sep).map(h=>h.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''));
+  const ix=k=>H.findIndex(h=>k.some(x=>h.startsWith(x)));const I={c:ix(['cod','barra','ean']),n:ix(['nom','prod','desc']),k:ix(['cat','rubro']),p:ix(['precio','venta','pvp']),o:ix(['costo']),s:ix(['stock','cant']),m:ix(['min'])};
+  if(I.n<0||I.p<0)return toast('Faltan las columnas «nombre» y «precio»');let nw=0,up=0,bad=0;
+  for(const ln of lines.slice(1)){const c=csvSplit(ln,sep);const g=i=>i>=0?(c[i]||''):'';const name=g(I.n);const price=pM(g(I.p));if(!name||!g(I.p).trim()||isNaN(price)){bad++;continue;}const code=g(I.c);
+   let p=code?S.products.find(x=>x.code===code):null;if(!p&&!code)p=S.products.find(x=>!x.code&&x.name.toLowerCase()===name.toLowerCase());const o={name:name.replace(/\s*\(kg\)\s*$/i,'').trim()||name,price,unit:/\(kg\)\s*$/i.test(name)?'kg':'u'};
+   if(I.k>=0&&g(I.k))o.cat=g(I.k);if(I.o>=0&&g(I.o))o.cost=pM(g(I.o))||0;if(I.s>=0&&g(I.s)!=='')o.stock=pQ(g(I.s))||0;if(I.m>=0&&g(I.m)!=='')o.min=pQ(g(I.m))||0;
+   if(p){Object.assign(p,o);up++;}else{S.products.push(Object.assign({id:uid(),created:now(),code,cat:'General',cost:0,stock:0,min:0,active:true},o));nw++;}
+   const ct=(o.cat||'General');if(!S.cats.includes(ct))S.cats.push(ct);}
+  lg('Importación: '+nw+' nuevos, '+up+' actualizados');save();close();V.productos();modal(`<h2>✔ Importación terminada</h2><p><b>${nw}</b> productos nuevos · <b>${up}</b> actualizados${bad?` · <span class="no-t">${bad} filas con error (sin nombre o precio)</span>`:''}.</p><div class="row" style="justify-content:flex-end"><button class="btn pr" data-x autofocus>Listo</button></div>`,m2=>m2.querySelector('[data-x]').onclick=close);};f.click();};});}
+function csvCell(v){v=String(v==null?'':v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function expP(){const n=x=>String((x||0)/100).replace('.',',');const rows=[['codigo','nombre','categoria','precio','costo','stock','minimo']].concat(S.products.map(p=>[p.code||'',p.name+(p.unit==='kg'?' (kg)':''),p.cat||'General',n(p.price),n(p.cost),String(p.stock).replace('.',','),String(p.min||0).replace('.',',')]));dl('productos_'+slug(S.biz.name)+'_'+stamp()+'.csv','﻿'+rows.map(r=>r.map(csvCell).join(';')).join('\n'),'text/csv');}
+function aumP(){const cats=[...new Set(S.products.map(p=>p.cat||'General'))];modal(`<h2>Aumentar (o bajar) precios</h2><label class="f"><span>Porcentaje (ej.: 10 sube un 10 %, -5 baja un 5 %)</span><input class="in" id="ap" inputmode="decimal" autofocus></label><label class="f"><span>¿A qué productos?</span><select class="in" id="ac"><option value="*">Todos</option>${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label><label class="f"><span>Redondear a</span><select class="in" id="ar"><option value="1">Sin redondeo</option><option value="10">$ 10</option><option value="50" selected>$ 50</option><option value="100">$ 100</option></select></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Aplicar</button></div>`,m=>{m.querySelector('[data-x]').onclick=close;m.querySelector('[data-ok]').onclick=()=>{const pc=pQ(m.querySelector('#ap').value);if(isNaN(pc)||pc===0)return toast('Ingresá un porcentaje');const c=m.querySelector('#ac').value,r=+m.querySelector('#ar').value*100;const L=S.products.filter(p=>c==='*'||(p.cat||'General')===c);
+ ask('Confirmar','Se van a modificar <b>'+L.length+'</b> precios un <b>'+pc+' %</b>'+(c==='*'?'':' en «'+esc(c)+'»')+'. Te recomendamos guardar una copia de seguridad antes.',()=>{L.forEach(p=>{p.price=Math.max(0,Math.round(p.price*(1+pc/100)/r)*r);});lg('Precios '+pc+'% ('+L.length+' productos)');save();V.productos();toast('✔ Precios actualizados');},'Aplicar');};});}
+
+/* ----- Caja ----- */
+function abrirCaja(then){modal(`<h2>Abrir caja</h2><p class="mut">¿Con cuánto efectivo empezás? (el cambio que hay en la caja)</p><label class="f"><span>Efectivo inicial ($)</span><input class="in" id="ci" inputmode="decimal" autofocus placeholder="0"></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Abrir caja</button></div>`,m=>{m.querySelector('[data-x]').onclick=close;const ok=()=>{const v=pM(m.querySelector('#ci').value)||0;S.seq.caja=(S.seq.caja||0)+1;S.caja.open={id:uid(),n:S.seq.caja,ts:now(),init:v,movs:[]};lg('Caja abierta con '+$m(v));save();close();toast('✔ Caja abierta');if(then)then();else go(cur);};m.querySelector('[data-ok]').onclick=ok;m.querySelector('#ci').onkeydown=e=>{if(e.key==='Enter')ok();};});}
+function cajaRes(c){const L=okSales().filter(s=>s.caja===c.id);const by={};PAYS.forEach(p=>by[p[0]]=0);L.forEach(s=>by[s.pay]=(by[s.pay]||0)+s.total);const ing=c.movs.filter(m=>m.type==='in').reduce((a,m)=>a+m.amt,0),egr=c.movs.filter(m=>m.type==='out').reduce((a,m)=>a+m.amt,0);return{L,by,ing,egr,total:L.reduce((a,s)=>a+s.total,0),exp:c.init+by.ef+ing-egr};}
+V.caja=function(){const c=S.caja.open;
+ if(!c){$('#view').innerHTML=`<div class="grid g2">${card('La caja está cerrada',`<p class="mut">Abrila al empezar el día con el efectivo que tenés para dar cambio.</p><button class="btn pr lg" id="ab">💵 Abrir caja</button>`)}${card('Cierres anteriores',hist())}</div>`;$('#ab').onclick=()=>abrirCaja();bindH();return;}
+ const R=cajaRes(c);
+ $('#view').innerHTML=`<div class="grid g4">${card('',`<div class="kpi"><small>Caja N.º ${c.n} abierta</small><b style="font-size:1.1rem">${fDT(c.ts)}</b></div>`)}${card('',`<div class="kpi"><small>Vendido en esta caja</small><b>${$m(R.total)}</b><div class="mut sm">${R.L.length} ventas</div></div>`)}${card('',`<div class="kpi"><small>Efectivo que debería haber</small><b>${$m(R.exp)}</b></div>`)}</div>
+ <div class="grid g2" style="margin-top:1rem">${card('Resumen',`<table class="t"><tr><td>Efectivo inicial</td><td class="r">${$m(c.init)}</td></tr>${PAYS.map(p=>`<tr><td>Ventas ${p[1]}</td><td class="r">${$m(R.by[p[0]])}</td></tr>`).join('')}<tr><td>Ingresos de efectivo</td><td class="r ok-t">+${$m(R.ing)}</td></tr><tr><td>Retiros / gastos</td><td class="r no-t">−${$m(R.egr)}</td></tr><tr><td><b>Efectivo esperado</b></td><td class="r"><b>${$m(R.exp)}</b></td></tr></table>
+  <div class="row" style="margin-top:.8rem"><button class="btn" data-mv="in">＋ Ingreso de efectivo</button><button class="btn" data-mv="out">− Retiro / gasto</button><span class="sp"></span><button class="btn dk" id="cc">Cerrar caja</button></div>`)}
+  ${card('Movimientos de esta caja',c.movs.length?`<table class="t">${c.movs.slice().reverse().map(m=>`<tr><td class="mut sm">${fT(m.ts)}</td><td>${esc(m.why)}</td><td class="r ${m.type==='in'?'ok-t':'no-t'}">${m.type==='in'?'+':'−'}${$m(m.amt)}</td></tr>`).join('')}</table>`:'<p class="mut">Sin ingresos ni retiros.</p>')}</div>
+ <div style="margin-top:1rem">${card('Cierres anteriores',hist())}</div>`;
+ $$('[data-mv]').forEach(b=>b.onclick=()=>movC(b.dataset.mv));$('#cc').onclick=cerrarC;bindH();};
+function movC(type){modal(`<h2>${type==='in'?'Ingreso de efectivo':'Retiro o gasto'}</h2><label class="f"><span>Importe ($)</span><input class="in" id="mi" inputmode="decimal" autofocus></label><label class="f"><span>Motivo</span><input class="in" id="mw" placeholder="${type==='in'?'Ej.: cambio extra':'Ej.: pago a proveedor, retiro del dueño'}"></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Guardar</button></div>`,m=>{m.querySelector('[data-x]').onclick=close;m.querySelector('[data-ok]').onclick=()=>{const v=pM(m.querySelector('#mi').value);if(!(v>0))return toast('Ingresá un importe');S.caja.open.movs.push({ts:now(),type,amt:v,why:m.querySelector('#mw').value.trim()||(type==='in'?'Ingreso':'Retiro')});save();close();V.caja();};});}
+function cerrarC(){const c=S.caja.open,R=cajaRes(c);modal(`<h2>Cerrar caja N.º ${c.n}</h2><p>Contá el efectivo que hay en la caja.</p><p class="mut">Debería haber: <b>${$m(R.exp)}</b></p><label class="f"><span>Efectivo contado ($)</span><input class="in" id="cn" inputmode="decimal" autofocus></label><p id="df" class="sm"></p><label class="f"><span>Nota (opcional)</span><input class="in" id="cno"></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn dk" data-ok>Cerrar caja</button></div>`,m=>{const i=m.querySelector('#cn');i.oninput=()=>{const v=pM(i.value);const d=v-R.exp;m.querySelector('#df').innerHTML=i.value?(d===0?'<span class="ok-t">✔ Coincide</span>':d>0?'<span class="ok-t">Sobran '+$m(d)+'</span>':'<span class="no-t">Faltan '+$m(-d)+'</span>'):'';};m.querySelector('[data-x]').onclick=close;
+ m.querySelector('[data-ok]').onclick=()=>{const v=i.value===''?R.exp:pM(i.value);if(isNaN(v))return toast('Revisá el importe');const cl=Object.assign({},c,{closeTs:now(),by:R.by,ing:R.ing,egr:R.egr,total:R.total,nSales:R.L.length,exp:R.exp,counted:v,diff:v-R.exp,note:m.querySelector('#cno').value.trim()});S.cierres.unshift(cl);S.caja.open=null;lg('Caja '+c.n+' cerrada');save();close();
+  modal(`<div data-fixed></div><h2>✔ Caja cerrada</h2><p>Vendiste <b>${$m(cl.total)}</b> en ${cl.nSales} ventas. ${cl.diff===0?'El efectivo coincide.':cl.diff>0?'Sobran '+$m(cl.diff)+'.':'<span class="no-t">Faltan '+$m(-cl.diff)+'.</span>'}</p><div class="card" style="background:var(--was);border-color:rgba(245,158,11,.4);box-shadow:none">💾 <b>Es un buen momento para guardar la copia de seguridad del día</b> y pasarla a un pendrive o a tu correo.</div><div class="row" style="justify-content:flex-end;margin-top:1rem"><button class="btn" data-pc>🖨 Imprimir cierre</button><button class="btn" data-x>Ahora no</button><button class="btn pr" data-bk autofocus>💾 Guardar copia</button></div>`,m2=>{m2.querySelector('[data-x]').onclick=()=>{close();V.caja();};m2.querySelector('[data-bk]').onclick=()=>{close();backup();V.caja();};m2.querySelector('[data-pc]').onclick=()=>prCierre(cl);});};});}
+function hist(){return S.cierres.length?`<table class="t"><thead><tr><th>Caja</th><th>Cierre</th><th class="r">Vendido</th><th class="r">Diferencia</th><th></th></tr></thead>${S.cierres.slice(0,15).map(c=>`<tr><td>N.º ${c.n}</td><td class="sm">${fDT(c.closeTs)}</td><td class="r">${$m(c.total)}</td><td class="r ${c.diff<0?'no-t':c.diff>0?'ok-t':''}">${c.diff===0?'—':$m(c.diff)}</td><td class="r"><button class="btn sm" data-ph="${c.id}">🖨</button></td></tr>`).join('')}</table>`:'<p class="mut">Todavía no cerraste ninguna caja.</p>';}
+function bindH(){$$('[data-ph]').forEach(b=>b.onclick=()=>prCierre(S.cierres.find(c=>c.id===b.dataset.ph)));}
+function prCierre(c){const w=S.biz.w===58?58:80;const h=`<!DOCTYPE html><html><head><meta charset="utf-8"><style>@page{size:${w}mm auto;margin:3mm}body{font:12px/1.4 monospace;width:${w-6}mm;margin:0}h1{font-size:14px;text-align:center;margin:0}table{width:100%}.r{text-align:right}hr{border:0;border-top:1px dashed #000}</style></head><body><h1>${esc(S.biz.name)}</h1><div style="text-align:center">CIERRE DE CAJA N.º ${c.n}</div><hr>Apertura: ${fDT(c.ts)}<br>Cierre: ${fDT(c.closeTs)}<hr><table><tr><td>Efectivo inicial</td><td class="r">${$m(c.init)}</td></tr>${PAYS.map(p=>`<tr><td>${p[1]}</td><td class="r">${$m(c.by[p[0]]||0)}</td></tr>`).join('')}<tr><td>Ingresos</td><td class="r">${$m(c.ing)}</td></tr><tr><td>Retiros</td><td class="r">-${$m(c.egr)}</td></tr></table><hr><table><tr><td><b>Total vendido</b></td><td class="r"><b>${$m(c.total)}</b></td></tr><tr><td>Ventas</td><td class="r">${c.nSales}</td></tr><tr><td>Efectivo esperado</td><td class="r">${$m(c.exp)}</td></tr><tr><td>Efectivo contado</td><td class="r">${$m(c.counted)}</td></tr><tr><td>Diferencia</td><td class="r">${$m(c.diff)}</td></tr></table>${c.note?'<hr>'+esc(c.note):''}</body></html>`;const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';document.body.appendChild(f);f.srcdoc=h;f.onload=()=>{try{f.contentWindow.print();}catch(e){}setTimeout(()=>f.remove(),60000);};}
+
+/* ----- Ventas ----- */
+let vDay='';
+V.ventas=function(){const day=vDay||new Date(now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);const a=new Date(day+'T00:00:00').getTime(),L=S.sales.filter(s=>s.ts>=a&&s.ts<a+864e5).slice().reverse(),ok=L.filter(s=>!s.voided);
+ $('#view').innerHTML=`<div class="row" style="margin-bottom:.8rem"><label class="row"><span class="mut">Día</span><input type="date" class="in" id="vd" value="${day}" style="width:auto"></label><span class="sp"></span><b>${ok.length} ventas · ${$m(ok.reduce((x,s)=>x+s.total,0))}</b><button class="btn" id="vx">⬇ Exportar ventas</button></div>
+ <div class="card" style="padding:.4rem .8rem;overflow:auto">${L.length?`<table class="t"><thead><tr><th>N.º</th><th>Hora</th><th>Detalle</th><th>Pago</th><th class="r">Total</th><th></th></tr></thead>${L.map(s=>`<tr class="${s.voided?'off':''}"><td>${s.n}</td><td>${fT(s.ts)}</td><td class="sm">${esc(s.items.map(i=>$q(i.qty)+'× '+i.name).join(', ')).slice(0,90)}</td><td><span class="tag">${payN(s.pay)}</span></td><td class="r"><b>${$m(s.total)}</b></td><td class="r"><button class="btn sm" data-vs="${s.id}">Ver</button></td></tr>`).join('')}</table>`:'<div class="empty">No hay ventas ese día.</div>'}</div>`;
+ $('#vd').onchange=e=>{vDay=e.target.value;V.ventas();};$('#vx').onclick=expV;
+ $$('[data-vs]').forEach(b=>b.onclick=()=>verV(S.sales.find(s=>s.id===b.dataset.vs)));};
+function verV(s){modal(`<h2>Venta N.º ${s.n} ${s.voided?'<span class="tag no">ANULADA</span>':''}</h2><p class="mut">${fDT(s.ts)} · ${payN(s.pay)}</p><table class="t">${s.items.map(i=>`<tr><td>${$q(i.qty)}${i.unit==='kg'?' kg':''} × ${esc(i.name)}</td><td class="r">${$m(Math.round(i.price*i.qty))}</td></tr>`).join('')}${s.disc?`<tr><td>Descuento ${s.discPct} %</td><td class="r no-t">−${$m(s.disc)}</td></tr>`:''}<tr><td><b>Total</b></td><td class="r"><b>${$m(s.total)}</b></td></tr></table>${s.voided?`<p class="sm no-t">Anulada el ${fDT(s.voided)}${s.voidWhy?' · '+esc(s.voidWhy):''}</p>`:''}
+ <div class="row" style="justify-content:flex-end;margin-top:1rem">${s.voided?'':'<button class="btn dg" data-an style="margin-right:auto">Anular venta</button>'}<button class="btn" data-pr>🖨 Reimprimir</button><button class="btn pr" data-x>Cerrar</button></div>`,m=>{m.querySelector('[data-x]').onclick=close;m.querySelector('[data-pr]').onclick=()=>ticket(s);const an=m.querySelector('[data-an]');if(an)an.onclick=()=>{modal(`<h2>Anular venta N.º ${s.n}</h2><p>La venta queda registrada como anulada, el stock vuelve y no suma en caja ni reportes.</p><label class="f"><span>Motivo</span><input class="in" id="aw" autofocus></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn dg" data-ok>Anular</button></div>`,m2=>{m2.querySelector('[data-x]').onclick=close;m2.querySelector('[data-ok]').onclick=()=>{s.voided=now();s.voidWhy=m2.querySelector('#aw').value.trim();s.items.forEach(i=>{const p=S.products.find(x=>x.id===i.pid);if(p)p.stock=Math.round((p.stock+i.qty)*1000)/1000;});lg('Venta '+s.n+' anulada');save();close();V.ventas();toast('Venta anulada');};});};});}
+function expV(){const rows=[['numero','fecha','hora','producto','cantidad','precio','subtotal','pago','total_venta','anulada']];S.sales.forEach(s=>s.items.forEach(i=>rows.push([s.n,fD(s.ts),fT(s.ts),i.name,String(i.qty).replace('.',','),String(i.price/100).replace('.',','),String(Math.round(i.price*i.qty)/100).replace('.',','),payN(s.pay),String(s.total/100).replace('.',','),s.voided?'si':''])));dl('ventas_'+slug(S.biz.name)+'_'+stamp()+'.csv','﻿'+rows.map(r=>r.map(csvCell).join(';')).join('\n'),'text/csv');}
+
+/* ----- Reportes ----- */
+let rp='hoy';
+V.reportes=function(){const t=d0(now());const dw=(new Date(t).getDay()+6)%7;const R={hoy:[t,t+864e5,'Hoy'],ayer:[t-864e5,t,'Ayer'],sem:[t-dw*864e5,t+864e5,'Esta semana'],mes:[new Date(new Date(t).getFullYear(),new Date(t).getMonth(),1).getTime(),t+864e5,'Este mes'],d30:[t-29*864e5,t+864e5,'Últimos 30 días']};const [a,b]=R[rp];const r=sumR(a,b);
+ const by={};PAYS.forEach(p=>by[p[0]]=0);r.L.forEach(s=>by[s.pay]+=s.total);const top={};r.L.forEach(s=>s.items.forEach(i=>{const k=i.name;top[k]=top[k]||{q:0,t:0,u:i.unit};top[k].q+=i.qty;top[k].t+=Math.round(i.price*i.qty)-Math.round(Math.round(i.price*i.qty)*(s.discPct||0)/100);}));const T=Object.entries(top).sort((x,y)=>y[1].t-x[1].t).slice(0,10);
+ const days=[];for(let d=Math.max(a,b-14*864e5);d<b;d+=864e5)days.push([d,sumR(d,d+864e5).t]);const mx=Math.max(1,...days.map(d=>d[1]));const hasCost=r.L.some(s=>s.items.some(i=>i.cost>0));
+ $('#view').innerHTML=`<div class="cats">${Object.entries(R).map(([k,v])=>`<button data-rp="${k}" class="${k===rp?'on':''}">${v[2]}</button>`).join('')}</div>
+ <div class="grid g4">${card('',`<div class="kpi"><small>Vendido</small><b>${$m(r.t)}</b></div>`)}${card('',`<div class="kpi"><small>Ventas</small><b>${r.n}</b></div>`)}${card('',`<div class="kpi"><small>Ticket promedio</small><b>${$m(r.n?Math.round(r.t/r.n):0)}</b></div>`)}${card('',`<div class="kpi"><small>Ganancia estimada</small><b>${hasCost?$m(r.t-r.c):'—'}</b><div class="mut sm">${hasCost?'según los costos cargados':'cargá costos en Productos'}</div></div>`)}</div>
+ <div class="grid g2" style="margin-top:1rem">${card('Ventas por día',days.length>1?`<div style="display:flex;align-items:flex-end;gap:4px;height:150px">${days.map(d=>`<div title="${fD(d[0])}: ${$m(d[1])}" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div style="background:var(--or);border-radius:4px 4px 0 0;height:${Math.max(2,d[1]/mx*100)}%"></div><div class="mut" style="font-size:.65rem;text-align:center">${new Date(d[0]).getDate()}</div></div>`).join('')}</div>`:'<p class="mut">Elegí un período de varios días para ver el gráfico.</p>')}
+ ${card('Por forma de pago',`<table class="t">${PAYS.map(p=>`<tr><td>${p[1]}</td><td class="r">${$m(by[p[0]])}</td><td class="r mut sm">${r.t?Math.round(by[p[0]]/r.t*100):0} %</td></tr>`).join('')}</table>`)}
+ ${card('Más vendidos',T.length?`<table class="t"><thead><tr><th>Producto</th><th class="r">Cant.</th><th class="r">Total</th></tr></thead>${T.map(([n,v])=>`<tr><td>${esc(n)}</td><td class="r">${$q(v.q)}${v.u==='kg'?' kg':''}</td><td class="r">${$m(v.t)}</td></tr>`).join('')}</table>`:'<p class="mut">Sin ventas en el período.</p>')}
+ ${card('Poco stock',lowStock().length?`<table class="t">${lowStock().map(p=>`<tr><td>${esc(p.name)}</td><td class="r no-t">${$q(p.stock)}</td><td class="r mut sm">mín. ${$q(p.min)}</td></tr>`).join('')}</table>`:'<p class="mut">Nada por debajo del mínimo.</p>')}
+ ${card('🚀 ¿Querés reportes más completos?',`<p class="mut">En el Sistema VB tenés reportes por vendedor, por hora, rentabilidad por categoría, compras a proveedores, finanzas y un asistente con inteligencia artificial que te sugiere qué reponer y qué promocionar.</p><button class="btn pr" data-go3="mejorar">Ver el Sistema VB</button>`,'upc')}</div>`;
+ $$('[data-rp]').forEach(b=>b.onclick=()=>{rp=b.dataset.rp;V.reportes();});bindCommon();};
+
+/* ----- Configuración ----- */
+V.config=function(){const B=S.biz,k=bkState();
+ $('#view').innerHTML=`<div class="grid g2">
+ ${card('Datos del negocio',`<label class="f"><span>Nombre del negocio *</span><input class="in" id="bn" value="${esc(B.name)}"></label><label class="f"><span>Dirección</span><input class="in" id="ba" value="${esc(B.addr)}"></label><div class="grid" style="grid-template-columns:1fr 1fr;gap:.6rem"><label class="f"><span>Teléfono / WhatsApp</span><input class="in" id="bp" value="${esc(B.phone)}"></label><label class="f"><span>CUIT (opcional)</span><input class="in" id="bc" value="${esc(B.cuit)}"></label></div><button class="btn pr" id="bs">Guardar datos</button>`)}
+ ${card('Ticket',`<label class="f"><span>Imprimir ticket</span><select class="in" id="tt"><option value="1" ${B.ticket?'selected':''}>Sí, ofrecer imprimir al cobrar</option><option value="0" ${!B.ticket?'selected':''}>No uso impresora</option></select></label><label class="f"><span>Ancho del papel</span><select class="in" id="tw"><option value="80" ${B.w!==58?'selected':''}>80 mm</option><option value="58" ${B.w===58?'selected':''}>58 mm</option></select></label><label class="f"><span>Mensaje al pie</span><input class="in" id="tm" value="${esc(B.msg)}"></label><div class="row"><button class="btn pr" id="ts">Guardar</button><button class="btn" id="tp">🖨 Imprimir prueba</button></div><p class="mut sm">Funciona con cualquier impresora instalada en Windows (térmica o común). El ticket es un comprobante interno, no una factura.</p>`)}
+ ${card('💾 Copias de seguridad',`<p>Última copia: <b class="${k.days===null||k.days>=7?'no-t':''}">${S.backup.last?fDT(S.backup.last):'nunca'}</b></p><p class="mut sm">Tus datos viven <b>sólo en esta computadora</b>. Guardá una copia al menos una vez por día (al cerrar la caja) y pasala a un pendrive, a tu correo o a tu Drive. Si cambiás de computadora, instalá el programa en la nueva y restaurá la última copia.</p><div class="row"><button class="btn pr" id="bk">💾 Guardar copia ahora</button><button class="btn" id="rs">♻ Restaurar una copia</button></div>`)}
+ ${card('🔒 Seguridad',`<label class="f"><span>PIN para entrar al sistema (4 a 8 números, opcional)</span><input class="in" id="pin" inputmode="numeric" maxlength="8" placeholder="${S.pin?'•••• (hay un PIN puesto)':'Sin PIN'}"></label><div class="row"><button class="btn pr" id="ps">Guardar PIN</button>${S.pin?'<button class="btn dg" id="pq">Quitar PIN</button>':''}</div><p class="mut sm">Con PIN, el sistema lo pide al abrirse y podés bloquearlo con 🔒. Sirve para que otros no miren ni vendan sin permiso. Anotalo en un lugar seguro: si lo olvidás, se entra restaurando tu última copia de seguridad.</p>`)}
+ ${card('🚀 Mejorá tu sistema',`<p class="mut">Esta es la <b>edición gratuita</b> de VB Punto de Venta. Vincular Business arma sistemas completos para cada rubro: almacenes, kioscos, distribuidoras, gastronomía, gimnasios, estética, talleres y más.</p><ul><li>☁️ Nube: copias automáticas y ver tu negocio desde el celular</li><li>👥 Varias cajas, usuarios y permisos</li><li>📒 Clientes, cuenta corriente y fidelización</li><li>🛍️ Tienda online y pedidos por WhatsApp</li><li>🧾 Facturación electrónica, proveedores y compras</li><li>🤖 Asistente con inteligencia artificial</li></ul><div class="row"><button class="btn pr" data-go3="mejorar">Ver planes y pedir mejora</button><a class="btn" href="${APP.web}" target="_blank" rel="noopener" style="color:#111">🌐 Ver sistemas en la web</a></div>`,'upc')}
+ ${card('Responsabilidad sobre los datos',`<p class="sm">${WEB?'<b>Versión en el navegador:</b> los datos se guardan en este navegador; borrar los datos de navegación los elimina. ':''}VB Punto de Venta – Edición gratuita funciona <b>íntegramente en esta computadora</b>, sin internet y sin conexión con servidores de Vincular Business. <b>Vincular Business no guarda, no ve ni puede recuperar tu información.</b> El cuidado de los datos y de sus copias de seguridad es responsabilidad del comercio. El programa se entrega <b>«tal cual»</b>, sin garantías, y Vincular Business no se responsabiliza por pérdidas de información, fallas del equipo, virus, borrados o errores de carga. Los tickets que emite no son comprobantes fiscales.</p><p class="mut sm">Aceptado el ${S.setup.acceptedAt?fDT(S.setup.acceptedAt):'—'}${S.setup.acceptedBy?' por '+esc(S.setup.acceptedBy):''}.</p>`)}
+ ${card('Acerca de',`<p class="sm"><b>${APP.name}</b> ${APP.ver} · ${APP.ed}<br>Hecho por <b>Vincular Business</b> · <a href="${APP.web}" target="_blank" rel="noopener">vincularbusiness.com.ar</a></p><div class="row"><button class="btn" data-wa="Hola Vincular Business, necesito ayuda con VB Punto de Venta (edición gratuita).">💬 Pedir ayuda por WhatsApp</button></div><details style="margin-top:.8rem"><summary class="sm mut" style="cursor:pointer">Zona peligrosa</summary><p class="sm">Borra todos los productos, ventas y cierres de esta computadora. No se puede deshacer.</p><button class="btn dg" id="wipe">Borrar todos los datos</button></details>`)}
+ </div>`;
+ const g=id=>$(id);
+ g('#bs').onclick=()=>{const n=g('#bn').value.trim();if(!n)return toast('El nombre es obligatorio');Object.assign(S.biz,{name:n,addr:g('#ba').value.trim(),phone:g('#bp').value.trim(),cuit:g('#bc').value.trim()});save();toast('✔ Datos guardados');};
+ g('#ts').onclick=()=>{S.biz.ticket=g('#tt').value==='1';S.biz.w=+g('#tw').value;S.biz.msg=g('#tm').value.trim();save();toast('✔ Ticket guardado');};
+ g('#tp').onclick=()=>ticket({n:0,ts:now(),items:[{name:'Producto de prueba',qty:2,price:150000,unit:'u'}],sub:300000,disc:0,total:300000,pay:'ef',recv:500000,change:200000});
+ g('#bk').onclick=()=>{backup();setTimeout(V.config,50);};g('#rs').onclick=restore;
+ g('#ps').onclick=()=>{const p=g('#pin').value.trim();if(!/^\d{4,8}$/.test(p))return toast('El PIN tiene que tener de 4 a 8 números');S.pin=p;save();toast('✔ PIN guardado');V.config();lockUI();};
+ const pq=g('#pq');if(pq)pq.onclick=()=>ask('Quitar PIN','El sistema va a abrir sin pedir PIN.',()=>{S.pin='';save();V.config();lockUI();},'Quitar');
+ g('#wipe').onclick=()=>modal(`<h2 class="no-t">Borrar todos los datos</h2><p>Se borran <b>todos</b> los productos (${S.products.length}), ventas (${S.sales.length}) y cierres de caja. <b>No se puede deshacer.</b></p><p>Primero guardá una copia de seguridad. Para confirmar escribí <b>BORRAR</b>:</p><input class="in" id="wc" autofocus><div class="row" style="justify-content:flex-end;margin-top:.8rem"><button class="btn" data-bkw>💾 Guardar copia antes</button><button class="btn" data-x>Cancelar</button><button class="btn dg" data-ok>Borrar todo</button></div>`,m=>{m.querySelector('[data-x]').onclick=close;m.querySelector('[data-bkw]').onclick=backup;m.querySelector('[data-ok]').onclick=async()=>{if(m.querySelector('#wc').value.trim().toUpperCase()!=='BORRAR')return toast('Escribí BORRAR para confirmar');S=DEF();try{const db=await idb();db.transaction('kv','readwrite').objectStore('kv').delete(KEY);}catch(e){}close();start();};});
+ bindCommon();};
+
+/* ----- Mejorá tu sistema ----- */
+V.mejorar=function(){const P=[
+ ['g','Gratis en el navegador','Para empezar hoy, sin instalar nada',WEB?'act':'',['1 caja','Productos, stock y ventas','Caja con apertura y cierre','Reportes básicos','Datos guardados en este navegador (copias a mano)']],
+ ['i','Instalado en tu computadora','Pago único · lo hacemos nosotros',WEB?'hl':'act',INSTALA],
+ ['vb','Sistema VB','Abono mensual · para crecer','',['☁️ Nube: copias automáticas y tu negocio en el celular','👥 Varias cajas, usuarios y permisos','📒 Clientes, fiado y cuenta corriente','🧾 Facturación electrónica, proveedores y compras','🛍️ Tienda online y pedidos por WhatsApp','🤖 Asistente con inteligencia artificial y reportes avanzados']]];
+ $('#view').innerHTML=`<div class="card upc" style="margin-bottom:1rem"><h3 style="font-size:1.3rem">Tu negocio merece un sistema que crezca con vos</h3><p class="mut" style="max-width:780px">${WEB?'Empezaste gratis en el navegador. El paso siguiente es que <b>vayamos a tu negocio y te lo dejemos instalado</b> como programa, con tus productos cargados, la impresora andando y todo explicado. ':'Ya tenés VB Punto de Venta instalado. '}Cuando quieras más, te armamos el <b>Sistema VB</b> con los módulos para tu rubro. <b>Pasamos tus productos y ventas</b> desde tu copia de seguridad: no perdés nada.</p><div class="row">${WEB?'<button class="btn pr lg" data-pl="i">🛠 Que me lo instalen</button>':''}<button class="btn ${WEB?'':'pr'} lg" data-pl="vb">🚀 Quiero el Sistema VB</button><button class="btn lg" data-wa="Hola Vincular Business, uso VB Punto de Venta (gratis) y tengo una consulta.">💬 WhatsApp</button><a class="btn lg" href="${APP.web}" target="_blank" rel="noopener">🌐 Ver demos</a></div></div>
+ <div class="plans">${P.map(p=>`<div class="plan ${p[3]==='hl'?'hl':''}"><h4>${p[1]}</h4><div class="mut sm">${p[2]}</div><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul>${p[3]==='act'?'<span class="tag ok">Lo que usás hoy</span>':p[0]==='g'?'':`<button class="btn ${p[3]==='hl'?'pr':''}" data-pl="${p[0]}">${p[0]==='i'?'Que me lo instalen':'Quiero el Sistema VB'}</button>`}${p[0]==='i'?'<p class="mut sm" style="margin:.5rem 0 0">Pago único, sin abono. Consultá el precio por WhatsApp.</p>':''}</div>`).join('')}</div>
+ <div class="card" style="margin-top:1rem"><h3>¿Cómo es el paso?</h3><ol class="sm"><li>Nos escribís desde acá y te contactamos.</li><li>Vemos juntos qué necesita tu negocio y te pasamos el precio.</li><li>Guardás una copia de seguridad y nosotros pasamos tus datos.</li><li>Te lo dejamos funcionando y te enseñamos a usarlo.</li></ol></div>`;
+ $$('[data-pl]').forEach(b=>b.onclick=()=>pedir(b.dataset.pl));bindCommon();};
+function pedir(plan){const st={p:S.products.length,s:okSales().length,c:S.cierres.length};modal(`<h2>${plan==='i'?'🛠 Que me lo instalen':'📝 Pedir la mejora'}</h2><p class="mut sm">Se abre WhatsApp con este mensaje armado para Vincular Business. Lo revisás y lo enviás vos.</p>
+ <label class="f"><span>Tu nombre</span><input class="in" id="rn" value="${esc(S.setup.acceptedBy||'')}" autofocus></label>
+ <label class="f"><span>Nombre del negocio</span><input class="in" id="rb" value="${esc(S.biz.name)}"></label>
+ <label class="f"><span>Rubro</span><input class="in" id="rr" value="${esc(S.biz.rubro||'')}" placeholder="Ej.: almacén, kiosco, ferretería, pizzería…"></label>
+ <label class="f"><span>¿Qué te gustaría sumar?</span><textarea class="in" id="rq" rows="3" placeholder="Ej.: nube, fiado, tienda online, varias cajas…">${plan==='i'?'Quiero que me lo instalen en mi computadora (pago único).':plan==='vb'?'Me interesa el Sistema VB.':''}</textarea></label>
+ <div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>💬 Abrir WhatsApp</button></div>`,m=>{m.querySelector('[data-x]').onclick=close;m.querySelector('[data-ok]').onclick=()=>{const v=id=>m.querySelector(id).value.trim();const t=''+(plan==='i'?'Hola Vincular Business! Quiero que me instalen VB Punto de Venta en mi computadora.':'Hola Vincular Business! Quiero mejorar mi sistema.')+'\n\nNombre: '+(v('#rn')||'—')+'\nNegocio: '+(v('#rb')||'—')+'\nRubro: '+(v('#rr')||'—')+'\nQuiero sumar: '+(v('#rq')||'—')+'\n\nHoy uso VB Punto de Venta gratis ('+st.p+' productos, '+st.s+' ventas).\n(Enviado desde '+APP.name+' '+APP.ver+')';lg('Pedido de mejora enviado');save(false);close();window.open('https://wa.me/'+APP.wa+'?text='+encodeURIComponent(t),'_blank','noopener');};});}
+
+/* ----- Ayuda (manual dentro del sistema) ----- */
+V.ayuda=function(){$('#view').innerHTML=`<div class="card help" style="max-width:900px">
+<h2>👋 Bienvenido a VB Punto de Venta</h2><p>Un sistema simple para vender, controlar el stock y la caja de tu negocio. Funciona <b>sin internet</b> y todo queda guardado <b>en esta computadora</b>.</p>
+<h2>1 · Cargar productos</h2><ol><li>Entrá a <b>📦 Productos</b> → <b>＋ Nuevo producto</b>.</li><li>Completá nombre y precio (obligatorios). Si tenés lector, hacé clic en «Código» y escaneá.</li><li>Opcional: costo (para ver la ganancia), stock y mínimo (te avisa cuando queda poco).</li><li>Para productos sueltos (fiambre, verdura, a granel) elegí «Se vende por: Kilo».</li><li><b>Muchos productos:</b> usá <b>⬆ Importar planilla</b>. Bajá la planilla de ejemplo, completala en Excel y guardala como CSV.</li></ol>
+<h2>2 · Abrir la caja</h2><p>En <b>💵 Caja</b> → <b>Abrir caja</b>, ingresá el efectivo con el que empezás (el cambio). Si te olvidás, el sistema te lo pide en la primera venta.</p>
+<h2>3 · Vender</h2><ol><li>En <b>🛒 Vender</b> buscá el producto por nombre o escaneá el código (el lector agrega solo).</li><li>Ajustá cantidades con <b>+</b> y <b>−</b>. Para algo no cargado usá <b>＋ Importe libre</b>.</li><li>Elegí la forma de pago. En efectivo podés poner con cuánto paga y te calcula el vuelto.</li><li>Tocá <b>✔ Cobrar</b>. Si tenés impresora, imprimí el ticket.</li></ol>
+<h2>4 · Ventas y anulaciones</h2><p>En <b>🧾 Ventas</b> elegís el día, ves cada venta, la reimprimís o la anulás (el stock vuelve). Las ventas anuladas quedan registradas.</p>
+<h2>5 · Cerrar la caja</h2><ol><li>En <b>💵 Caja</b> registrá retiros o gastos del día si los hubo.</li><li>Tocá <b>Cerrar caja</b>, contá el efectivo e ingresalo: te muestra si sobra o falta.</li><li>Imprimí el cierre si querés y <b>guardá la copia de seguridad</b>.</li></ol>
+<h2>6 · 💾 Copias de seguridad (muy importante)</h2><ul><li>Todo se guarda <b>sólo en esta computadora</b>. Si se rompe o se formatea, sin copia se pierde todo.</li><li>Tocá <b>💾 Copia</b> (arriba a la derecha) cada día. Se baja un archivo <b>.vbpv</b> a <b>Descargas</b>.</li><li><b>Pasalo a un pendrive, mandalo por correo o subilo a Drive.</b> Una copia en la misma PC no sirve si la PC falla.</li><li>Para recuperar: <b>⚙️ Configuración → ♻ Restaurar una copia</b> y elegí el archivo.</li><li>Cambio de computadora: instalá VB Punto de Venta en la nueva y restaurá la última copia.</li></ul>
+<h2>7 · Reportes</h2><p>En <b>📊 Reportes</b> ves lo vendido, el ticket promedio, la ganancia estimada, formas de pago, los más vendidos y lo que tiene poco stock.</p>
+<h2>8 · Configuración</h2><ul><li>Datos del negocio (salen en el ticket).</li><li>Ticket: ancho del papel (58 u 80 mm) y mensaje.</li><li>PIN de acceso opcional y botón 🔒 para bloquear.</li></ul>
+<h2>⌨ Teclas rápidas (como en el Sistema VB)</h2><p>En <b>Vender</b> tenés la barra de botones con teclas F arriba. Desde cualquier otra pantalla, <kbd>F1</kbd> te lleva a Vender.</p>
+<table class="t" style="max-width:640px"><tr><td><kbd>F1</kbd> Efectivo</td><td><kbd>F2</kbd> Débito</td><td><kbd>F3</kbd> Crédito</td></tr><tr><td><kbd>F4</kbd> Transferencia / QR</td><td><kbd>F5</kbd> Descuento</td><td><kbd>F6</kbd> Importe libre</td></tr><tr><td><kbd>F7</kbd> Borrar venta</td><td><kbd>F8</kbd> Reimprimir último ticket</td><td><kbd>F9</kbd> Cantidad</td></tr><tr><td><kbd>F10</kbd> Precio (sólo esta venta)</td><td><kbd>F11</kbd> Ir al buscador</td><td><kbd>F12</kbd> <b>Cobrar</b></td></tr></table>
+<ul><li><kbd>F9</kbd> y <kbd>F10</kbd> cambian la línea marcada (la última agregada, o la que toques).</li><li>Escribí <b>3*</b> y escaneá (o escribí el código) para sumar 3 unidades de una vez.</li><li><kbd>Enter</kbd> agrega el producto buscado; en el pago en efectivo, cobra.</li><li>Con una ventana abierta, <kbd>F12</kbd> confirma y <kbd>Esc</kbd> la cierra. Después de cobrar, <kbd>Enter</kbd> o <kbd>F12</kbd> empieza la venta siguiente.</li></ul>
+<h2>Preguntas frecuentes</h2><ul><li><b>¿Necesita internet?</b> No. Sólo para abrir WhatsApp o la web de Vincular Business.</li><li><b>¿Puedo usarlo en dos computadoras a la vez?</b> No: cada computadora tiene sus propios datos. Para varias cajas conectadas está el Sistema VB con nube.</li><li><b>¿Es factura?</b> No, el ticket es un comprobante interno.</li><li><b>¿Vincular Business ve mis datos?</b> No. No salen nunca de esta computadora.</li></ul>
+<h2>¿Necesitás ayuda o querés más?</h2><div class="row"><button class="btn" data-wa="Hola Vincular Business, necesito ayuda con VB Punto de Venta (edición gratuita).">💬 Ayuda por WhatsApp</button><button class="btn pr" data-go3="mejorar">🚀 Mejorá tu sistema</button></div></div>`;bindCommon();};
+
+/* ---------- primer uso ---------- */
+function wizard(){$('#app').hidden=true;let w=$('#wz');if(!w){w=document.createElement('div');w.id='wz';document.body.appendChild(w);}
+ w.innerHTML=`<div class="wz"><div class="card"><div class="row" style="margin-bottom:.4rem"><svg viewBox="0 0 96 96" width="44" height="44"><rect width="96" height="96" rx="24" fill="#000"/><g transform="translate(16.4 23) scale(.62)"><path d="M8 20 L38 80 L68 20" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#FF7A1A" stroke-width="8" stroke-linecap="round"><path d="M82 18a22 22 0 0 1 0 26"/><path d="M97 7a40 40 0 0 1 0 48"/></g></g></svg><div><h2 style="margin:0">Bienvenido a VB Punto de Venta</h2><span class="free">EDICIÓN GRATUITA</span></div></div>
+ <p class="mut">Configuremos tu negocio en un minuto. Todo lo podés cambiar después en Configuración.</p>
+ <label class="f"><span>Nombre del negocio *</span><input class="in" id="w1" autofocus placeholder="Ej.: Almacén Don José"></label>
+ <div class="grid" style="grid-template-columns:1fr 1fr;gap:.6rem"><label class="f"><span>Rubro</span><input class="in" id="w5" placeholder="Ej.: almacén, kiosco, ferretería"></label><label class="f"><span>Dirección</span><input class="in" id="w2"></label></div>
+ <div class="grid" style="grid-template-columns:1fr 1fr;gap:.6rem"><label class="f"><span>Teléfono / WhatsApp</span><input class="in" id="w3"></label><label class="f"><span>Tu nombre (responsable)</span><input class="in" id="w4"></label></div>
+ <div class="card" style="box-shadow:none;background:var(--was);border-color:rgba(245,158,11,.45);margin-top:.8rem"><b>⚠ Importante — leé antes de empezar</b><ul class="sm" style="margin:.4rem 0;padding-left:1.1rem">
+  ${WEB?'<li><b>Versión en el navegador:</b> tus datos quedan guardados en <b>este navegador de esta computadora</b>. Si borrás el historial o los datos de navegación, o usás otra computadora, <b>no los vas a ver</b>.</li>':''}<li>Este programa funciona <b>sólo en esta computadora</b>. Tus datos <b>no se guardan en servidores</b> de Vincular Business: nosotros no los vemos ni podemos recuperarlos.</li>
+  <li><b>Vos sos responsable de hacer copias de seguridad</b> (botón 💾 Copia) y guardarlas fuera de la computadora (pendrive, correo o Drive).</li>
+  <li>Se entrega <b>«tal cual»</b>, sin garantías. Vincular Business no se responsabiliza por pérdidas de datos, fallas del equipo, virus o errores de carga.</li>
+  <li>El ticket es un comprobante interno: <b>no reemplaza a la factura</b>.</li></ul>
+  <label class="row" style="gap:.5rem;align-items:flex-start;flex-wrap:nowrap;margin-top:.4rem;cursor:pointer"><input type="checkbox" id="wok" style="width:20px;height:20px;margin-top:2px"><span class="sm"><b>Leí y acepto.</b> Entiendo que mis datos quedan sólo en esta computadora y que hacer las copias de seguridad es mi responsabilidad.</span></label></div>
+ <label class="row" style="gap:.5rem;align-items:flex-start;flex-wrap:nowrap;margin-top:.7rem;cursor:pointer"><input type="checkbox" id="wnov" style="width:20px;height:20px;margin-top:2px"><span class="sm"><b>Quiero ayuda y novedades por WhatsApp</b> (opcional). Al empezar se abre WhatsApp con un mensaje para Vincular Business; lo enviás vos.</span></label>
+ <div class="row" style="justify-content:flex-end;margin-top:1rem"><button class="btn" id="wrs">♻ Ya tengo una copia: restaurar</button><button class="btn pr lg" id="wgo">Empezar</button></div></div>
+ <p class="mut sm" style="text-align:center">VB Punto de Venta ${APP.ver} · Vincular Business · vincularbusiness.com.ar</p></div>`;
+ w.querySelector('#wrs').onclick=()=>{if(!w.querySelector('#wok').checked)return toast('Primero leé y aceptá el aviso');restore();};
+ w.querySelector('#wgo').onclick=()=>{const n=w.querySelector('#w1').value.trim();if(!n)return toast('Escribí el nombre del negocio');if(!w.querySelector('#wok').checked)return toast('Tenés que aceptar el aviso para continuar');
+  Object.assign(S.biz,{name:n,addr:w.querySelector('#w2').value.trim(),phone:w.querySelector('#w3').value.trim(),rubro:w.querySelector('#w5').value.trim()});if(w.querySelector('#wnov').checked){const t='Hola Vincular Business! Empecé a usar VB Punto de Venta gratis y quiero recibir ayuda y novedades.\n\nNegocio: '+n+'\nRubro: '+(S.biz.rubro||'—')+'\nNombre: '+(w.querySelector('#w4').value.trim()||'—')+'\n('+(WEB?'versión navegador':'versión instalada')+' '+APP.ver+')';window.open('https://wa.me/'+APP.wa+'?text='+encodeURIComponent(t),'_blank','noopener');}S.setup={done:true,acceptedAt:now(),acceptedBy:w.querySelector('#w4').value.trim(),ver:APP.ver};lg('Sistema configurado');save();start();};}
+
+/* ---------- PIN ---------- */
+let unlocked=false;
+function lockUI(){$('#lockBtn').hidden=!S.pin;}
+$('#lockBtn').onclick=()=>{unlocked=false;start();};
+function lock(){let l=$('#lk');if(!l){l=document.createElement('div');l.id='lk';l.className='lock';document.body.appendChild(l);}
+ l.innerHTML=`<div class="box"><h2>${esc(S.biz.name)}</h2><p style="color:#9aa1ab">Ingresá tu PIN</p><input class="in" id="lp" type="password" inputmode="numeric" maxlength="8" autofocus style="text-align:center;font-size:1.6rem;letter-spacing:.4em;background:#16181b;color:#fff;border-color:#333"><button class="btn pr lg" id="lgo" style="width:100%;margin-top:.8rem">Entrar</button><p class="sm" style="color:#727b88;margin-top:1.2rem">¿Olvidaste el PIN? Podés entrar restaurando tu última copia de seguridad. <a href="#" id="lrs" style="color:#ff8f3f">Restaurar copia</a></p></div>`;
+ const i=l.querySelector('#lp');setTimeout(()=>i.focus(),30);const ok=()=>{if(i.value===S.pin){unlocked=true;l.remove();start();}else{i.value='';toast('PIN incorrecto');}};l.querySelector('#lgo').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok();};l.querySelector('#lrs').onclick=e=>{e.preventDefault();restore();};}
+
+/* ---------- arranque ---------- */
+function start(){const wz=$('#wz');if(!S.setup.done){wizard();return;}if(wz)wz.remove();if(S.pin&&!unlocked){$('#app').hidden=true;lock();return;}$('#app').hidden=false;lockUI();nav();go(cur);}
+window.addEventListener('beforeunload',e=>{if(CART.length){e.preventDefault();e.returnValue='';}});
+(async()=>{try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}const st=await load();if(st&&st.setup)S=fix(st);start();})();
+</script>
+</body>
+</html>
