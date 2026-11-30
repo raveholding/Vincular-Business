@@ -72,6 +72,18 @@ const TODAS_DEMOS: Demo[] = [
     ejemplos: 'Consultorio médico, odontológico, clínica multiespecialidad, kinesiología, nutrición',
     puntos: ['Sala de espera en vivo y turnos online', 'Historia clínica y odontograma', 'Obras sociales, copagos y liquidación de profesionales'],
     repo: 'VB-CentrodeSalud', estado: 'lista', acceso: 'Usuario Administrador · PIN 1111', destacado: 'Nuevo: historia clínica, odontograma y copagos' },
+  { id: 'contable', nombre: 'Estudios contables', modelo: 'Llevás la cartera de clientes con sus impuestos, vencimientos y datos de ARCA',
+    ejemplos: 'Estudio contable, contador independiente, asesor impositivo, estudio con inversiones',
+    puntos: ['Ficha de cada cliente: comprobantes, IVA, Ingresos Brutos, Ganancias y Monotributo', 'Datos de ARCA de toda la cartera: deudas, Domicilio Fiscal Electrónico y Mis Comprobantes', 'Agenda de vencimientos por CUIT, recategorización y reportes con tu marca'],
+    repo: 'VBContabledemo', estado: 'lista', url: 'https://raveholding.github.io/VBContabledemo/#acceso', acceso: 'Entrar como Administrador · tocá «Datos de ejemplo» para ver 6 clientes', destacado: 'Nuevo: conexión real con ARCA y alerta de recategorización' },
+  { id: 'camping', nombre: 'Clubes de camping', modelo: 'Socios y visitantes que acampan, consumen y usan pileta y canchas',
+    ejemplos: 'Camping, club de campo, complejo de cabañas, balneario, club con pileta y canchas',
+    puntos: ['Mapa del predio con check-in y check-out por parcela', 'Bar y restaurante con consumos cargados a la parcela', 'Pileta, canchas con seña, subalquileres y caja con contabilidad'],
+    repo: 'SVBClubcampingDemo', estado: 'lista', url: 'https://raveholding.github.io/SVBClubcampingDemo/', acceso: 'Abre directo, con datos de ejemplo', destacado: 'Todo lo que consume el acampante va a su parcela y se cobra al salir' },
+  { id: 'estacionamiento', nombre: 'Playas de estacionamiento', modelo: 'Cocheras por hora, por día y mensuales, con convenios',
+    ejemplos: 'Playa de estacionamiento, garaje, cocheras mensuales, estacionamiento de hotel',
+    puntos: ['Mapa de la playa con ingreso por patente y ticket con QR', 'Tarifa por hora, día, nocturna y mensuales con control de morosos', 'Cuentas de hoteles, lavadero y taller subalquilados, y caja con cierre ciego'],
+    repo: 'SVBEstacionamientoDemo', estado: 'lista', url: 'https://raveholding.github.io/SVBEstacionamientoDemo/', acceso: 'Abre directo, con datos de ejemplo', destacado: 'Mapa de cocheras en vivo y cobro de salida en segundos' },
 ];
 export const DEMOS = TODAS_DEMOS.filter((d) => !d.oculta);
 
