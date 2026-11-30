@@ -75,7 +75,7 @@ const TODAS_DEMOS: Demo[] = [
   { id: 'contable', nombre: 'Estudios contables', modelo: 'Llevás la cartera de clientes con sus impuestos, vencimientos y datos de ARCA',
     ejemplos: 'Estudio contable, contador independiente, asesor impositivo, estudio con inversiones',
     puntos: ['Ficha de cada cliente: comprobantes, IVA, Ingresos Brutos, Ganancias y Monotributo', 'Datos de ARCA de toda la cartera: deudas, Domicilio Fiscal Electrónico y Mis Comprobantes', 'Agenda de vencimientos por CUIT, recategorización y reportes con tu marca'],
-    repo: 'VBContabledemo', estado: 'lista', url: 'https://raveholding.github.io/VBContabledemo/#acceso', acceso: 'Entrar como Administrador · tocá «Datos de ejemplo» para ver 6 clientes', destacado: 'Nuevo: conexión real con ARCA y alerta de recategorización' },
+    repo: 'VBContabledemo', estado: 'lista', url: 'https://raveholding.github.io/VBContabledemo/#acceso', acceso: 'Entrar como Administrador · después «Ver con datos de ejemplo» (6 clientes)', destacado: 'Nuevo: conexión real con ARCA y alerta de recategorización' },
   { id: 'camping', nombre: 'Clubes de camping', modelo: 'Socios y visitantes que acampan, consumen y usan pileta y canchas',
     ejemplos: 'Camping, club de campo, complejo de cabañas, balneario, club con pileta y canchas',
     puntos: ['Mapa del predio con check-in y check-out por parcela', 'Bar y restaurante con consumos cargados a la parcela', 'Pileta, canchas con seña, subalquileres y caja con contabilidad'],
