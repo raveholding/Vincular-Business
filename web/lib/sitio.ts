@@ -42,7 +42,7 @@ const TODAS_DEMOS: Demo[] = [
   { id: 'bazar', nombre: 'Bazar, hogar y temporada', modelo: 'Vendés artículos para la casa, electro y temporada, en el local y online',
     ejemplos: 'Bazar, artículos de cocina, electro, regalería, cotillón, deco y temporada',
     puntos: ['Tienda online con checkout y cuenta regresiva de temporada', 'Combos y 2x1 automáticos, precio por mayor y cupones', 'Pedidos online, envíos y retiro con el mismo stock del local'],
-    repo: 'BazarsaltaDemo', estado: 'lista', url: 'https://raveholding.github.io/BazarsaltaDemo/', acceso: 'Abre la tienda · equipo: «Acceso del equipo», ADMIN · PIN 1234', destacado: 'Nuevo: catálogo de temporada con Mercado Pago y transferencia' },
+    repo: 'VB-Demo-Bazar', estado: 'lista', url: 'https://raveholding.github.io/VB-Demo-Bazar/', acceso: 'Abre la tienda · equipo: «Acceso del equipo», ADMIN · PIN 1234', destacado: 'Nuevo: catálogo de temporada con Mercado Pago y transferencia' },
   { id: 'mayorista', nombre: 'Mayoristas', modelo: 'Vendés por mayor a comercios y también al público, desde el mismo mostrador',
     ejemplos: 'Mayorista de bebidas, almacén mayorista, golosinería, licorería y limpieza por mayor',
     puntos: ['Precio por display, fardo y pallet según la cantidad', 'Consumidor final o comercio con CUIT, crédito y plazo', 'Caja, cierres, stock y cuenta corriente de cada cliente'],
@@ -79,15 +79,15 @@ const TODAS_DEMOS: Demo[] = [
   { id: 'contable', nombre: 'Estudios contables', modelo: 'Llevás la cartera de clientes con sus impuestos, vencimientos y datos de ARCA',
     ejemplos: 'Estudio contable, contador independiente, asesor impositivo, estudio con inversiones',
     puntos: ['Ficha de cada cliente: comprobantes, IVA, Ingresos Brutos, Ganancias y Monotributo', 'Datos de ARCA de toda la cartera: deudas, Domicilio Fiscal Electrónico y Mis Comprobantes', 'Agenda de vencimientos por CUIT, recategorización y reportes con tu marca'],
-    repo: 'VBContabledemo', estado: 'lista', url: 'https://raveholding.github.io/VBContabledemo/#acceso', acceso: 'Entrar como Administrador · después «Ver con datos de ejemplo» (6 clientes)', destacado: 'Nuevo: conexión real con ARCA y alerta de recategorización' },
+    repo: 'SVB-Demo.Contable', estado: 'lista', url: 'https://raveholding.github.io/SVB-Demo.Contable/#acceso', acceso: 'Entrar como Administrador · después «Ver con datos de ejemplo» (6 clientes)', destacado: 'Nuevo: conexión real con ARCA y alerta de recategorización' },
   { id: 'camping', nombre: 'Clubes de camping', modelo: 'Socios y visitantes que acampan, consumen y usan pileta y canchas',
     ejemplos: 'Camping, club de campo, complejo de cabañas, balneario, club con pileta y canchas',
     puntos: ['Mapa del predio con check-in y check-out por parcela', 'Bar y restaurante con consumos cargados a la parcela', 'Pileta, canchas con seña, subalquileres y caja con contabilidad'],
-    repo: 'SVBClubcampingDemo', estado: 'lista', url: 'https://raveholding.github.io/SVBClubcampingDemo/', acceso: 'Abre directo, con datos de ejemplo', destacado: 'Todo lo que consume el acampante va a su parcela y se cobra al salir' },
+    repo: 'SVB-Demo.Clubcamping', estado: 'lista', url: 'https://raveholding.github.io/SVB-Demo.Clubcamping/', acceso: 'Abre directo, con datos de ejemplo', destacado: 'Todo lo que consume el acampante va a su parcela y se cobra al salir' },
   { id: 'estacionamiento', nombre: 'Playas de estacionamiento', modelo: 'Cocheras por hora, por día y mensuales, con convenios',
     ejemplos: 'Playa de estacionamiento, garaje, cocheras mensuales, estacionamiento de hotel',
     puntos: ['Mapa de la playa con ingreso por patente y ticket con QR', 'Tarifa por hora, día, nocturna y mensuales con control de morosos', 'Cuentas de hoteles, lavadero y taller subalquilados, y caja con cierre ciego'],
-    repo: 'SVBEstacionamientoDemo', estado: 'lista', url: 'https://raveholding.github.io/SVBEstacionamientoDemo/', acceso: 'Abre directo, con datos de ejemplo', destacado: 'Mapa de cocheras en vivo y cobro de salida en segundos' },
+    repo: 'SVB-Demo.Estacionamiento', estado: 'lista', url: 'https://raveholding.github.io/SVB-Demo.Estacionamiento/', acceso: 'Abre directo, con datos de ejemplo', destacado: 'Mapa de cocheras en vivo y cobro de salida en segundos' },
 ];
 export const DEMOS = TODAS_DEMOS.filter((d) => !d.oculta);
 
@@ -172,8 +172,8 @@ export const RUBRO_PLAN: RubroPlan[] = [
 // Recomendá y ganá
 export const RECOMIENDA = { cada: 3, descuento: 10 }; // cada 3 negocios activos: 10 % en el próximo pago
 
-export const PORTAL = 'https://raveholding.github.io/SistemaIntegralSVB/#/acceso';
-export const SOPORTE = 'https://raveholding.github.io/SistemaIntegralSVB/#/contacto';
+export const PORTAL = 'https://raveholding.github.io/PortalSVB/#/acceso';
+export const SOPORTE = 'https://raveholding.github.io/PortalSVB/#/contacto';
 
 export const INCLUYE_TODOS = [
   'Sistema base completo con factura ARCA',
