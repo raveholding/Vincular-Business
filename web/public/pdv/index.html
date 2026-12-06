@@ -127,6 +127,80 @@ kbd{display:inline-block;border:1px solid var(--ln);border-bottom-width:2px;bord
  main{padding-bottom:78px}#view{padding:.8rem}#banners{padding:0 .8rem}#tabs{padding:.8rem .8rem 0}#bar{padding:.55rem .8rem}.srch kbd{display:none}.free{display:none}#bar{gap:.4rem}#bar>*{flex:none}#bar .srch{flex:1;min-width:0;padding:.5rem .8rem}#bkBtn,#cjchip{font-size:.72rem;padding:.35rem .55rem}}
 @media print{body>*{display:none!important}}
 
+
+/* V1.3 · Acceso con el diseño de Vincular Business (Almacén RAVE V27.64) */
+
+.lgin{width:100%;--lg-bg:#0B0B0D;--lg-card:rgba(20,20,23,.82);--lg-bd:rgba(255,255,255,.09);--lg-tx:#F4F4F5;--lg-mu:#A1A1AA;--lg-ac:#FF841A;--lg-ac2:#FF9A42;--lg-on:#0B0B0D;--lg-in:#101013;--lg-er:#FF8A80;
+ font-family:'Plus Jakarta Sans',Inter,Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--lg-tx);background:var(--lg-bg);min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1fr;position:relative}
+html[data-theme=light] .lgin{--lg-bg:#F6F6F7;--lg-card:rgba(255,255,255,.92);--lg-bd:rgba(0,0,0,.10);--lg-tx:#18181B;--lg-mu:#52525B;--lg-ac:#E36A00;--lg-ac2:#F27A12;--lg-on:#fff;--lg-in:#fff;--lg-er:#B3261E}
+.lgin *{box-sizing:border-box}
+.lgin h1,.lgin h2{font-family:inherit}
+.lg-form{display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:100vh;min-height:100dvh;padding:12px 18px 16px;gap:12px}
+.lg-util{width:100%;max-width:440px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lg-util .th-seg{margin:0}.lg-util .btn{min-height:36px}
+.lg-card{width:100%;max-width:440px;background:var(--lg-card);border:1px solid var(--lg-bd);border-radius:18px;padding:24px 22px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.lg-id{text-align:center;margin-bottom:14px}
+.lg-id img{border-radius:12px;display:block;margin:0 auto 10px;height:56px;width:auto;max-width:180px;object-fit:contain;background:none;border:0;border-radius:0}
+.lg-id h1{margin:0;font-size:24px;font-weight:650;letter-spacing:-.01em;color:var(--lg-tx)}
+.lg-id p{margin:2px 0 0;font-size:14px;color:var(--lg-mu)}
+.lg-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--lg-in);border:1px solid var(--lg-bd);border-radius:12px;padding:4px;margin:0 0 16px}
+.lg-seg button{appearance:none;border:0;background:transparent;color:var(--lg-mu);font:inherit;font-size:13px;font-weight:600;min-height:40px;padding:6px 2px;border-radius:9px;cursor:pointer;transition:background .18s,color .18s}
+.lg-seg button:hover{color:var(--lg-tx)}
+.lg-seg button[aria-selected=true]{background:var(--lg-ac);color:var(--lg-on);box-shadow:0 2px 10px rgba(255,132,26,.28)}
+.lgin label{display:block;font-size:13px;font-weight:600;color:var(--lg-mu);margin:12px 0 6px}
+.lgin input{width:100%;height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--lg-bd);background:var(--lg-in);color:var(--lg-tx);font:inherit;font-size:16px;transition:border-color .15s,box-shadow .15s}
+.lgin input:focus{outline:none;border-color:var(--lg-ac);box-shadow:0 0 0 3px rgba(255,132,26,.25)}
+.lg-pw{position:relative}.lg-pw input{padding-right:50px}
+.lg-eye{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;border-radius:8px;background:transparent;color:var(--lg-mu);cursor:pointer;display:grid;place-items:center}
+.lg-eye:hover{color:var(--lg-tx)}.lg-eye:focus-visible{outline:2px solid var(--lg-ac)}
+.lg-aux{display:flex;justify-content:flex-end;margin:8px 0 2px}
+.lgin a{color:var(--lg-ac);text-decoration:none;font-weight:600}.lgin a:hover{text-decoration:underline}
+.lg-g .btn,.lg-g button{width:100%;min-height:48px;border-radius:10px;justify-content:center;background:transparent;border:1px solid var(--lg-bd);color:var(--lg-tx);margin:0}
+.lg-or{display:flex;align-items:center;gap:10px;color:var(--lg-mu);font-size:13px;margin:14px 0 0}
+.lg-or::before,.lg-or::after{content:"";flex:1;height:1px;background:var(--lg-bd)}
+.lg-go{width:100%;height:48px;margin-top:16px;border:0;border-radius:10px;background:var(--lg-ac);color:var(--lg-on);font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background .15s,transform .1s;position:relative}
+.lg-go:hover{background:var(--lg-ac2)}.lg-go:active{transform:scale(.99)}
+.lg-go:disabled{cursor:progress;opacity:.85;color:transparent}
+.lg-go:disabled::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border:3px solid rgba(0,0,0,.25);border-top-color:var(--lg-on);border-radius:50%;animation:lgsp .7s linear infinite}
+@keyframes lgsp{to{transform:rotate(360deg)}}
+.lgin .merr{color:var(--lg-er);font-size:14px;margin-top:10px;min-height:0}.lgin .merr:empty{display:none}
+.lg-back{display:block;text-align:center;margin-top:14px;font-size:14px}
+.lg-help{font-size:14px;line-height:1.5;color:var(--lg-mu);background:var(--lg-in);border:1px solid var(--lg-bd);border-radius:12px;padding:12px 14px;margin:0 0 4px}
+.lg-help b{color:var(--lg-tx)}.lg-help p{margin:0 0 8px}.lg-help p:last-child{margin:0}
+.lg-note{font-size:13px;color:var(--lg-mu);margin:0 0 4px}
+.lg-foot{width:100%;max-width:440px;text-align:center;font-size:12.5px;color:var(--lg-mu)}
+.lg-foot b{color:var(--lg-tx);letter-spacing:.04em}
+.lg-ic{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.lg-ic a{width:40px;height:40px;border-radius:10px;border:1px solid var(--lg-bd);display:grid;place-items:center;color:var(--lg-mu)}
+.lg-ic a:hover{color:var(--lg-ac);border-color:var(--lg-ac);text-decoration:none}
+.lg-show{display:none}
+@media (max-width:767px){.lg-seg button{font-size:12px}.lg-util .th-seg button span,.lg-util .app-inst span{display:none}.lg-card{padding:20px 16px;border-radius:16px}.lg-form{padding:10px 14px 14px;gap:8px}.lg-id img{height:48px}.lg-id{margin-bottom:10px}}
+@media (min-width:1024px){
+ .lgin{grid-template-columns:45% 55%}
+ .lg-form{height:100vh;overflow:auto}
+ .lg-show{display:flex;position:relative;overflow:hidden;align-items:center;justify-content:center;padding:48px;background:radial-gradient(900px 600px at 70% 20%,rgba(255,132,26,.28),transparent 60%),radial-gradient(700px 500px at 20% 90%,rgba(255,132,26,.12),transparent 60%),linear-gradient(160deg,#17110B,#0B0B0D 60%)}
+ .lg-show::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--lg-bg),transparent 30%);pointer-events:none}
+ .lg-sw{position:relative;max-width:520px;width:100%;color:#F4F4F5}
+ .lg-sw h2{font-size:34px;line-height:1.15;margin:0 0 8px;font-weight:700;letter-spacing:-.02em;color:#fff}
+ .lg-sw>p{margin:0 0 22px;color:#C9C9CE;font-size:16px}
+ .lg-kp{display:grid;gap:12px}
+ .lg-k{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+ .lg-k i{font-style:normal;font-size:26px;width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:rgba(255,132,26,.18)}
+ .lg-k small{display:block;color:#A1A1AA;font-size:13px}.lg-k b{font-size:20px;color:#fff}
+ .lg-k em{margin-left:auto;font-style:normal;font-size:13px;color:#7BE0A0;font-weight:700}
+ .lg-ej{margin-top:14px;font-size:12px;color:#8B8B94}
+}
+@media (prefers-reduced-motion:reduce){.lgin *{transition:none!important;animation:none!important}}
+.lock:has(.lgin){display:block;padding:0;overflow:auto;background:#0B0B0D}
+.lgin .lg-pin{text-align:center;font-size:1.5rem;letter-spacing:.45em}
+.lg-feat{display:grid;gap:12px}
+.lg-tema{width:40px;height:40px;border-radius:10px;border:1px solid var(--lg-bd);background:var(--lg-in);color:var(--lg-tx);cursor:pointer;display:grid;place-items:center}
+.lg-free{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--lg-ac);border:1px solid var(--lg-ac);border-radius:999px;padding:2px 10px}
+#wz .wz{background:radial-gradient(900px 600px at 80% 10%,rgba(255,132,26,.22),transparent 60%),linear-gradient(160deg,#17110B,#0B0B0D 60%)!important}
+#wz .wz>.card{border-radius:22px!important;border:1px solid rgba(255,255,255,.1)!important;background:rgba(20,20,23,.9)!important;backdrop-filter:blur(12px);box-shadow:0 30px 80px rgba(0,0,0,.45)!important}
+html[data-theme=light] #wz .wz{background:radial-gradient(900px 600px at 80% 10%,rgba(255,132,26,.16),transparent 60%),#F6F6F7!important}
+html[data-theme=light] #wz .wz>.card{background:#fff!important;border-color:rgba(0,0,0,.08)!important}
+
 </style>
 </head>
 <body>
@@ -158,7 +232,7 @@ kbd{display:inline-block;border:1px solid var(--ln);border-bottom-width:2px;bord
 /* WEB = se usa desde el navegador (vincularbusiness.com.ar/gratis). Instalado = se abre desde file:// con el acceso directo. */
 const WEB=location.protocol!=='file:';
 const INSTALA=['Visita a tu negocio e instalación como programa en tu computadora','Carga de tus productos y precios desde la lista que nos pases','Impresora de tickets y lector de códigos configurados','Capacitación en el local: vender, caja, cierre y copias de seguridad','Copias de seguridad explicadas y la primera hecha con vos','Consultas por WhatsApp durante 30 días'];
-const APP={name:'VB Punto de Venta',ed:'Edición gratuita',ver:'1.2.0',web:'https://vincularbusiness.com.ar',wa:'5493874484132'};
+const APP={name:'VB Punto de Venta',ed:'Edición gratuita',ver:'1.3.0',web:'https://vincularbusiness.com.ar',wa:'5493874484132'};
 const DB='vb-puntodeventa',KEY='state';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -688,8 +762,8 @@ function wizard(){$('#app').hidden=true;let w=$('#wz');if(!w){w=document.createE
 let unlocked=false;
 function lockUI(){$('#lockBtn').hidden=!S.pin;}
 $('#lockBtn').onclick=()=>{unlocked=false;start();};
-function lock(){let l=$('#lk');if(!l){l=document.createElement('div');l.id='lk';l.className='lock';document.body.appendChild(l);}
- l.innerHTML=`<div class="box"><h2>${esc(S.biz.name)}</h2><p style="color:#9aa1ab">Ingresá tu PIN</p><input class="in" id="lp" type="password" inputmode="numeric" maxlength="8" autofocus style="text-align:center;font-size:1.6rem;letter-spacing:.4em;background:#16181b;color:#fff;border-color:#333"><button class="btn pr lg" id="lgo" style="width:100%;margin-top:.8rem">Entrar</button><p class="sm" style="color:#727b88;margin-top:1.2rem">¿Olvidaste el PIN? Podés entrar restaurando tu última copia de seguridad. <a href="#" id="lrs" style="color:#ff8f3f">Restaurar copia</a></p></div>`;
+function lock(){try{themeApply();}catch(e){}let l=$("#lk");if(!l){l=document.createElement('div');l.id='lk';l.className='lock';document.body.appendChild(l);}
+ l.innerHTML=`<div class="lgin"><section class="lg-form"><div class="lg-util"><span></span><button type="button" class="lg-tema" id="lgth" title="Tema claro / oscuro" aria-label="Cambiar tema">◐</button></div><div class="lg-card"><div class="lg-id"><svg viewBox="0 0 96 96" width="56" height="56" aria-hidden="true" style="display:block;margin:0 auto 10px"><rect width="96" height="96" rx="24" fill="#000"/><g transform="translate(16.4 23) scale(.62)"><path d="M8 20 L38 80 L68 20" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#FF7A1A" stroke-width="8" stroke-linecap="round"><path d="M82 18a22 22 0 0 1 0 26"/><path d="M97 7a40 40 0 0 1 0 48"/></g></g></svg><h1>${esc(S.biz.name||APP.name)}</h1><p>Ingresá tu PIN para abrir el sistema</p><span class="lg-free">${esc(APP.name)} · ${esc(APP.ed)}</span></div><label for="lp">PIN</label><div class="lg-pw"><input id="lp" class="lg-pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" autofocus><button type="button" class="lg-eye" id="lgey" aria-label="Mostrar el PIN" title="Mostrar u ocultar el PIN"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="lg-aux"><a href="#" id="lrs">¿Olvidaste el PIN? Restaurar copia</a></div><button class="lg-go" id="lgo">Entrar</button><p class="lg-note" style="margin-top:12px">Si olvidaste el PIN, entrás restaurando tu última copia de seguridad.</p></div><footer class="lg-foot"><div>Desarrollado por <b>VINCULAR BUSINESS</b></div><div class="lg-ic"><a href="https://wa.me/${APP.wa}?text=${encodeURIComponent('Hola Vincular Business! Uso VB Punto de Venta y quiero información.')}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">💬</a><a href="${APP.web}" target="_blank" rel="noopener" aria-label="Web" title="Web">🌐</a></div></footer></section><aside class="lg-show" aria-hidden="true"><div class="lg-sw"><h2>Vendé, controlá tu stock y tu caja</h2><p>Funciona sin internet y todo queda guardado en esta computadora.</p><div class="lg-kp"><div class="lg-k"><i>🛒</i><div><small>Gestión de caja</small><b>Vendé con teclas F</b></div><em>F1 a F12</em></div><div class="lg-k"><i>📦</i><div><small>Productos y stock</small><b>Alertas de poco stock</b></div><em>Al día</em></div><div class="lg-k"><i>🚀</i><div><small>Mejorá tu sistema</small><b>Tienda online, Club y facturación</b></div><em>Vincular Business</em></div></div></div></aside></div>`;l.querySelector('#lgey').onclick=e=>{const p=l.querySelector('#lp');const v=p.type==='password';p.type=v?'text':'password';e.currentTarget.style.color=v?'var(--lg-ac)':'';p.focus();};l.querySelector('#lgth').onclick=()=>{const d=document.documentElement.dataset.theme==='dark';themeSet(d?'light':'dark');};
  const i=l.querySelector('#lp');setTimeout(()=>i.focus(),30);const ok=()=>{if(i.value===S.pin){unlocked=true;l.remove();start();}else{i.value='';toast('PIN incorrecto');}};l.querySelector('#lgo').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok();};l.querySelector('#lrs').onclick=e=>{e.preventDefault();restore();};}
 
 /* ---------- arranque ---------- */
