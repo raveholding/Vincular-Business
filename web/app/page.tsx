@@ -108,6 +108,7 @@ export default function Inicio() {
               {DEMOS.map((d) => (
                 <article key={d.id} className={d.destacado ? 'demo demo-dest' : 'demo'}>
                   {d.destacado && <p className="demo-badge">{d.destacado}</p>}
+                  {d.img && <img className="demo-img" src={d.img} alt={`Captura de la demo de ${d.nombre}`} loading="lazy" width={960} height={600} />}
                   <div className="demo-top">
                     <h3>{d.nombre}</h3>
                     {d.estado === 'pronto' && <span className="etiqueta">Muy pronto</span>}

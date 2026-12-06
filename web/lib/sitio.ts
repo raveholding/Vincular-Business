@@ -26,6 +26,7 @@ export type Demo = {
   oculta?: boolean; // no se muestra en la web (queda cargada para volver a mostrarla)
   destacado?: string; // lo que más llama la atención de esa demo (franja arriba de la tarjeta)
   extra?: { txt: string; url: string }; // segundo enlace (por ejemplo, la app del socio)
+  img?: string; // captura de la demo (web/public/demos/<id>.webp)
 };
 const PAGES = 'https://raveholding.github.io';
 export const demoUrl = (d: Demo) => d.url ?? `${PAGES}/${d.repo}/#acceso`;
@@ -101,7 +102,9 @@ const TODAS_DEMOS: Demo[] = [
     puntos: ['Mapa de la playa con ingreso por patente y ticket con QR', 'Tarifa por hora, día, nocturna y mensuales con control de morosos', 'Cuentas de hoteles, lavadero y taller subalquilados, y caja con cierre ciego'],
     repo: 'SVB-Demo.Estacionamiento', estado: 'lista', url: 'https://raveholding.github.io/SVB-Demo.Estacionamiento/', acceso: 'Abre directo, con datos de ejemplo', destacado: 'Mapa de cocheras en vivo y cobro de salida en segundos' },
 ];
-export const DEMOS = TODAS_DEMOS.filter((d) => !d.oculta);
+// Capturas de las demos con la estética nueva (2026-12-06): web/public/demos/<id>.webp
+const CAPTURAS = new Set(["bazar", "camping", "carniceria", "centro-salud", "contable", "distribuidora", "estacionamiento", "gastronomia", "gimclub", "mayorista", "moda", "mostrador", "opticas", "salud-estetica", "servicio-tecnico", "taller"]);
+export const DEMOS = TODAS_DEMOS.filter((d) => !d.oculta).map((d) => (CAPTURAS.has(d.id) ? { ...d, img: `/demos/${d.id}.webp` } : d));
 
 
 // ---------- Para vender más (portada) ----------
