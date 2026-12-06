@@ -492,7 +492,7 @@ html[data-tema=oscuro] .cinta-pista li{background:rgba(255,255,255,.08)}
 .nfc-pie{margin-top:22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 22px;border:1px dashed var(--line2);border-radius:var(--r)}
 .nfc-pie p{color:var(--mut);font-size:.95rem;max-width:62ch}
 .nfc-pie b{color:var(--tx)}
-.matriz-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);box-shadow:var(--sombra)}
+.matriz-wrap{position:relative;display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);box-shadow:var(--sombra)}
 .matriz{width:100%;min-width:680px;border-collapse:separate;border-spacing:0;font-size:.93rem}
 .matriz th,.matriz td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
 .matriz thead th{position:sticky;top:0;background:var(--s2);font-weight:800;font-size:1rem}
