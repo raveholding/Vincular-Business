@@ -206,6 +206,16 @@ html[data-theme=light] #wz .wz>.card{background:#fff!important;border-color:rgba
 .fn-i{font-size:1.4rem;width:2.2rem;text-align:center;flex:none}.fn-t{flex:1;display:grid;gap:2px;min-width:0}.fn-p{flex:none;white-space:nowrap}
 .fn-tabs{margin-bottom:.8rem;flex-wrap:wrap}
 @media (max-width:640px){.fn-row{flex-wrap:wrap}.fn-t{flex-basis:calc(100% - 3.6rem)}.fn-p{margin-left:3.2rem}}
+
+@media (max-width:760px){html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{font-size:14px}
+ .grid:has(>.act){grid-template-columns:1fr 1fr;gap:.55rem}.grid:has(>.act)>.act.or{grid-column:1/-1}
+ .act{min-height:0;justify-content:flex-start;padding:.75rem;border-radius:16px}.act .ib{position:static;width:32px;height:32px;margin-bottom:.45rem}.act.or{flex-direction:row;align-items:center;gap:.7rem;flex-wrap:wrap}.act.or .ib{margin:0}.act.or b,.act.or span{flex-basis:calc(100% - 3rem)}.grid.g3,.grid.g4{grid-template-columns:1fr 1fr;gap:.55rem}.grid:has(>.act){grid-template-columns:1fr 1fr}.act .ib svg{width:17px;height:17px}.act b{font-size:1rem}.act span{font-size:.74rem;line-height:1.25}
+ #view h1{font-size:1.3rem!important}.kpi b{font-size:1.25rem}.card{padding:.8rem;border-radius:16px}
+ .bn{flex-wrap:wrap;gap:.45rem;padding:.55rem .7rem;font-size:.78rem;line-height:1.35;border-radius:14px}.bn .btn{width:100%}
+ #nav button{font-size:.6rem;min-width:58px;padding:.35rem .3rem}#nav button svg{width:18px;height:18px}
+ #bar{padding:.4rem .6rem}#bar .srch{padding:.4rem .7rem;font-size:.85rem}#bkBtn,#cjchip{font-size:.68rem;padding:.3rem .45rem}
+ .btn{font-size:.85rem}.btn.lg{font-size:.92rem;padding:.6rem .9rem}
+ .fn-row{padding:.6rem .7rem}.fn-i{font-size:1.15rem}.fn-t b{font-size:.88rem}.fn-t .sm{font-size:.74rem}}
 </style>
 </head>
 <body>
@@ -237,7 +247,7 @@ html[data-theme=light] #wz .wz>.card{background:#fff!important;border-color:rgba
 /* WEB = se usa desde el navegador (vincularbusiness.com.ar/gratis). Instalado = se abre desde file:// con el acceso directo. */
 const WEB=location.protocol!=='file:';
 const INSTALA=['Visita a tu negocio e instalación como programa en tu computadora','Carga de tus productos y precios desde la lista que nos pases','Impresora de tickets y lector de códigos configurados','Capacitación en el local: vender, caja, cierre y copias de seguridad','Copias de seguridad explicadas y la primera hecha con vos','Consultas por WhatsApp durante 30 días'];
-const APP={name:'VB Punto de Venta',ed:'Edición gratuita',ver:'1.4.0',web:'https://vincularbusiness.com.ar',wa:'5493874484132'};
+const APP={name:'VB Punto de Venta',ed:'Edición gratuita',ver:'1.4.1',web:'https://vincularbusiness.com.ar',wa:'5493874484132'};
 const DB='vb-puntodeventa',KEY='state';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
