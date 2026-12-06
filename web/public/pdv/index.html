@@ -201,6 +201,11 @@ html[data-theme=light] .lgin{--lg-bg:#F6F6F7;--lg-card:rgba(255,255,255,.92);--l
 html[data-theme=light] #wz .wz{background:radial-gradient(900px 600px at 80% 10%,rgba(255,132,26,.16),transparent 60%),#F6F6F7!important}
 html[data-theme=light] #wz .wz>.card{background:#fff!important;border-color:rgba(0,0,0,.08)!important}
 
+
+.fn-list{display:grid;gap:8px}.fn-row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--s1);border:1px solid var(--ln);border-radius:12px}
+.fn-i{font-size:1.4rem;width:2.2rem;text-align:center;flex:none}.fn-t{flex:1;display:grid;gap:2px;min-width:0}.fn-p{flex:none;white-space:nowrap}
+.fn-tabs{margin-bottom:.8rem;flex-wrap:wrap}
+@media (max-width:640px){.fn-row{flex-wrap:wrap}.fn-t{flex-basis:calc(100% - 3.6rem)}.fn-p{margin-left:3.2rem}}
 </style>
 </head>
 <body>
@@ -232,7 +237,7 @@ html[data-theme=light] #wz .wz>.card{background:#fff!important;border-color:rgba
 /* WEB = se usa desde el navegador (vincularbusiness.com.ar/gratis). Instalado = se abre desde file:// con el acceso directo. */
 const WEB=location.protocol!=='file:';
 const INSTALA=['Visita a tu negocio e instalación como programa en tu computadora','Carga de tus productos y precios desde la lista que nos pases','Impresora de tickets y lector de códigos configurados','Capacitación en el local: vender, caja, cierre y copias de seguridad','Copias de seguridad explicadas y la primera hecha con vos','Consultas por WhatsApp durante 30 días'];
-const APP={name:'VB Punto de Venta',ed:'Edición gratuita',ver:'1.3.0',web:'https://vincularbusiness.com.ar',wa:'5493874484132'};
+const APP={name:'VB Punto de Venta',ed:'Edición gratuita',ver:'1.4.0',web:'https://vincularbusiness.com.ar',wa:'5493874484132'};
 const DB='vb-puntodeventa',KEY='state';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -289,11 +294,11 @@ const IC={
  cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 001.6 1.6h8a2 2 0 002-1.5L21 7H6"/>',
  plus:'<path d="M12 5v14M5 12h14"/>'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
-const NAV=[['inicio','inicio','Inicio'],['gestion','gestion','Gestión de caja','F1'],['prod','prod','Productos y stock'],['ventas','ventas','Ventas'],['reportes','reportes','Reportes'],['config','config','Configuración'],['ayuda','ayuda','Ayuda']];
+const NAV=[['inicio','inicio','Inicio'],['gestion','gestion','Gestión de caja','F1'],['prod','prod','Productos y stock'],['ventas','ventas','Ventas'],['reportes','reportes','Reportes'],['funciones','lock','Más funciones'],['config','config','Configuración'],['ayuda','ayuda','Ayuda']];
 /* pantallas que viven juntas: Vender + Caja + Cuentas corrientes, Productos + Stock */
 const SECT={vender:'gestion',caja:'gestion',cuentas:'gestion',productos:'prod',stock:'prod',mejorar:'mejorar'};
 const TABS={gestion:[['vender','Vender'],['caja','Caja'],['cuentas','Cuentas corrientes']],prod:[['productos','Productos'],['stock','Stock']]};
-const TITLES={vender:'Vender',caja:'Caja',cuentas:'Cuentas corrientes',productos:'Productos',stock:'Stock',inicio:'Inicio',ventas:'Ventas',reportes:'Reportes',config:'Configuración',ayuda:'Ayuda',mejorar:'Mejorá tu sistema'};
+const TITLES={vender:'Vender',caja:'Caja',cuentas:'Cuentas corrientes',productos:'Productos',stock:'Stock',inicio:'Inicio',ventas:'Ventas',reportes:'Reportes',config:'Configuración',ayuda:'Ayuda',mejorar:'Mejorá tu sistema',funciones:'Más funciones'};
 const SECT_T={gestion:'Gestión de caja',prod:'Productos y stock'};
 let cur='inicio';
 function nav(){const sec=SECT[cur]||cur;
@@ -689,7 +694,7 @@ V.config=function(){const B=S.biz,k=bkState();
  ${card('🎨 Apariencia',`<p class="mut sm">Elegí cómo querés ver el sistema.</p><div class="ap">${[['dark','Oscuro'],['light','Claro'],['system','Automático']].map(x=>`<button data-th="${x[0]}" aria-pressed="${(S.theme||'dark')===x[0]}">${x[1]}</button>`).join('')}</div>`)}
  ${card('💾 Copias de seguridad',`<p>Última copia: <b class="${k.days===null||k.days>=7?'no-t':''}">${S.backup.last?fDT(S.backup.last):'nunca'}</b></p><p class="mut sm">Tus datos viven <b>sólo en esta computadora</b>. Guardá una copia al menos una vez por día (al cerrar la caja) y pasala a un pendrive, a tu correo o a tu Drive. Si cambiás de computadora, instalá el programa en la nueva y restaurá la última copia.</p><div class="row"><button class="btn pr" id="bk">💾 Guardar copia ahora</button><button class="btn" id="rs">♻ Restaurar una copia</button></div>`)}
  ${card('🔒 Seguridad',`<label class="f"><span>PIN para entrar al sistema (4 a 8 números, opcional)</span><input class="in" id="pin" inputmode="numeric" maxlength="8" placeholder="${S.pin?'•••• (hay un PIN puesto)':'Sin PIN'}"></label><div class="row"><button class="btn pr" id="ps">Guardar PIN</button>${S.pin?'<button class="btn dg" id="pq">Quitar PIN</button>':''}</div><p class="mut sm">Con PIN, el sistema lo pide al abrirse y podés bloquearlo con 🔒. Sirve para que otros no miren ni vendan sin permiso. Anotalo en un lugar seguro: si lo olvidás, se entra restaurando tu última copia de seguridad.</p>`)}
- ${card('🚀 Mejorá tu sistema',`<p class="mut">Esta es la <b>edición gratuita</b> de VB Punto de Venta. Vincular Business arma sistemas completos para cada rubro: almacenes, kioscos, distribuidoras, gastronomía, gimnasios, estética, talleres y más.</p><ul><li>☁️ Nube: copias automáticas y ver tu negocio desde el celular</li><li>👥 Varias cajas, usuarios y permisos</li><li>📒 Clientes, cuenta corriente y fidelización</li><li>🛍️ Tienda online y pedidos por WhatsApp</li><li>🧾 Facturación electrónica, proveedores y compras</li><li>🤖 Asistente con inteligencia artificial</li></ul><div class="row"><button class="btn pr" data-go3="mejorar">Ver planes y pedir mejora</button><a class="btn" href="${APP.web}" target="_blank" rel="noopener" style="color:#111">🌐 Ver sistemas en la web</a></div>`,'upc')}
+ ${card('🚀 Mejorá tu sistema',`<p class="mut">Esta es la <b>edición gratuita</b> de VB Punto de Venta. Vincular Business arma sistemas completos para cada rubro: almacenes, kioscos, distribuidoras, gastronomía, gimnasios, estética, talleres y más.</p><ul><li>☁️ Nube: copias automáticas y ver tu negocio desde el celular</li><li>👥 Varias cajas, usuarios y permisos</li><li>📒 Clientes, cuenta corriente y fidelización</li><li>🛍️ Tienda online y pedidos por WhatsApp</li><li>🧾 Facturación electrónica, proveedores y compras</li><li>🤖 Asistente con inteligencia artificial</li></ul><div class="row"><button class="btn pr" data-go3="mejorar">Ver planes y pedir mejora</button><button class="btn" data-go3="funciones">🔒 Ver las funciones de otros planes</button><a class="btn" href="${APP.web}" target="_blank" rel="noopener" style="color:#111">🌐 Ver sistemas en la web</a></div>`,'upc')}
  ${card('Responsabilidad sobre los datos',`<p class="sm">${WEB?'<b>Versión en el navegador:</b> los datos se guardan en este navegador; borrar los datos de navegación los elimina. ':''}VB Punto de Venta – Edición gratuita funciona <b>íntegramente en esta computadora</b>, sin internet y sin conexión con servidores de Vincular Business. <b>Vincular Business no guarda, no ve ni puede recuperar tu información.</b> El cuidado de los datos y de sus copias de seguridad es responsabilidad del comercio. El programa se entrega <b>«tal cual»</b>, sin garantías, y Vincular Business no se responsabiliza por pérdidas de información, fallas del equipo, virus, borrados o errores de carga. Los tickets que emite no son comprobantes fiscales.</p><p class="mut sm">Aceptado el ${S.setup.acceptedAt?fDT(S.setup.acceptedAt):'—'}${S.setup.acceptedBy?' por '+esc(S.setup.acceptedBy):''}.</p>`)}
  ${card('Acerca de',`<p class="sm"><b>${APP.name}</b> ${APP.ver} · ${APP.ed}<br>Hecho por <b>Vincular Business</b> · <a href="${APP.web}" target="_blank" rel="noopener">vincularbusiness.com.ar</a></p><div class="row"><button class="btn" data-wa="Hola Vincular Business, necesito ayuda con VB Punto de Venta (edición gratuita).">💬 Pedir ayuda por WhatsApp</button></div><details style="margin-top:.8rem"><summary class="sm mut" style="cursor:pointer">Zona peligrosa</summary><p class="sm">Borra todos los productos, ventas y cierres de esta computadora. No se puede deshacer.</p><button class="btn dg" id="wipe">Borrar todos los datos</button></details>`)}
  </div>`;
@@ -713,12 +718,45 @@ V.mejorar=function(){const P=[
  <div class="plans">${P.map(p=>`<div class="plan ${p[3]==='hl'?'hl':''}"><h4>${p[1]}</h4><div class="mut sm">${p[2]}</div><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul>${p[3]==='act'?'<span class="tag ok">Lo que usás hoy</span>':p[0]==='g'?'':`<button class="btn ${p[3]==='hl'?'pr':''}" data-pl="${p[0]}">${p[0]==='i'?'Que me lo instalen':'Quiero el Sistema VB'}</button>`}${p[0]==='i'?'<p class="mut sm" style="margin:.5rem 0 0">Pago único, sin abono. Consultá el precio por WhatsApp.</p>':''}</div>`).join('')}</div>
  <div class="card" style="margin-top:1rem"><h3>¿Cómo es el paso?</h3><ol class="sm"><li>Nos escribís desde acá y te contactamos.</li><li>Vemos juntos qué necesita tu negocio y te pasamos el precio.</li><li>Guardás una copia de seguridad y nosotros pasamos tus datos.</li><li>Te lo dejamos funcionando y te enseñamos a usarlo.</li></ol></div>`;
  $$('[data-pl]').forEach(b=>b.onclick=()=>pedir(b.dataset.pl));bindCommon();};
-function pedir(plan){const st={p:S.products.length,s:okSales().length,c:S.cierres.length};modal(`<h2>${plan==='i'?'🛠 Que me lo instalen':'📝 Pedir la mejora'}</h2><p class="mut sm">Se abre WhatsApp con este mensaje armado para Vincular Business. Lo revisás y lo enviás vos.</p>
+function pedir(plan,q){const st={p:S.products.length,s:okSales().length,c:S.cierres.length};modal(`<h2>${plan==='i'?'🛠 Que me lo instalen':'📝 Pedir la mejora'}</h2><p class="mut sm">Se abre WhatsApp con este mensaje armado para Vincular Business. Lo revisás y lo enviás vos.</p>
  <label class="f"><span>Tu nombre</span><input class="in" id="rn" value="${esc(S.setup.acceptedBy||'')}" autofocus></label>
  <label class="f"><span>Nombre del negocio</span><input class="in" id="rb" value="${esc(S.biz.name)}"></label>
  <label class="f"><span>Rubro</span><input class="in" id="rr" value="${esc(S.biz.rubro||'')}" placeholder="Ej.: almacén, kiosco, ferretería, pizzería…"></label>
- <label class="f"><span>¿Qué te gustaría sumar?</span><textarea class="in" id="rq" rows="3" placeholder="Ej.: nube, fiado, tienda online, varias cajas…">${plan==='i'?'Quiero que me lo instalen en mi computadora (pago único).':plan==='vb'?'Me interesa el Sistema VB.':''}</textarea></label>
+ <label class="f"><span>¿Qué te gustaría sumar?</span><textarea class="in" id="rq" rows="3" placeholder="Ej.: nube, fiado, tienda online, varias cajas…">${plan==='i'?'Quiero que me lo instalen en mi computadora (pago único).':plan==='vb'?(q?esc(q):'Me interesa el Sistema VB.'):''}</textarea></label>
  <div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>💬 Abrir WhatsApp</button></div>`,m=>{m.querySelector('[data-x]').onclick=close;m.querySelector('[data-ok]').onclick=()=>{const v=id=>m.querySelector(id).value.trim();const t=''+(plan==='i'?'Hola Vincular Business! Quiero que me instalen VB Punto de Venta en mi computadora.':'Hola Vincular Business! Quiero mejorar mi sistema.')+'\n\nNombre: '+(v('#rn')||'—')+'\nNegocio: '+(v('#rb')||'—')+'\nRubro: '+(v('#rr')||'—')+'\nQuiero sumar: '+(v('#rq')||'—')+'\n\nHoy uso VB Punto de Venta gratis ('+st.p+' productos, '+st.s+' ventas).\n(Enviado desde '+APP.name+' '+APP.ver+')';lg('Pedido de mejora enviado');save(false);close();window.open('https://wa.me/'+APP.wa+'?text='+encodeURIComponent(t),'_blank','noopener');};});}
+
+
+/* ----- Más funciones: lo que sumás al pasar a otro plan (con candado, como en las demos) ----- */
+const FUNC=[
+ ['Base','🧾','Factura electrónica ARCA','Facturás desde el mismo cobro, con tu certificado. Hoy emitís un ticket interno.'],
+ ['Base','👥','Varias cajas, usuarios y permisos','Cada cajero con su caja y su PIN, y cada uno ve sólo lo suyo.'],
+ ['Base','📦','Compras y proveedores','Ingresá mercadería, controlá costos y lo que le debés a cada proveedor.'],
+ ['Base','🏷️','Etiquetas de precios e inventario con el celular','Imprimí etiquetas de góndola y contá el stock con el celular.'],
+ ['Base','☁️','Nube y copias automáticas','Tus datos respaldados solos, y tu negocio en el celular.'],
+ ['Crecer','🏪','Venta mayorista y precio por cantidad','Precio por display, fardo o pallet, y cuenta corriente con límite por cliente.'],
+ ['Crecer','⭐','Club de clientes y puntos','Sellos, puntos, cupones y monedero para que vuelvan.'],
+ ['Crecer','🛍️','Tienda online y pedidos por WhatsApp','Tu catálogo en la web con el mismo stock del local.'],
+ ['Crecer','🕒','Personal: fichaje, horarios y tareas','Tu equipo ficha y queda todo listo para liquidar.'],
+ ['Crecer','💬','Atención al cliente','WhatsApp, Instagram y Messenger en un solo lugar.'],
+ ['Pro','🚀','Launch Pad','Los accesos y tareas del día en una sola pantalla.'],
+ ['Pro','🧠','Centro inteligente','Análisis de tu negocio, alertas y qué reponer.'],
+ ['Pro','🎨','Estudio de diseño y Cartelera TV','Creá carteles y promos y mostralos en la pantalla del local.'],
+ ['Pro','🔔','Notificaciones push','Avisos al celular de lo que importa, al instante.'],
+ ['Pro','📈','Finanzas','Resultados, flujo de fondos y gastos del negocio.'],
+ ['Pro','🛡️','Portero y seguridad (opcional)','Control de quién entra y sale, alarmas y avisos al celular del dueño.'],
+ ['Total','🤖','Asistente de voz y con IA','Le pedís al sistema por voz o por escrito.'],
+ ['Total','🧾','Lectura de facturas con IA','Sacás una foto a la factura del proveedor y se carga sola.'],
+ ['Total','📚','Contabilidad completa y bots','Asientos, balances y automatizaciones.'],
+ ['Extra','📲','NFC: tarjetas y llaveros','Puntos con un toque, ingreso de socios y fichaje del equipo.']];
+let fPlan='Todos';
+V.funciones=function(){const T=['Todos','Base','Crecer','Pro','Total','Extra'];const L=FUNC.filter(f=>fPlan==='Todos'||f[0]===fPlan);
+ $('#view').innerHTML=`<div class="card upc" style="margin-bottom:1rem"><h3 style="font-size:1.3rem">Lo que podrías tener</h3><p class="mut" style="max-width:760px">Estas funciones no vienen en la edición gratuita. Se suman al pasar a un plan del Sistema VB: <b>Base</b>, <b>Crecer</b>, <b>Pro</b> o <b>Total</b>. Tocá la que te interese y te armamos la propuesta.</p><div class="row"><button class="btn pr lg" data-pl="vb">🚀 Quiero el Sistema VB</button><a class="btn lg" href="${APP.web}#funciones" target="_blank" rel="noopener">📋 Ver el cuadro de planes</a></div></div>
+ <div class="tabs fn-tabs" role="group" aria-label="Filtrar por plan">${T.map(t=>`<button data-fp="${t}" class="${t===fPlan?'on':''}" aria-pressed="${t===fPlan}">${t==='Todos'||t==='Extra'?t:'VB '+t}</button>`).join('')}</div>
+ <div class="fn-list">${L.map((f,i)=>`<div class="fn-row"><span class="fn-i" aria-hidden="true">${f[1]}</span><div class="fn-t"><b>${f[2]}</b><span class="mut sm">${f[3]}</span></div><span class="fn-p tag">${f[0]==='Extra'?'Extra':'🔒 VB '+f[0]}</span><button class="btn sm" data-fq="${i}" aria-label="Pedir ${esc(f[2])}">Lo quiero</button></div>`).join('')}</div>
+ <p class="mut sm" style="margin-top:.8rem">Los sistemas personalizados por rubro (taller, servicio técnico, óptica, contable, camping y más) arrancan en VB Pro.</p>`;
+ $$('[data-fp]').forEach(b=>b.onclick=()=>{fPlan=b.dataset.fp;V.funciones();});
+ $$('[data-fq]').forEach(b=>b.onclick=()=>{const f=L[+b.dataset.fq];pedir('vb','Me interesa: '+f[2]+' (VB '+f[0]+').');});
+ $$('[data-pl]').forEach(b=>b.onclick=()=>pedir(b.dataset.pl));bindCommon();};
 
 /* ----- Ayuda (manual dentro del sistema) ----- */
 V.ayuda=function(){$('#view').innerHTML=`<div class="card help" style="max-width:900px">

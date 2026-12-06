@@ -5,11 +5,13 @@ import { Chat } from '@/components/Chat';
 import { BotonPrueba, Prueba } from '@/components/Prueba';
 import {
   CONTACTO, WA_PRUEBA, wa, DEMOS, demoUrl, BASE, PAQUETES, INCLUYE_TODOS, ADICIONALES, CRECER, CLIENTES, PREGUNTAS, PORTAL, SOPORTE, FUNDADORES,
+  VISTAS, CONTINUIDAD, CONTINUIDAD_NOTA, NFC_USOS, NFC_INCLUYE, MATRIZ, PLANES,
 } from '@/lib/sitio';
 
 const NAV = [
   { href: '#demos', txt: 'Demos' },
-  { href: '#incluye', txt: 'Qué incluye' },
+  { href: '#siempre', txt: 'Sin internet' },
+  { href: '#funciones', txt: 'Funciones' },
   { href: '#planes', txt: 'Planes' },
   { href: '#nosotros', txt: 'Cómo trabajamos' },
   { href: '#preguntas', txt: 'Preguntas' },
@@ -24,6 +26,12 @@ function Encabezado({ n, etq, children, sub }: { n: string; etq: string; childre
       {sub && <p className="sec-sub">{sub}</p>}
     </div>
   );
+}
+
+function Celda({ v }: { v: boolean | string }) {
+  if (v === true) return <span className="mx-si"><Icono n="check" /><span className="solo-lector">Incluido</span></span>;
+  if (v === false) return <span className="mx-no"><span aria-hidden="true">—</span><span className="solo-lector">No incluido</span></span>;
+  return <span className="mx-txt">{v}</span>;
 }
 
 export default function Inicio() {
@@ -98,10 +106,34 @@ export default function Inicio() {
           </div>
         </section>
 
-        {/* ---------- 01 Demos ---------- */}
+        {/* ---------- 01 Así se ve ---------- */}
+        <section id="vistazo" className="sec">
+          <div className="wrap">
+            <Encabezado n="01" etq="De un vistazo" sub="Lo que más pesa al decidir: vender rápido, no frenar nunca, vender online, que vuelvan y ver tu negocio.">
+              Cinco cosas que <em>vas a notar el primer día</em>
+            </Encabezado>
+            <div className="vistas">
+              {VISTAS.map((v) => (
+                <figure key={v.id} className={`vista vista-${v.id}`}>
+                  {v.img
+                    ? <img src={v.img} alt={v.t} loading="lazy" width={960} height={600} />
+                    : (
+                      <div className="vista-dib" aria-hidden="true">
+                        <Icono n={v.i} className="ic-color" />
+                        <ul>{v.items.map((t) => <li key={t}><Icono n="check" />{t}</li>)}</ul>
+                      </div>
+                    )}
+                  <figcaption><h3>{v.t}</h3><p>{v.d}</p></figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- 02 Demos ---------- */}
         <section id="demos" className="sec">
           <div className="wrap">
-            <Encabezado n="01" etq="Demos" sub="Elegí la de tu rubro y recorrela con datos de ejemplo. Sin registrarte.">
+            <Encabezado n="02" etq="Demos" sub="Elegí la de tu rubro y recorrela con datos de ejemplo. Sin registrarte.">
               Probalo vos mismo, <em>sin registrarte</em>
             </Encabezado>
             <div className="demos">
@@ -127,10 +159,29 @@ export default function Inicio() {
           </div>
         </section>
 
-        {/* ---------- 02 Qué incluye ---------- */}
+        {/* ---------- 03 Sin luz ni internet ---------- */}
+        <section id="siempre" className="sec alt">
+          <div className="wrap">
+            <Encabezado n="03" etq="Nunca frenás" sub="El local no puede parar porque se cortó la luz o se cayó internet.">
+              Funciona <em>sin luz y sin internet</em>
+            </Encabezado>
+            <div className="siempre">
+              {CONTINUIDAD.map((c) => (
+                <article key={c.t} className="siempre-card">
+                  <Icono n={c.i} className="ic-color" />
+                  <h3>{c.t}</h3>
+                  <p>{c.d}</p>
+                </article>
+              ))}
+            </div>
+            <p className="aclara">{CONTINUIDAD_NOTA}</p>
+          </div>
+        </section>
+
+        {/* ---------- 04 Qué incluye ---------- */}
         <section id="incluye" className="sec alt">
           <div className="wrap">
-            <Encabezado n="02" etq="Qué incluye" sub="El sistema base en todos los planes, y los módulos que tu negocio necesita.">
+            <Encabezado n="04" etq="Qué incluye" sub="El sistema base en todos los planes, y los módulos que tu negocio necesita.">
               Todo el control de tu negocio, <em>por módulos</em>
             </Encabezado>
             <div className="incluye">
@@ -151,18 +202,71 @@ export default function Inicio() {
           </div>
         </section>
 
-        {/* ---------- 03 Por rubro ---------- */}
+        {/* ---------- 05 Cuadro de funciones y módulos ---------- */}
+        <section id="funciones" className="sec">
+          <div className="wrap">
+            <Encabezado n="05" etq="Funciones y módulos" sub="Qué trae cada plan. Todos arrancan con el sistema base completo.">
+              Mirá qué incluye <em>cada plan</em>
+            </Encabezado>
+            <div className="matriz-wrap" role="region" aria-label="Cuadro comparativo de funciones por plan" tabIndex={0}>
+              <table className="matriz">
+                <thead>
+                  <tr>
+                    <th scope="col"><span className="solo-lector">Función</span></th>
+                    {PLANES.map((p) => <th key={p.id} scope="col" className={p.destacado ? 'mx-dest' : undefined}>{p.nombre}{p.destacado && <small>Recomendado</small>}</th>)}
+                  </tr>
+                </thead>
+                {MATRIZ.map((g) => (
+                  <tbody key={g.g}>
+                    <tr className="mx-grupo"><th colSpan={5} scope="colgroup">{g.g}{g.nota && <small>{g.nota}</small>}</th></tr>
+                    {g.filas.map((f) => (
+                      <tr key={f.f}>
+                        <th scope="row">{f.f}</th>
+                        {f.v.map((v, i) => <td key={i} className={PLANES[i].destacado ? 'mx-dest' : undefined}><Celda v={v} /></td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                ))}
+              </table>
+            </div>
+            <p className="aclara">Los sistemas personalizados por rubro (taller, servicio técnico, óptica, contable, camping, estacionamiento, ONG) arrancan en el plan Pro.</p>
+          </div>
+        </section>
+
+        {/* ---------- 06 Por rubro ---------- */}
         <section id="rubros" className="sec">
           <div className="wrap">
-            <Encabezado n="03" etq="Por rubro">Problemas reales, <em>soluciones concretas</em></Encabezado>
+            <Encabezado n="06" etq="Por rubro" sub="Elegí tu rubro y mirá qué problemas resuelve.">Problemas reales, <em>soluciones concretas</em></Encabezado>
             <Rubros />
+          </div>
+        </section>
+
+        {/* ---------- 07 NFC ---------- */}
+        <section id="nfc" className="sec alt">
+          <div className="wrap">
+            <Encabezado n="07" etq="Extra: NFC" sub="Un toque y listo. Se suma a cualquier plan.">
+              Tarjetas y llaveros <em>con tu marca</em>
+            </Encabezado>
+            <div className="nfc">
+              {NFC_USOS.map((c) => (
+                <article key={c.t} className="siempre-card">
+                  <Icono n={c.i} className="ic-color" />
+                  <h3>{c.t}</h3>
+                  <p>{c.d}</p>
+                </article>
+              ))}
+            </div>
+            <div className="nfc-pie">
+              <p><b>Qué incluye:</b> {NFC_INCLUYE}</p>
+              <a className="btn btn-sec" href={wa('Hola! Quiero información sobre el combo NFC del Sistema Vincular Business. Mi negocio es: ')} target="_blank" rel="noopener noreferrer">Consultar por NFC<Icono n="arrow" /></a>
+            </div>
           </div>
         </section>
 
         {/* ---------- Clientes ---------- */}
         <section id="clientes" className="sec alt">
           <div className="wrap">
-            <Encabezado n="04" etq="Clientes">Negocios que ya <em>trabajan con nosotros</em></Encabezado>
+            <Encabezado n="08" etq="Clientes">Negocios que ya <em>trabajan con nosotros</em></Encabezado>
             <div className="cinta-logos" aria-label="Logos de clientes">
               <ul className="cinta-pista">
                 {[...CLIENTES, ...CLIENTES].map((c, i) => (
@@ -178,7 +282,7 @@ export default function Inicio() {
         {/* ---------- 06 Planes ---------- */}
         <section id="planes" className="sec">
           <div className="wrap">
-            <Encabezado n="05" etq="Planes y precios" sub="Elegí tu rubro y mirá el precio al instante. Cambiás de plan cuando quieras.">
+            <Encabezado n="09" etq="Planes y precios" sub="Elegí tu rubro y mirá el precio al instante. Cambiás de plan cuando quieras.">
               Empezá gratis. <em>Pagá cuando funcione.</em>
             </Encabezado>
             <ul className="sellos">
@@ -221,7 +325,7 @@ export default function Inicio() {
         {/* ---------- 09 Cómo trabajamos ---------- */}
         <section id="nosotros" className="sec alt">
           <div className="wrap">
-            <Encabezado n="06" etq="Cómo trabajamos" sub="Somos de Salta y hablás directo con quienes desarrollan el sistema.">
+            <Encabezado n="10" etq="Cómo trabajamos" sub="Somos de Salta y hablás directo con quienes desarrollan el sistema.">
               De la primera charla <em>a tu negocio funcionando</em>
             </Encabezado>
             <div className="trabajo">
@@ -255,7 +359,7 @@ export default function Inicio() {
         {/* ---------- 10 Preguntas ---------- */}
         <section id="preguntas" className="sec">
           <div className="wrap angosto">
-            <Encabezado n="07" etq="Preguntas">Lo que siempre <em>nos preguntan</em></Encabezado>
+            <Encabezado n="11" etq="Preguntas">Lo que siempre <em>nos preguntan</em></Encabezado>
             <div className="faq">
               {PREGUNTAS.map((q) => (
                 <details key={q.p}><summary>{q.p}</summary><p>{q.r}</p></details>

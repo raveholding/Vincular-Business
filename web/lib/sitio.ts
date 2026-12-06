@@ -183,6 +183,78 @@ export const RUBRO_PLAN: RubroPlan[] = [
   { id: 'salud', txt: 'Consultorios y clínicas', det: 'Médico, odontológico, clínica', paquete: 'Salud', incluye: 'historia clínica, sala de espera, odontograma y obras sociales con copago' },
 ];
 
+
+// ---------- Funciona sin luz y sin internet ----------
+export const CONTINUIDAD = [
+  { i: 'wifi', t: 'Sin internet, seguís vendiendo', d: 'Cobrás, descontás stock y cerrás la caja. Cuando vuelve la conexión, todo se sincroniza solo con la nube.' },
+  { i: 'phone', t: 'Sin luz, cobrás desde el celular', d: 'Si se corta la luz en la computadora, abrís el sistema en el celular y seguís facturando con su batería y sus datos.' },
+  { i: 'receipt', t: 'Transferencias, QR y tarjeta registradas', d: 'Cada cobro digital queda con su comprobante: banco, alias y número de operación. Sin internet también, y se controla al cerrar la caja.' },
+  { i: 'shield', t: 'Nada se pierde ni se duplica', d: 'Cada venta hecha sin conexión espera su turno y se sube una sola vez. Los datos de tu local son tuyos y se respaldan.' },
+];
+export const CONTINUIDAD_NOTA = 'Sin internet el sistema no puede confirmar con el banco que la transferencia entró: la registra con su comprobante y la dejás para controlar al cerrar la caja.';
+
+// ---------- NFC (extra que se suma a cualquier plan) ----------
+export const NFC_USOS = [
+  { i: 'heart', t: 'Puntos y sellos al instante', d: 'Tu cliente apoya la tarjeta o el celular en el mostrador y suma. Sin app, sin escribir el DNI.' },
+  { i: 'users', t: 'Ingreso de socios', d: 'Llaveros para gimnasios, clubes y academias: apoyan y entran, con la cuota al día a la vista.' },
+  { i: 'clock', t: 'Fichaje del equipo', d: 'Tu personal ficha con su tarjeta, y quedan las horas listas para la liquidación.' },
+  { i: 'phone', t: 'Tu tarjeta digital', d: 'Una tarjeta con tu marca que abre tu WhatsApp o tu catálogo con un toque.' },
+];
+export const NFC_INCLUYE = 'Lector, tarjetas o llaveros con tu marca y la configuración. Se cotiza aparte y se suma a cualquier plan.';
+
+// ---------- Cuadro de funciones y módulos por plan ----------
+// true = incluido · false = no incluido · texto = condición
+export type FilaMatriz = { f: string; v: [boolean | string, boolean | string, boolean | string, boolean | string] };
+export type GrupoMatriz = { g: string; nota?: string; filas: FilaMatriz[] };
+export const MATRIZ: GrupoMatriz[] = [
+  { g: 'Sistema base · en todos los planes', filas: [
+    { f: 'Vender: punto de venta, lector y balanza', v: [true, true, true, true] },
+    { f: 'Caja: apertura, cierres X y Z y arqueo', v: [true, true, true, true] },
+    { f: 'Stock, compras y proveedores', v: [true, true, true, true] },
+    { f: 'Clientes, fiado y cuenta corriente', v: [true, true, true, true] },
+    { f: 'Factura electrónica ARCA', v: [true, true, true, true] },
+    { f: 'Precios, etiquetas y toma de inventario con el celular', v: [true, true, true, true] },
+    { f: 'Funciona sin internet y sin luz (desde el celular)', v: [true, true, true, true] },
+    { f: 'Usuarios con permisos por rol y auditoría', v: [true, true, true, true] },
+  ] },
+  { g: 'Módulos extra', nota: 'Crecer suma 1 módulo a elección, Pro suma 3 y Total los incluye todos.', filas: [
+    { f: 'Ventas y fidelización: Club, cupones, monedero y atención al cliente', v: [false, 'A elección', 'A elección', true] },
+    { f: 'Equipo y RR. HH.: horarios, tareas, legajos y fichaje', v: [false, 'A elección', 'A elección', true] },
+    { f: 'Logística: reparto, hoja de ruta, preventa y depósitos', v: [false, 'A elección', 'A elección', true] },
+    { f: 'Canal digital: tienda online, menú QR y pedidos por WhatsApp', v: [false, 'A elección', 'A elección', true] },
+    { f: 'Paquete de tu rubro: gastronomía, turnos, salud, taller o socios', v: [false, 'A elección', 'A elección', true] },
+  ] },
+  { g: 'Solo en Pro y Total', filas: [
+    { f: 'Launch Pad: accesos y tareas del día en una pantalla', v: [false, false, true, true] },
+    { f: 'Centro inteligente: análisis del negocio y alertas', v: [false, false, true, true] },
+    { f: 'Estudio de diseño y Cartelera TV', v: [false, false, true, true] },
+    { f: 'Notificaciones push al celular', v: [false, false, true, true] },
+    { f: 'Finanzas: resultados, flujo y gastos', v: [false, false, true, true] },
+    { f: 'Sistemas personalizados por rubro (taller, servicio técnico, óptica, contable, camping, estacionamiento, ONG)', v: [false, false, true, true] },
+  ] },
+  { g: 'Solo en Total', filas: [
+    { f: 'Asistente de voz y por escrito, con IA', v: [false, false, false, true] },
+    { f: 'Lectura de facturas de proveedores con IA', v: [false, false, false, true] },
+    { f: 'Contabilidad completa y bots', v: [false, false, false, true] },
+    { f: 'Prioridad en soporte', v: [false, false, false, true] },
+  ] },
+  { g: 'Extras que se suman a cualquier plan', nota: 'Se cotizan en la reunión.', filas: [
+    { f: 'NFC: tarjetas y llaveros, sellos con el celular, ingreso de socios y fichaje', v: ['Extra', 'Extra', 'Extra', 'Extra'] },
+    { f: 'Portero y seguridad: control de ingresos, alarmas y avisos', v: ['Opcional', 'Opcional', 'Opcional', 'Opcional'] },
+  ] },
+];
+
+// ---------- Cinco vistas para entender el sistema de un vistazo ----------
+// Cuando haya capturas, cargar `img` (por ejemplo '/vistas/vender.webp') y reemplaza el dibujo.
+export type Vista = { id: string; t: string; d: string; i: string; items: string[]; img?: string };
+export const VISTAS: Vista[] = [
+  { id: 'vender', t: 'Vender y facturar en segundos', i: 'receipt', d: 'Lector, balanza y factura ARCA en la misma caja.', items: ['Atajos con teclas F', 'Combos y precio por cantidad', 'Cobro mixto y ticket al instante'] },
+  { id: 'continuidad', t: 'Sin luz y sin internet, igual vendés', i: 'wifi', d: 'Seguís cobrando y todo se sincroniza solo.', items: ['Cobro desde el celular', 'Transferencias con su comprobante', 'Cierre de caja siempre al día'] },
+  { id: 'online', t: 'Tu tienda online, con el mismo stock', i: 'globe', d: 'Vendés por la web y el pedido entra al sistema.', items: ['Mercado Pago y transferencia', 'Retiro o envío por código postal', 'Stock único: local y web'] },
+  { id: 'clientes', t: 'Clientes que vuelven', i: 'heart', d: 'Club, puntos y atención por WhatsApp.', items: ['Sellos y cupones', 'Avisos automáticos', 'Atención al cliente en un solo lugar'] },
+  { id: 'resumen', t: 'Tu negocio a la vista', i: 'spark', d: 'Resumen del día, ganancia y alertas.', items: ['Ventas y ganancia al instante', 'Stock que se acaba y vencimientos', 'Permisos: cada uno ve lo suyo'] },
+];
+
 // ---------- Portal del cliente (SistemaIntegralSVB) ----------
 // Recomendá y ganá
 export const RECOMIENDA = { cada: 3, descuento: 10 }; // cada 3 negocios activos: 10 % en el próximo pago
@@ -217,6 +289,18 @@ export const RUBROS: Rubro[] = [
     con: ['Aviso automático de cuota y cobranza', 'Agenda online con recordatorios', 'Club de clientes y promociones'], desde: 'crecer' },
   { id: 'salud', nombre: 'Consultorios y clínicas', hoy: ['Historias clínicas en papel', 'Obras sociales que debitan sin aviso', 'Sala de espera desordenada'],
     con: ['Historia clínica y odontograma en un toque', 'Copago al cobrar y control de débitos', 'Sala de espera en vivo y recordatorios'], desde: 'crecer' },
+  { id: 'carnicerias', nombre: 'Carnicerías y pescaderías', hoy: ['Pesar, anotar y cobrar a mano, con errores de kilos', 'Precio por kilo distinto según cuánto lleva el cliente', 'Merma y stock en kilos que nadie controla'],
+    con: ['La balanza pasa el peso sola al ticket, con etiqueta y PLU', 'Precio por kilo según la cantidad: desde 5 kg, caja o bulto', 'Stock en kilos y merma registrada por corte'] },
+  { id: 'opticas', nombre: 'Ópticas', hoy: ['Recetas en papel que se pierden', 'Pedidos al laboratorio sin seguimiento', 'Pacientes que no vuelven al control'],
+    con: ['Receta OD/OI y orden de laboratorio por etapas', 'Probador virtual con la cámara, en el local y online', 'Aviso por WhatsApp cuando vence el control'], desde: 'pro' },
+  { id: 'tecnico', nombre: 'Servicio técnico', hoy: ['Equipos que entran sin registro ni fotos', 'Presupuestos que el cliente dice que nunca aprobó', 'El cliente llama a cada rato para saber cómo va'],
+    con: ['Recepción con checklist, fotos, falla y firma', 'Presupuesto aprobado por WhatsApp, con registro', 'El cliente consulta su orden con el número de seguimiento'], desde: 'pro' },
+  { id: 'contables', nombre: 'Estudios contables', hoy: ['Vencimientos de cada CUIT en una planilla', 'Datos de ARCA cargados a mano, cliente por cliente', 'Saber quién debe qué, y cuándo'],
+    con: ['Agenda de vencimientos por CUIT con alertas', 'Datos de ARCA de toda la cartera en un solo lugar', 'Ficha de cada cliente: IVA, Ganancias y Monotributo'], desde: 'pro' },
+  { id: 'predios', nombre: 'Camping y estacionamiento', hoy: ['Consumos y estadías anotados en papel', 'Cobrar la salida lleva minutos y genera discusiones', 'Morosos que nadie sigue'],
+    con: ['Mapa en vivo de parcelas o cocheras', 'Todo lo consumido va a la cuenta y se cobra al salir', 'Control de socios y mensuales con deuda'], desde: 'pro' },
+  { id: 'ong', nombre: 'ONG de cannabis medicinal', hoy: ['Legajos de pacientes dispersos', 'Vencimientos de REPROCANN sin control', 'Dispensas sin trazabilidad del lote'],
+    con: ['Legajo único del paciente con historia clínica', 'Alertas de REPROCANN antes del vencimiento', 'Trazabilidad de cada dispensa: lote, cultivo y stock'], desde: 'pro' },
 ];
 
 // ---------- Clientes ----------
@@ -238,6 +322,9 @@ export const PREGUNTAS = [
   { p: '¿Tienen descuento por recomendar?', r: 'Sí. Cada 3 negocios que nos recomiendes y activen su plan, tenés 10 % de descuento en tu próximo pago. Tu código de recomendación está en el portal del cliente.' },
   { p: '¿Cómo funcionan los planes?', r: 'Todos incluyen el sistema base completo. El plan sube según cuántos módulos extra sumás: ninguno (Base), uno (Crecer), tres (Pro) o todos (Total). Podés cambiar de plan cuando quieras.' },
   { p: '¿Emite factura electrónica?', r: 'Sí. Factura electrónica con ARCA desde el mismo cobro, con tu certificado. Te ayudamos a dar de alta el punto de venta.' },
+  { p: '¿Funciona si se corta la luz?', r: 'Si se corta la luz en la computadora, seguís cobrando desde el celular, con su propia batería. Tus datos están en el equipo y se sincronizan con la nube cuando todo vuelve.' },
+  { p: '¿Puedo cobrar por transferencia o QR sin internet?', r: 'Sí. Podés registrar el cobro con su comprobante (banco, alias y número de operación) y la venta queda guardada en el equipo. Sin internet el sistema no puede confirmar con el banco que la plata entró: queda registrada como declarada y la controlás al cerrar la caja. Al volver la conexión todo se sincroniza solo.' },
+  { p: '¿Qué es el NFC y se paga aparte?', r: 'Son tarjetas y llaveros con chip: tus clientes suman puntos apoyando el celular o la tarjeta, tu equipo ficha, y los socios entran. Es un extra que se suma a cualquier plan; lo cotizamos juntos en la reunión.' },
   { p: '¿Funciona si se corta internet?', r: 'Sí. Seguís vendiendo, cobrando y cerrando la caja. Cuando vuelve la conexión, todo se sincroniza solo con la nube.' },
   { p: '¿Lo puedo usar desde el celular?', r: 'Sí. Se instala como una app en la computadora, la tablet y el celular, sin descargar nada de una tienda.' },
   { p: '¿Pueden adaptarlo a mi negocio?', r: 'Sí. Somos un equipo de Salta: configuramos el sistema con tu forma de trabajar y, si te falta algo, lo desarrollamos a medida.' },
