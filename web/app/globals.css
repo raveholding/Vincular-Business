@@ -61,8 +61,8 @@ img{max-width:100%;height:auto}
 .logo svg{width:34px;height:31px}
 .logo b{font-weight:800}
 .top a{text-decoration:none}
-.nav{display:flex;gap:28px}
-.nav a{color:var(--mut);font-weight:600;font-size:.95rem}
+.nav{display:flex;gap:24px;flex-wrap:nowrap}
+.nav a{color:var(--mut);font-weight:600;font-size:.95rem;white-space:nowrap}
 .nav a:hover{color:var(--tx)}
 .top-acc{display:flex;align-items:center;gap:10px}
 .menu-movil{display:none;position:relative}
@@ -226,9 +226,11 @@ html[data-tema=oscuro] .base{background:var(--s1);color:var(--tx);border:1px sol
 .botones-legales{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 8px}
 
 /* ---------- Tablet y celular ---------- */
-@media (max-width:1020px){
+@media (max-width:1240px){
   .nav{display:none}
   .menu-movil{display:block}
+}
+@media (max-width:1020px){
   .hero-in,.incluye,.contacto{grid-template-columns:1fr}
   .demos{grid-template-columns:repeat(2,1fr)}
   .planes,.planes.tres,.trabajo{grid-template-columns:repeat(2,1fr)}

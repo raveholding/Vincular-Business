@@ -13,8 +13,8 @@ const NAV = [
   { href: '#siempre', txt: 'Sin internet' },
   { href: '#funciones', txt: 'Funciones' },
   { href: '#planes', txt: 'Planes' },
-  { href: '#nosotros', txt: 'Cómo trabajamos' },
-  { href: '#preguntas', txt: 'Preguntas' },
+  { href: '#nosotros', txt: 'Cómo trabajamos', sec: true },
+  { href: '#preguntas', txt: 'Preguntas', sec: true },
   { href: '/gratis', txt: 'POS gratis' },
 ];
 
@@ -42,7 +42,7 @@ export default function Inicio() {
         <div className="wrap top-in">
           <a href="#inicio" aria-label="Vincular Business, ir al inicio"><Logo /></a>
           <nav className="nav" aria-label="Secciones">
-            {NAV.map((e) => <a key={e.href} href={e.href}>{e.txt}</a>)}
+            {NAV.filter((e) => !('sec' in e)).map((e) => <a key={e.href} href={e.href}>{e.txt}</a>)}
           </nav>
           <div className="top-acc">
             <Tema />
