@@ -90,7 +90,8 @@ export default function Inicio() {
             <span><Icono n="globe" />Tienda online conectada al stock</span>
             <span><Icono n="heart" />Club de clientes y puntos</span>
             <span><Icono n="receipt" />Factura electrónica ARCA</span>
-            <span><Icono n="wifi" />Funciona sin internet</span>
+            <span><Icono n="wifi" />Sin luz y sin internet, igual vendés</span>
+            <span><Icono n="phone" />Transferencia confirmada con notificación y voz</span>
           </div>
           <div className="wrap crecer">
             <h2 className="crecer-tit">Un sistema pensado para que <em>vendas más</em></h2>
