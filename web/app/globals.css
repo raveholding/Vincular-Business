@@ -520,3 +520,25 @@ html[data-tema=oscuro] .cinta-pista li{background:rgba(255,255,255,.08)}
 @media (max-width:560px){.vital{grid-template-columns:1fr}}
 .vista-dib{aspect-ratio:auto;min-height:0;padding:18px 20px;gap:10px;justify-content:flex-start}
 .vista-dib .ic-color{width:1.8em;height:1.8em}
+
+.mx-det{margin-top:8px}
+.mx-det>summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:.7em 1.2em;border:1px solid var(--line);border-radius:999px;background:var(--s1);list-style:none;margin-bottom:16px}
+.mx-det>summary::-webkit-details-marker{display:none}
+.mx-det>summary::after{content:"+";font-size:1.2em;line-height:1;color:var(--or-tx)}
+.mx-det[open]>summary::after{content:"\2212"}
+
+/* ---------- V27.71 · demos compactas (menos texto, más a la vista) ---------- */
+.demo{padding:18px;gap:10px}
+.demo ul,.demo-acceso{display:none}
+.demo .modelo{font-size:.95rem}
+.demo .ejemplos{font-size:.85rem;color:var(--mut)}
+@media (max-width:1020px){.demos{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  .demos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 2px 14px;margin:0 -2px}
+  .demo{flex:0 0 84%;scroll-snap-align:start}
+}
+.mas-demos{margin-top:18px}
+.mas-demos>summary{cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;font-weight:700;padding:.8em 1.4em;border:1px solid var(--line);border-radius:999px;background:var(--s1);list-style:none;width:max-content;margin:0 auto 18px}
+.mas-demos>summary::-webkit-details-marker{display:none}
+.mas-demos>summary::after{content:"+";font-size:1.2em;color:var(--or-tx)}
+.mas-demos[open]>summary::after{content:"\2212"}
