@@ -27,7 +27,6 @@ export type Demo = {
   destacado?: string; // lo que más llama la atención de esa demo (franja arriba de la tarjeta)
   extra?: { txt: string; url: string }; // segundo enlace (por ejemplo, la app del socio)
   img?: string; // captura de la demo (web/public/demos/<id>.webp)
-  fotos?: { src: string; t: string }[]; // 3 capturas: la principal y dos del sistema por dentro
 };
 const PAGES = 'https://raveholding.github.io';
 export const demoUrl = (d: Demo) => d.url ?? `${PAGES}/${d.repo}/#acceso`;
@@ -105,31 +104,7 @@ const TODAS_DEMOS: Demo[] = [
 ];
 // Capturas de las demos con la estética nueva (2026-12-06): web/public/demos/<id>.webp
 const CAPTURAS = new Set(["bazar", "camping", "carniceria", "centro-salud", "contable", "distribuidora", "estacionamiento", "gastronomia", "gimclub", "mayorista", "moda", "mostrador", "opticas", "salud-estetica", "servicio-tecnico", "taller"]);
-// 2026-12-07 · tres capturas por demo: la portada (lo que ve el cliente) y dos pantallas del sistema por dentro que más venden
-const FOTOS: Record<string, [string, string, string]> = {
-  mostrador: ['Tienda online', 'Vender con lector y ticket en pausa', 'Resumen del día'],
-  moda: ['Tienda online', 'Pedidos online y envíos', 'Tablero de moda'],
-  opticas: ['Tienda online', 'Laboratorio y taller de lentes', 'Pacientes y recetas'],
-  bazar: ['Tienda online', 'Vender con lector y ticket', 'Pedidos online y envíos'],
-  mayorista: ['Tienda online', 'Vender por unidad y por bulto', 'Clientes con niveles de precio'],
-  carniceria: ['Tienda online', 'Venta por kilo con balanza', 'Precio por cantidad'],
-  distribuidora: ['Tienda online', 'Reparto y despacho', 'Resumen del día'],
-  gastronomia: ['Carta digital', 'Salón y mesas en vivo', 'Comandas a cocina'],
-  taller: ['Panel del taller', 'Órdenes de trabajo por etapa', 'Reportes y mano de obra'],
-  'servicio-tecnico': ['Resumen del día', 'Órdenes en el taller', 'Rentabilidad por reparación'],
-  gimclub: ['Web del gimnasio', 'Panel de negocio', 'Control de acceso'],
-  'salud-estetica': ['Web del local', 'Agenda de turnos', 'Ranking de profesionales'],
-  'centro-salud': ['Web del consultorio', 'Sala de espera en vivo', 'Tablero clínico'],
-  contable: ['Web del estudio', 'Panel del estudio', 'Monotributistas y recategorización'],
-  camping: ['Panel del predio', 'Mapa de parcelas', 'Pileta y canchas'],
-  estacionamiento: ['Panel de la playa', 'Mapa de cocheras en vivo', 'Mensuales y morosos'],
-};
-export const DEMOS = TODAS_DEMOS.filter((d) => !d.oculta).map((d) => {
-  if (!CAPTURAS.has(d.id)) return d;
-  const t = FOTOS[d.id];
-  const fotos = t ? [`/demos/${d.id}.webp`, `/demos/${d.id}-2.webp`, `/demos/${d.id}-3.webp`].map((src, i) => ({ src, t: t[i] })) : undefined;
-  return { ...d, img: `/demos/${d.id}.webp`, fotos };
-});
+export const DEMOS = TODAS_DEMOS.filter((d) => !d.oculta).map((d) => (CAPTURAS.has(d.id) ? { ...d, img: `/demos/${d.id}.webp` } : d));
 
 
 // ---------- Para vender más (portada) ----------
@@ -281,11 +256,11 @@ export const MATRIZ: GrupoMatriz[] = [
 // Cuando haya capturas, cargar `img` (por ejemplo '/vistas/vender.webp') y reemplaza el dibujo.
 export type Vista = { id: string; t: string; d: string; i: string; items: string[]; img?: string };
 export const VISTAS: Vista[] = [
-  { id: 'vender', img: '/vistas/vender.webp', t: 'Vender y facturar en segundos', i: 'receipt', d: 'Lector, balanza y factura ARCA en la misma caja.', items: ['Balanzas y lectores conectados', 'Combos y precio por cantidad', 'Cobro mixto y ticket al instante'] },
-  { id: 'continuidad', img: '/vistas/continuidad.webp', t: 'Sin luz y sin internet, igual vendés', i: 'wifi', d: 'Seguís cobrando y todo se sincroniza solo.', items: ['Cobro desde el celular', 'Transferencias con su comprobante', 'Cierre de caja siempre al día'] },
-  { id: 'online', img: '/vistas/online.webp', t: 'Tu tienda online, con el mismo stock', i: 'globe', d: 'Vendés por la web y el pedido entra al sistema.', items: ['Mercado Pago y transferencia', 'Retiro o envío por código postal', 'Stock único: local y web'] },
-  { id: 'clientes', img: '/vistas/clientes.webp', t: 'Clientes que vuelven', i: 'heart', d: 'Club, puntos y atención por WhatsApp.', items: ['Sellos y cupones', 'Calculador de eventos: cuánto llevar para cada fiesta', 'Atención al cliente en un solo lugar'] },
-  { id: 'resumen', img: '/vistas/resumen.webp', t: 'Tu negocio a la vista', i: 'spark', d: 'Resumen del día, ganancia y alertas.', items: ['Ventas y ganancia al instante', 'Caja cerrada sin diferencias', 'Stock que se acaba y vencimientos'] },
+  { id: 'vender', t: 'Vender y facturar en segundos', i: 'receipt', d: 'Lector, balanza y factura ARCA en la misma caja.', items: ['Balanzas y lectores conectados', 'Combos y precio por cantidad', 'Cobro mixto y ticket al instante'] },
+  { id: 'continuidad', t: 'Sin luz y sin internet, igual vendés', i: 'wifi', d: 'Seguís cobrando y todo se sincroniza solo.', items: ['Cobro desde el celular', 'Transferencias con su comprobante', 'Cierre de caja siempre al día'] },
+  { id: 'online', t: 'Tu tienda online, con el mismo stock', i: 'globe', d: 'Vendés por la web y el pedido entra al sistema.', items: ['Mercado Pago y transferencia', 'Retiro o envío por código postal', 'Stock único: local y web'] },
+  { id: 'clientes', t: 'Clientes que vuelven', i: 'heart', d: 'Club, puntos y atención por WhatsApp.', items: ['Sellos y cupones', 'Calculador de eventos: cuánto llevar para cada fiesta', 'Atención al cliente en un solo lugar'] },
+  { id: 'resumen', t: 'Tu negocio a la vista', i: 'spark', d: 'Resumen del día, ganancia y alertas.', items: ['Ventas y ganancia al instante', 'Caja cerrada sin diferencias', 'Stock que se acaba y vencimientos'] },
 ];
 
 // ---------- Portal del cliente (SistemaIntegralSVB) ----------

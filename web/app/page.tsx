@@ -38,16 +38,7 @@ const tarjetaDemo = (d: (typeof DEMOS)[number]) => (
 
                 <article key={d.id} className={d.destacado ? 'demo demo-dest' : 'demo'}>
                   {d.destacado && <p className="demo-badge">{d.destacado}</p>}
-                  {d.fotos ? (
-                    <div className="demo-fotos">
-                      {d.fotos.map((f, i) => (
-                        <figure key={f.src} className={i === 0 ? 'df df-main' : 'df'}>
-                          <img src={f.src} alt={`${d.nombre}: ${f.t}`} loading="lazy" width={960} height={600} />
-                          <figcaption>{f.t}</figcaption>
-                        </figure>
-                      ))}
-                    </div>
-                  ) : d.img && <img className="demo-img" src={d.img} alt={`Captura de la demo de ${d.nombre}`} loading="lazy" width={960} height={600} />}
+                  {d.img && <img className="demo-img" src={d.img} alt={`Captura de la demo de ${d.nombre}`} loading="lazy" width={960} height={600} />}
                   <div className="demo-top">
                     <h3>{d.nombre}</h3>
                     {d.estado === 'pronto' && <span className="etiqueta">Muy pronto</span>}
@@ -185,14 +176,6 @@ export default function Inicio() {
             <Encabezado n="05" etq="Qué incluye" sub="El sistema base en todos los planes, y los módulos que tu negocio necesita.">
               Todo el control de tu negocio, <em>por módulos</em>
             </Encabezado>
-            <div className="vistas" aria-label="Así se ve el sistema por dentro">
-              {VISTAS.map((v) => (
-                <figure key={v.id} className={`vista vista-${v.id}`}>
-                  {v.img && <img src={v.img} alt={v.t} loading="lazy" width={960} height={600} />}
-                  <figcaption><h3>{v.t}</h3><p>{v.d}</p></figcaption>
-                </figure>
-              ))}
-            </div>
             <div className="incluye">
               <article className="base">
                 <p className="etq">Sistema base · en todos los planes</p>
