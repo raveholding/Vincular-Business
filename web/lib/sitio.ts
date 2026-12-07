@@ -202,6 +202,14 @@ export const NFC_USOS = [
 ];
 export const NFC_INCLUYE = 'Lector, tarjetas o llaveros con tu marca y la configuración. Se cotiza aparte y se suma a cualquier plan.';
 
+// ---------- Qué suma cada plan (escalera) ----------
+export const ESCALERA = [
+  { id: 'base', n: 'Base', lema: 'Ordená tu negocio', suma: 'Incluye', items: ['Punto de venta, lector y balanza', 'Caja, stock, compras y proveedores', 'Clientes, fiado y factura ARCA', 'Funciona sin internet y sin luz', 'Usuarios con permisos y auditoría'] },
+  { id: 'crecer', n: 'Crecer', lema: 'Sumá un canal', suma: 'Todo Base, y además', items: ['1 módulo a elección', 'Club y cupones, equipo, logística, tienda online o paquete de tu rubro'] },
+  { id: 'pro', n: 'Pro', lema: 'Manejalo con datos', suma: 'Todo Base, y además', items: ['3 módulos a elección', 'Launch Pad y centro inteligente', 'Finanzas: resultados, flujo y gastos', 'Cartelera TV y notificaciones push', 'Sistema personalizado de tu rubro'], destacado: true },
+  { id: 'total', n: 'Total', lema: 'Todo el sistema', suma: 'Todo Pro, y además', items: ['Todos los módulos', 'Asistente con IA por voz y escrito', 'Lee facturas de proveedores con IA', 'Contabilidad completa y bots', 'Prioridad en soporte'] },
+];
+
 // ---------- Cuadro de funciones y módulos por plan ----------
 // true = incluido · false = no incluido · texto = condición
 export type FilaMatriz = { f: string; v: [boolean | string, boolean | string, boolean | string, boolean | string] };

@@ -5,7 +5,7 @@ import { Chat } from '@/components/Chat';
 import { BotonPrueba, Prueba } from '@/components/Prueba';
 import {
   CONTACTO, WA_PRUEBA, wa, DEMOS, demoUrl, BASE, PAQUETES, INCLUYE_TODOS, ADICIONALES, CRECER, CLIENTES, PREGUNTAS, PORTAL, SOPORTE, FUNDADORES,
-  VISTAS, CONTINUIDAD, CONTINUIDAD_NOTA, NFC_USOS, NFC_INCLUYE, MATRIZ, PLANES,
+  VISTAS, CONTINUIDAD, CONTINUIDAD_NOTA, NFC_USOS, NFC_INCLUYE, ESCALERA,
 } from '@/lib/sitio';
 
 const NAV = [
@@ -199,49 +199,57 @@ export default function Inicio() {
             <Encabezado n="06" etq="Funciones y módulos" sub="Qué trae cada plan. Todos arrancan con el sistema base completo.">
               Mirá qué incluye <em>cada plan</em>
             </Encabezado>
-            <details className="mx-det"><summary>Ver el cuadro completo por plan</summary><div className="matriz-wrap" role="region" aria-label="Cuadro comparativo de funciones por plan" tabIndex={0}>
-              <table className="matriz">
-                <thead>
-                  <tr>
-                    <th scope="col"><span className="solo-lector">Función</span></th>
-                    {PLANES.map((p) => <th key={p.id} scope="col" className={p.destacado ? 'mx-dest' : undefined}>{p.nombre}{p.destacado && <small>Recomendado</small>}</th>)}
-                  </tr>
-                </thead>
-                {MATRIZ.map((g) => (
-                  <tbody key={g.g}>
-                    <tr className="mx-grupo"><th colSpan={5} scope="colgroup">{g.g}{g.nota && <small>{g.nota}</small>}</th></tr>
-                    {g.filas.map((f) => (
-                      <tr key={f.f}>
-                        <th scope="row">{f.f}</th>
-                        {f.v.map((v, i) => <td key={i} className={PLANES[i].destacado ? 'mx-dest' : undefined}><Celda v={v} /></td>)}
-                      </tr>
-                    ))}
-                  </tbody>
-                ))}
-              </table>
-            </div></details>
+            <div className="escalera">
+              {ESCALERA.map((p, i) => (
+                <article key={p.id} className={'esc' + (p.destacado ? ' esc-dest' : '')}>
+                  {p.destacado && <span className="esc-tag">Recomendado</span>}
+                  <span className="esc-n">{i + 1}</span>
+                  <h3>{p.n}</h3>
+                  <p className="esc-lema">{p.lema}</p>
+                  <p className="esc-suma">{p.suma}</p>
+                  <ul>{p.items.map((it) => <li key={it}><Icono n="check" />{it}</li>)}</ul>
+                </article>
+              ))}
+            </div>
             <p className="aclara">Los sistemas personalizados por rubro (taller, servicio técnico, óptica, contable, camping, estacionamiento, ONG) arrancan en el plan Pro.</p>
           </div>
         </section>
         {/* ---------- 07 NFC ---------- */}
-        <section id="nfc" className="sec alt">
+        <section id="nfc" className="sec nfc-sec">
           <div className="wrap">
-            <Encabezado n="07" etq="Extra: NFC" sub="Un toque y listo. Se suma a cualquier plan.">
-              Tarjetas y llaveros <em>con tu marca</em>
-            </Encabezado>
-            <div className="nfc">
+            <div className="nfc-hero">
+              <div className="nfc-txt">
+                <p className="nfc-etq">Exclusivo · NFC</p>
+                <h2>Tu cliente apoya la tarjeta. <em>Vos vendés más.</em></h2>
+                <p className="nfc-sub">Tarjetas y llaveros con tu marca que conectan tu negocio con un toque: puntos, ingreso, fichaje y WhatsApp. Casi ningún sistema de gestión lo trae. El nuestro sí.</p>
+                <a className="btn btn-pri" href={wa('Hola! Quiero información sobre el combo NFC del Sistema Vincular Business. Mi negocio es: ')} target="_blank" rel="noopener noreferrer">Quiero NFC en mi negocio<Icono n="arrow" /></a>
+              </div>
+              <div className="nfc-vis" aria-hidden="true">
+                <svg viewBox="0 0 360 260" role="img">
+                  <g className="nfc-ondas" fill="none" strokeLinecap="round" strokeWidth="6">
+                    <path d="M250 40a70 70 0 0 1 0 70" /><path d="M276 22a105 105 0 0 1 0 106" /><path d="M302 4a140 140 0 0 1 0 142" />
+                  </g>
+                  <g transform="rotate(-8 140 170)">
+                    <rect x="30" y="100" width="220" height="136" rx="18" fill="#FF7A1A" />
+                    <rect x="30" y="100" width="220" height="136" rx="18" fill="url(#brillo)" />
+                    <circle cx="66" cy="136" r="14" fill="#0b0b0d" /><path d="M60 136h12M66 130v12" stroke="#FF7A1A" strokeWidth="3" strokeLinecap="round" />
+                    <rect x="52" y="196" width="90" height="8" rx="4" fill="#0b0b0d" opacity=".75" /><rect x="52" y="212" width="56" height="6" rx="3" fill="#0b0b0d" opacity=".45" />
+                    <g stroke="#0b0b0d" strokeWidth="5" fill="none" strokeLinecap="round" opacity=".85"><path d="M196 140a22 22 0 0 1 0 28" /><path d="M208 130a38 38 0 0 1 0 48" /><path d="M220 120a54 54 0 0 1 0 68" /></g>
+                  </g>
+                  <defs><linearGradient id="brillo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".28" /><stop offset=".6" stopColor="#fff" stopOpacity="0" /></linearGradient></defs>
+                </svg>
+              </div>
+            </div>
+            <div className="nfc-usos">
               {NFC_USOS.map((c) => (
-                <article key={c.t} className="siempre-card">
+                <article key={c.t} className="nfc-uso">
                   <Icono n={c.i} className="ic-color" />
                   <h3>{c.t}</h3>
                   <p>{c.d}</p>
                 </article>
               ))}
             </div>
-            <div className="nfc-pie">
-              <p><b>Qué incluye:</b> {NFC_INCLUYE}</p>
-              <a className="btn btn-sec" href={wa('Hola! Quiero información sobre el combo NFC del Sistema Vincular Business. Mi negocio es: ')} target="_blank" rel="noopener noreferrer">Consultar por NFC<Icono n="arrow" /></a>
-            </div>
+            <p className="nfc-pie2"><b>Qué incluye:</b> {NFC_INCLUYE}</p>
           </div>
         </section>
         {/* ---------- 06 Planes ---------- */}
