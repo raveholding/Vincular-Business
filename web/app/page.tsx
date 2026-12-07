@@ -219,9 +219,9 @@ export default function Inicio() {
           <div className="wrap">
             <div className="nfc-hero">
               <div className="nfc-txt">
-                <p className="nfc-etq">Exclusivo · NFC</p>
+                <p className="nfc-etq">Tecnología NFC</p>
                 <h2>Tu cliente apoya la tarjeta. <em>Vos vendés más.</em></h2>
-                <p className="nfc-sub">Tarjetas y llaveros con tu marca que conectan tu negocio con un toque: puntos, ingreso, fichaje y WhatsApp. Casi ningún sistema de gestión lo trae. El nuestro sí.</p>
+                <p className="nfc-sub">Tarjetas y llaveros con tu marca que conectan tu negocio con un toque: puntos, ingreso, fichaje y WhatsApp.</p>
                 <a className="btn btn-pri" href={wa('Hola! Quiero información sobre el combo NFC del Sistema Vincular Business. Mi negocio es: ')} target="_blank" rel="noopener noreferrer">Quiero NFC en mi negocio<Icono n="arrow" /></a>
               </div>
               <div className="nfc-vis" aria-hidden="true">

@@ -559,22 +559,22 @@ html[data-tema=oscuro] .cinta-pista li{background:rgba(255,255,255,.08)}
 @media (max-width:640px){.escalera{grid-template-columns:1fr}}
 
 /* ===== NFC protagonista ===== */
-.nfc-sec{background:#0b0b0d;color:#f3f5f8;position:relative;overflow:hidden;padding-block:clamp(56px,8vw,104px)}
+.nfc-sec{background:#0b0b0d;color:#f3f5f8;position:relative;overflow:hidden;padding-block:clamp(72px,10vw,140px)}
 .nfc-sec::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70%;height:90%;background:radial-gradient(closest-side,rgba(255,122,26,.28),transparent);pointer-events:none}
 .nfc-sec .wrap{position:relative}
-.nfc-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.nfc-hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .nfc-etq{display:inline-block;color:#ff8f3f;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;padding:.4em 1em;border:1px solid rgba(255,143,63,.5);border-radius:99px;margin-bottom:20px}
-.nfc-hero h2{font-size:clamp(2.4rem,5.6vw,4.4rem);color:#fff}
+.nfc-hero h2{font-size:clamp(2.8rem,7vw,5.8rem);line-height:1.02;color:#fff}
 .nfc-hero h2 em{font-style:normal;color:#ff7a1a}
-.nfc-sub{margin:20px 0 28px;color:#c3c9d2;font-size:1.15rem;max-width:52ch}
-.nfc-vis svg{width:100%;height:auto;max-width:460px;margin-inline:auto;display:block;filter:drop-shadow(0 24px 40px rgba(255,122,26,.3))}
+.nfc-sub{margin:24px 0 32px;color:#d3d8e0;font-size:1.3rem;max-width:50ch}
+.nfc-vis svg{width:100%;height:auto;max-width:620px;margin-inline:auto;display:block;filter:drop-shadow(0 24px 40px rgba(255,122,26,.3))}
 .nfc-ondas{stroke:#ff8f3f}
 .nfc-ondas path{animation:nfcOnda 2.4s ease-in-out infinite;opacity:.25}
 .nfc-ondas path:nth-child(2){animation-delay:.3s}.nfc-ondas path:nth-child(3){animation-delay:.6s}
 @keyframes nfcOnda{0%,100%{opacity:.15}50%{opacity:1}}
-.nfc-usos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
-.nfc-uso{padding:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r)}
-.nfc-uso h3{margin:12px 0 6px;color:#fff;font-size:1.1rem}
+.nfc-usos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:72px}
+.nfc-uso{padding:30px 26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r)}
+.nfc-uso h3{margin:14px 0 8px;color:#fff;font-size:1.25rem}
 .nfc-uso p{color:#aab2bf;font-size:.95rem}
 .nfc-pie2{margin-top:24px;color:#aab2bf;font-size:.95rem}
 .nfc-pie2 b{color:#fff}
