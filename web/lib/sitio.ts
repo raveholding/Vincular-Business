@@ -188,7 +188,7 @@ export const RUBRO_PLAN: RubroPlan[] = [
 export const CONTINUIDAD = [
   { i: 'wifi', t: 'Sin internet, seguís vendiendo', d: 'Cobrás, descontás stock y cerrás la caja. Cuando vuelve la conexión, todo se sincroniza solo con la nube.' },
   { i: 'phone', t: 'Sin luz, cobrás desde el celular', d: 'Si se corta la luz en la computadora, abrís el sistema en el celular y seguís facturando con su batería y sus datos.' },
-  { i: 'receipt', t: 'Transferencias, QR y tarjeta registradas', d: 'Cada cobro digital queda con su comprobante: banco, alias y número de operación. Sin internet también, y se controla al cerrar la caja.' },
+  { i: 'receipt', t: 'Transferencias, QR y tarjeta registradas', d: 'Cada cobro digital queda con su comprobante: banco, alias y número de operación. Cuando entra una transferencia, el sistema te avisa con una notificación y en voz alta. Sin internet también se registra, y se controla al cerrar la caja.' },
   { i: 'shield', t: 'Nada se pierde ni se duplica', d: 'Cada venta hecha sin conexión espera su turno y se sube una sola vez. Los datos de tu local son tuyos y se respaldan.' },
 ];
 export const CONTINUIDAD_NOTA = 'Sin internet el sistema no puede confirmar con el banco que la transferencia entró: la registra con su comprobante y la dejás para controlar al cerrar la caja.';
@@ -251,8 +251,8 @@ export const VISTAS: Vista[] = [
   { id: 'vender', t: 'Vender y facturar en segundos', i: 'receipt', d: 'Lector, balanza y factura ARCA en la misma caja.', items: ['Atajos con teclas F', 'Combos y precio por cantidad', 'Cobro mixto y ticket al instante'] },
   { id: 'continuidad', t: 'Sin luz y sin internet, igual vendés', i: 'wifi', d: 'Seguís cobrando y todo se sincroniza solo.', items: ['Cobro desde el celular', 'Transferencias con su comprobante', 'Cierre de caja siempre al día'] },
   { id: 'online', t: 'Tu tienda online, con el mismo stock', i: 'globe', d: 'Vendés por la web y el pedido entra al sistema.', items: ['Mercado Pago y transferencia', 'Retiro o envío por código postal', 'Stock único: local y web'] },
-  { id: 'clientes', t: 'Clientes que vuelven', i: 'heart', d: 'Club, puntos y atención por WhatsApp.', items: ['Sellos y cupones', 'Avisos automáticos', 'Atención al cliente en un solo lugar'] },
-  { id: 'resumen', t: 'Tu negocio a la vista', i: 'spark', d: 'Resumen del día, ganancia y alertas.', items: ['Ventas y ganancia al instante', 'Stock que se acaba y vencimientos', 'Permisos: cada uno ve lo suyo'] },
+  { id: 'clientes', t: 'Clientes que vuelven', i: 'heart', d: 'Club, puntos y atención por WhatsApp.', items: ['Sellos y cupones', 'Calculador de eventos: cuánto llevar para cada fiesta', 'Atención al cliente en un solo lugar'] },
+  { id: 'resumen', t: 'Tu negocio a la vista', i: 'spark', d: 'Resumen del día, ganancia y alertas.', items: ['Ventas y ganancia al instante', 'Transferencia confirmada con notificación y voz', 'Stock que se acaba y vencimientos'] },
 ];
 
 // ---------- Portal del cliente (SistemaIntegralSVB) ----------
