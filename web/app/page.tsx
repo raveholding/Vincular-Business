@@ -86,12 +86,11 @@ export default function Inicio() {
               <p className="pd-pie">Datos de ejemplo</p>
             </div>
           </div>
-          <div className="wrap franja">
-            <span><Icono n="globe" />Tienda online conectada al stock</span>
-            <span><Icono n="heart" />Club de clientes y puntos</span>
-            <span><Icono n="receipt" />Factura electrónica ARCA</span>
-            <span><Icono n="wifi" />Sin luz y sin internet, igual vendés</span>
-            <span><Icono n="phone" />Transferencia confirmada con notificación y voz</span>
+          <div className="wrap vital" aria-label="Lo que más problemas resuelve">
+            <article><Icono n="wifi" /><h3>Sin luz y sin internet, igual vendés</h3><p>Cobrás desde el celular y todo se sincroniza solo.</p></article>
+            <article><Icono n="phone" /><h3>Transferencia confirmada al instante</h3><p>Aviso en pantalla y por voz: la plata ya impactó.</p></article>
+            <article><Icono n="scale" /><h3>Balanzas y lectores conectados</h3><p>El peso y el código entran solos al ticket.</p></article>
+            <article><Icono n="receipt" /><h3>Factura electrónica ARCA</h3><p>Facturás desde la misma caja, sin otro programa.</p></article>
           </div>
           <div className="wrap crecer">
             <h2 className="crecer-tit">Un sistema pensado para que <em>vendas más</em></h2>

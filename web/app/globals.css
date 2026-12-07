@@ -508,3 +508,15 @@ html[data-tema=oscuro] .cinta-pista li{background:rgba(255,255,255,.08)}
 .mx-txt{font-weight:700;font-size:.82rem;color:var(--or-tx)}
 @media (max-width:1020px){.siempre,.nfc{grid-template-columns:1fr 1fr}.vistas{grid-template-columns:1fr 1fr}.vista,.vista:nth-child(4),.vista:nth-child(5){grid-column:auto}}
 @media (max-width:640px){.siempre,.nfc,.vistas{grid-template-columns:1fr}.matriz tbody th[scope=row]{min-width:200px}}
+
+/* ---------- V27.70 · bloque «lo vital» y tarjetas de vistas compactas ---------- */
+.vital{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
+.vital article{padding:20px;border-radius:var(--r);background:var(--s1);border:1px solid var(--line);box-shadow:var(--sombra);display:flex;flex-direction:column;gap:6px}
+.vital article:first-child,.vital article:nth-child(2){border-color:color-mix(in srgb,var(--or-tx) 40%,var(--line));background:radial-gradient(120% 120% at 100% 0,var(--or-suave),transparent 60%),var(--s1)}
+.vital .ic{width:30px;height:30px;color:var(--or-tx);margin-bottom:4px}
+.vital h3{font-size:1.02rem;line-height:1.25}
+.vital p{color:var(--mut);font-size:.9rem}
+@media (max-width:1020px){.vital{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.vital{grid-template-columns:1fr}}
+.vista-dib{aspect-ratio:auto;min-height:0;padding:18px 20px;gap:10px;justify-content:flex-start}
+.vista-dib .ic-color{width:1.8em;height:1.8em}

@@ -248,11 +248,11 @@ export const MATRIZ: GrupoMatriz[] = [
 // Cuando haya capturas, cargar `img` (por ejemplo '/vistas/vender.webp') y reemplaza el dibujo.
 export type Vista = { id: string; t: string; d: string; i: string; items: string[]; img?: string };
 export const VISTAS: Vista[] = [
-  { id: 'vender', t: 'Vender y facturar en segundos', i: 'receipt', d: 'Lector, balanza y factura ARCA en la misma caja.', items: ['Atajos con teclas F', 'Combos y precio por cantidad', 'Cobro mixto y ticket al instante'] },
+  { id: 'vender', t: 'Vender y facturar en segundos', i: 'receipt', d: 'Lector, balanza y factura ARCA en la misma caja.', items: ['Balanzas y lectores conectados', 'Combos y precio por cantidad', 'Cobro mixto y ticket al instante'] },
   { id: 'continuidad', t: 'Sin luz y sin internet, igual vendés', i: 'wifi', d: 'Seguís cobrando y todo se sincroniza solo.', items: ['Cobro desde el celular', 'Transferencias con su comprobante', 'Cierre de caja siempre al día'] },
   { id: 'online', t: 'Tu tienda online, con el mismo stock', i: 'globe', d: 'Vendés por la web y el pedido entra al sistema.', items: ['Mercado Pago y transferencia', 'Retiro o envío por código postal', 'Stock único: local y web'] },
   { id: 'clientes', t: 'Clientes que vuelven', i: 'heart', d: 'Club, puntos y atención por WhatsApp.', items: ['Sellos y cupones', 'Calculador de eventos: cuánto llevar para cada fiesta', 'Atención al cliente en un solo lugar'] },
-  { id: 'resumen', t: 'Tu negocio a la vista', i: 'spark', d: 'Resumen del día, ganancia y alertas.', items: ['Ventas y ganancia al instante', 'Transferencia confirmada con notificación y voz', 'Stock que se acaba y vencimientos'] },
+  { id: 'resumen', t: 'Tu negocio a la vista', i: 'spark', d: 'Resumen del día, ganancia y alertas.', items: ['Ventas y ganancia al instante', 'Caja cerrada sin diferencias', 'Stock que se acaba y vencimientos'] },
 ];
 
 // ---------- Portal del cliente (SistemaIntegralSVB) ----------
