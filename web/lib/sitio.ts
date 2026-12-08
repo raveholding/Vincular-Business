@@ -28,7 +28,8 @@ export type Demo = {
   extra?: { txt: string; url: string }; // segundo enlace (por ejemplo, la app del socio)
   img?: string; // captura de la demo (web/public/demos/<id>.webp)
 };
-const PAGES = 'https://raveholding.github.io';
+// las demos se abren bajo nuestro dominio (/d/…) para no mostrar el repositorio
+const PAGES = '/d';
 export const demoUrl = (d: Demo) => d.url ?? `${PAGES}/${d.repo}/#acceso`;
 
 const TODAS_DEMOS: Demo[] = [
@@ -39,15 +40,15 @@ const TODAS_DEMOS: Demo[] = [
   { id: 'moda', nombre: 'Ropa y accesorios', modelo: 'Vendés en el local, por Instagram y TikTok, y en tu tienda online',
     ejemplos: 'Indumentaria, accesorios, relojería, calzado, bijouterie, marroquinería',
     puntos: ['Tienda online con checkout: Mercado Pago, transferencia con descuento y envíos por código postal', 'Variantes por talle y color, stock del local y online en un solo lugar', 'Videos de TikTok con código, Club de clientes y precio por mayor'],
-    repo: 'VB-Demo-Ropa.Accesorios', estado: 'lista', url: 'https://raveholding.github.io/VB-Demo-Ropa.Accesorios/', acceso: 'Abre la tienda · equipo: «Acceso del equipo», ADMIN · PIN 1234', destacado: 'Nuevo: tienda online que cobra sola y el pedido entra al sistema' },
+    repo: 'VB-Demo-Ropa.Accesorios', estado: 'lista', url: '/d/VB-Demo-Ropa.Accesorios/', acceso: 'Abre la tienda · equipo: «Acceso del equipo», ADMIN · PIN 1234', destacado: 'Nuevo: tienda online que cobra sola y el pedido entra al sistema' },
   { id: 'opticas', nombre: 'Ópticas', modelo: 'Vendés armazones y cristales con receta, en el local y online, y los armás en tu laboratorio',
     ejemplos: 'Óptica, óptica con laboratorio, contactología, óptica deportiva, anteojos de sol',
     puntos: ['Probador virtual: el cliente se prueba los armazones con la cámara, a escala real', 'Receta OD/OI, cristales y tratamientos, y orden de laboratorio por etapas', 'Pacientes con historial de recetas y aviso de control vencido por WhatsApp'],
-    repo: 'VB-Demo.Opticas', estado: 'lista', url: 'https://raveholding.github.io/VB-Demo.Opticas/', acceso: 'Abre la tienda · equipo: «Acceso del equipo», ADMIN · PIN 1234 (técnico de laboratorio 5555)', destacado: 'Nuevo: probador virtual con la cámara y laboratorio de taller' },
+    repo: 'VB-Demo.Opticas', estado: 'lista', url: '/d/VB-Demo.Opticas/', acceso: 'Abre la tienda · equipo: «Acceso del equipo», ADMIN · PIN 1234 (técnico de laboratorio 5555)', destacado: 'Nuevo: probador virtual con la cámara y laboratorio de taller' },
   { id: 'bazar', nombre: 'Bazar, hogar y temporada', modelo: 'Vendés artículos para la casa, electro y temporada, en el local y online',
     ejemplos: 'Bazar, artículos de cocina, electro, regalería, cotillón, deco y temporada',
     puntos: ['Tienda online con checkout y cuenta regresiva de temporada', 'Combos y 2x1 automáticos, precio por mayor y cupones', 'Pedidos online, envíos y retiro con el mismo stock del local'],
-    repo: 'VB-Demo-Bazar', estado: 'lista', url: 'https://raveholding.github.io/VB-Demo-Bazar/', acceso: 'Abre la tienda · equipo: «Acceso del equipo», ADMIN · PIN 1234', destacado: 'Nuevo: catálogo de temporada con Mercado Pago y transferencia' },
+    repo: 'VB-Demo-Bazar', estado: 'lista', url: '/d/VB-Demo-Bazar/', acceso: 'Abre la tienda · equipo: «Acceso del equipo», ADMIN · PIN 1234', destacado: 'Nuevo: catálogo de temporada con Mercado Pago y transferencia' },
   { id: 'mayorista', nombre: 'Mayoristas', modelo: 'Vendés por mayor a comercios y también al público, desde el mismo mostrador',
     ejemplos: 'Mayorista de bebidas, almacén mayorista, golosinería, licorería, limpieza, fiambrería, textil, repuestos y parafernalia por mayor',
     puntos: ['Precio por display, fardo y pallet según la cantidad', 'Consumidor final o comercio con CUIT, crédito y plazo', 'Caja, cierres, stock y cuenta corriente de cada cliente'],
@@ -63,24 +64,24 @@ const TODAS_DEMOS: Demo[] = [
   { id: 'gastronomia', nombre: 'Gastronomía', modelo: 'El cliente se sienta, pide por QR, retira o pide delivery',
     ejemplos: 'Restaurante, parrilla, cafetería, bar, pizzería, food truck, cadenas y dark kitchens',
     puntos: ['Mesas, mozos y comandas a cocina y barra', 'Carta QR, pedidos online, delivery y PedidosYa', 'Fichas técnicas: cada venta descuenta sus insumos'],
-    repo: 'VB-Demo-Gastronomia', estado: 'lista', url: 'https://raveholding.github.io/VB-Demo-Gastronomia/', acceso: 'Abre la carta · equipo: «Acceso del equipo», ADMIN · PIN 1234', destacado: 'Nuevo: 8 tipos de negocio, cada uno con su carta' },
+    repo: 'VB-Demo-Gastronomia', estado: 'lista', url: '/d/VB-Demo-Gastronomia/', acceso: 'Abre la carta · equipo: «Acceso del equipo», ADMIN · PIN 1234', destacado: 'Nuevo: 8 tipos de negocio, cada uno con su carta' },
   { id: 'taller', nombre: 'Taller mecánico integral', modelo: 'Recibís el vehículo, presupuestás, trabajás y entregás',
     ejemplos: 'Mecánica, lubricentro, gomería, alarmas, polarizados, audio, chapa y pintura',
     puntos: ['Turnos y órdenes de trabajo por patente', 'Presupuesto aprobado por WhatsApp', 'Repuestos, instalaciones y garantías por vehículo'],
-    repo: 'VB-Demo-Taller', estado: 'lista', url: 'https://raveholding.github.io/VB-Demo-Taller/', acceso: 'Elegí un perfil para entrar', destacado: 'Presupuesto aprobado por WhatsApp e historial por patente' },
+    repo: 'VB-Demo-Taller', estado: 'lista', url: '/d/VB-Demo-Taller/', acceso: 'Elegí un perfil para entrar', destacado: 'Presupuesto aprobado por WhatsApp e historial por patente' },
   { id: 'servicio-tecnico', nombre: 'Servicio técnico y reparación', modelo: 'Recibís equipos, diagnosticás, presupuestás, reparás y entregás',
     ejemplos: 'Celulares y tablets, computadoras y notebooks, impresoras, parlantes y audio, Smart TV, consolas, auriculares y smartwatch',
     puntos: ['Recepción con checklist por tipo de equipo, fotos, falla y firma', 'Presupuesto aprobado por WhatsApp y consulta de estado para el cliente', 'Técnicos con tareas y cronómetro, repuestos, garantías y caja'],
-    repo: 'VB-Demo-ServicioTecnico', estado: 'lista', url: 'https://raveholding.github.io/VB-Demo-ServicioTecnico/#acceso', acceso: 'Elegí un usuario para entrar', destacado: 'Nuevo: el cliente consulta el estado de su equipo con el número de orden' },
+    repo: 'VB-Demo-ServicioTecnico', estado: 'lista', url: '/d/VB-Demo-ServicioTecnico/#acceso', acceso: 'Elegí un usuario para entrar', destacado: 'Nuevo: el cliente consulta el estado de su equipo con el número de orden' },
   { id: 'ong-cannabis', nombre: 'ONG de cannabis medicinal', modelo: 'Acompañás pacientes con REPROCANN, dispensás con trazabilidad y recibís donaciones',
     ejemplos: 'Asociaciones civiles, fundaciones y clubes de cannabis medicinal (Ley 27.350)',
     puntos: ['Legajo único del paciente: ficha, REPROCANN con vencimientos e historia clínica', 'Dispensaciones con trazabilidad del lote, cultivo y stock', 'Donaciones voluntarias, caja, socios con tarjeta QR y personal'],
-    repo: 'VB-Demo-ONG', estado: 'lista', url: 'https://raveholding.github.io/VB-Demo-ONG/', acceso: 'Abre el sitio · equipo: «Acceso del equipo», elegí un usuario', destacado: 'Nuevo: trazabilidad de cada dispensa y alertas de REPROCANN' },
+    repo: 'VB-Demo-ONG', estado: 'lista', url: '/d/VB-Demo-ONG/', acceso: 'Abre el sitio · equipo: «Acceso del equipo», elegí un usuario', destacado: 'Nuevo: trazabilidad de cada dispensa y alertas de REPROCANN' },
   { id: 'gimclub', nombre: 'Gimnasios, BOX, Academias', modelo: 'Socios o alumnos con cuota que entran y salen todos los días',
     ejemplos: 'Gimnasio, box y CrossFit, personal trainer, pilates y yoga, danza, artes marciales, club deportivo',
     puntos: ['App para cada socio: QR de ingreso, cuota y rutina con videos', 'Asistente de rutina y de alimentación con viandas del día', 'Cuotas, clases, academias con tutores e ingreso con llavero NFC'],
     repo: 'VB-Demo-Gim.Club', estado: 'lista', acceso: 'Usuario ADMIN · PIN 1234', destacado: 'Nuevo: app del socio con asistente de rutina y alimentación',
-    extra: { txt: 'Ver la app del socio', url: 'https://raveholding.github.io/VB-Demo-Gim.Club/socio.html' } },
+    extra: { txt: 'Ver la app del socio', url: '/d/VB-Demo-Gim.Club/socio.html' } },
   { id: 'salud-estetica', nombre: 'Spa, estética, barberías y tatuajes', modelo: 'Trabajás con turnos y profesionales',
     ejemplos: 'Spa, barbería, peluquería, uñas y pestañas, tatuajes y piercing',
     puntos: ['Turnos online, señas y recordatorio por WhatsApp', 'Fichas, consentimiento firmado y paquetes de sesiones', 'Insumos por servicio y comisión por profesional'],
@@ -92,15 +93,15 @@ const TODAS_DEMOS: Demo[] = [
   { id: 'contable', nombre: 'Estudios contables', modelo: 'Llevás la cartera de clientes con sus impuestos, vencimientos y datos de ARCA',
     ejemplos: 'Estudio contable, contador independiente, asesor impositivo, estudio con inversiones',
     puntos: ['Ficha de cada cliente: comprobantes, IVA, Ingresos Brutos, Ganancias y Monotributo', 'Datos de ARCA de toda la cartera: deudas, Domicilio Fiscal Electrónico y Mis Comprobantes', 'Agenda de vencimientos por CUIT, recategorización y reportes con tu marca'],
-    repo: 'SVB-Demo.Contable', estado: 'lista', url: 'https://raveholding.github.io/SVB-Demo.Contable/#acceso', acceso: 'Entrar como Administrador · después «Ver con datos de ejemplo» (6 clientes)', destacado: 'Nuevo: conexión real con ARCA y alerta de recategorización' },
+    repo: 'SVB-Demo.Contable', estado: 'lista', url: '/d/SVB-Demo.Contable/#acceso', acceso: 'Entrar como Administrador · después «Ver con datos de ejemplo» (6 clientes)', destacado: 'Nuevo: conexión real con ARCA y alerta de recategorización' },
   { id: 'camping', nombre: 'Clubes de camping', modelo: 'Socios y visitantes que acampan, consumen y usan pileta y canchas',
     ejemplos: 'Camping, club de campo, complejo de cabañas, balneario, club con pileta y canchas',
     puntos: ['Mapa del predio con check-in y check-out por parcela', 'Bar y restaurante con consumos cargados a la parcela', 'Pileta, canchas con seña, subalquileres y caja con contabilidad'],
-    repo: 'SVB-Demo.Clubcamping', estado: 'lista', url: 'https://raveholding.github.io/SVB-Demo.Clubcamping/', acceso: 'Abre directo, con datos de ejemplo', destacado: 'Todo lo que consume el acampante va a su parcela y se cobra al salir' },
+    repo: 'SVB-Demo.Clubcamping', estado: 'lista', url: '/d/SVB-Demo.Clubcamping/', acceso: 'Abre directo, con datos de ejemplo', destacado: 'Todo lo que consume el acampante va a su parcela y se cobra al salir' },
   { id: 'estacionamiento', nombre: 'Playas de estacionamiento', modelo: 'Cocheras por hora, por día y mensuales, con convenios',
     ejemplos: 'Playa de estacionamiento, garaje, cocheras mensuales, estacionamiento de hotel',
     puntos: ['Mapa de la playa con ingreso por patente y ticket con QR', 'Tarifa por hora, día, nocturna y mensuales con control de morosos', 'Cuentas de hoteles, lavadero y taller subalquilados, y caja con cierre ciego'],
-    repo: 'SVB-Demo.Estacionamiento', estado: 'lista', url: 'https://raveholding.github.io/SVB-Demo.Estacionamiento/', acceso: 'Abre directo, con datos de ejemplo', destacado: 'Mapa de cocheras en vivo y cobro de salida en segundos' },
+    repo: 'SVB-Demo.Estacionamiento', estado: 'lista', url: '/d/SVB-Demo.Estacionamiento/', acceso: 'Abre directo, con datos de ejemplo', destacado: 'Mapa de cocheras en vivo y cobro de salida en segundos' },
 ];
 // Capturas de las demos con la estética nueva (2026-12-06): web/public/demos/<id>.webp
 const CAPTURAS = new Set(["bazar", "camping", "carniceria", "centro-salud", "contable", "distribuidora", "estacionamiento", "gastronomia", "gimclub", "mayorista", "moda", "mostrador", "opticas", "salud-estetica", "servicio-tecnico", "taller"]);

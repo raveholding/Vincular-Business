@@ -16,6 +16,8 @@ const config = {
     return [
       { source: '/gratis/usar', destination: '/pdv/index.html' },
       // el portal vive en otro hosting: se muestra bajo nuestro dominio y no se ve el repositorio
+      { source: '/d/:repo', destination: 'https://raveholding.github.io/:repo/' },
+      { source: '/d/:repo/:path+', destination: 'https://raveholding.github.io/:repo/:path+' },
       { source: '/portal', destination: 'https://raveholding.github.io/PortalSVB/' },
       { source: '/portal/:path*', destination: 'https://raveholding.github.io/PortalSVB/:path*' },
     ];
