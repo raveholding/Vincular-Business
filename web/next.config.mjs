@@ -13,7 +13,12 @@ const config = {
   outputFileTracingIncludes: { '/': ['./content/**'] },
   // el punto de venta gratis es un HTML estático (public/pdv): /gratis/usar lo abre
   async rewrites() {
-    return [{ source: '/gratis/usar', destination: '/pdv/index.html' }];
+    return [
+      { source: '/gratis/usar', destination: '/pdv/index.html' },
+      // el portal vive en otro hosting: se muestra bajo nuestro dominio y no se ve el repositorio
+      { source: '/portal', destination: 'https://raveholding.github.io/PortalSVB/' },
+      { source: '/portal/:path*', destination: 'https://raveholding.github.io/PortalSVB/:path*' },
+    ];
   },
   async headers() {
     return [
