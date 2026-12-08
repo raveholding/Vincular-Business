@@ -10,7 +10,7 @@ lgT.parentElement.addEventListener('pointerenter',()=>lgP=true);lgT.parentElemen
 const lgStep=(ts)=>{const dt=lgLast?Math.min(ts-lgLast,50):0;lgLast=ts;const half=lgT.scrollWidth/2;if(!lgP&&!document.hidden&&half>0){lgX-=dt*0.05;if(-lgX>=half)lgX+=half;lgT.style.transform=`translate3d(${lgX}px,0,0)`}lgRaf=requestAnimationFrame(lgStep)};lgRaf=requestAnimationFrame(lgStep);
 const $=id=>document.getElementById(id);
 const OBS=[];const mkObs=(cb,o)=>{const x=new IntersectionObserver(cb,o);OBS.push(x);return x};
-['pills','per','bpills','rtabs'].forEach(id=>{const e=$(id);if(e)e.innerHTML=''});
+['pills','per','bpills','rtabs','dnav'].forEach(id=>{const e=$(id);if(e)e.innerHTML=''});
 /* ===== HERO: tablet con demos por rubro ===== */
 const R=[
  {k:'Comercios',i:'vender',s:'Mostrador',t:'Cobrás rápido y cerrás la caja sin diferencias',d:'Lector, balanza y todos los medios de pago en una pantalla.'},
@@ -72,7 +72,13 @@ PE.forEach((p,k)=>{const b=document.createElement('button');b.innerHTML=`<b>${p[
 function pr(k){[...per.children].forEach((b,j)=>b.classList.toggle('on',j===k));const [,d,m]=PE[k];
  esc.innerHTML=EP.map((p,i)=>{const mes=p[2]*(1-d);return `<article class="e4${i===2?' hot':''}">${i===2?'<span class="tg">Recomendado</span>':''}<span class="v-n">${i+1}</span><h3>${p[0]}</h3><p class="lema">${p[1]}</p><div class="pbox"><div class="pm">${fm(mes)}<span> /mes</span></div><div class="was">${d?`<s>${fm(p[2])}</s> mes a mes`:'&nbsp;'}</div><div class="pt">${m===1?'Se paga por mes':`Total ${fm(mes*m)} por ${m} meses`}</div></div><div class="sm">${p[3]}</div><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></article>`}).join('')}
 pr(0);
-const tk=$('trk');if(!tk.dataset.o)tk.dataset.o=tk.innerHTML;tk.innerHTML=tk.dataset.o+tk.dataset.o;tk.querySelectorAll('img[data-i]').forEach(m=>m.src=IMG[m.dataset.i]);if(matchMedia('(prefers-reduced-motion:reduce)').matches){tk.style.animation='none';tk.parentElement.style.overflowX='auto'}
+const dtr=$('dtr'),dnav=$('dnav'),dsl=$('dsl'),DS=[...dtr.children];let di=0,dT,dHover=false;
+DS.forEach((s,k)=>{const b=document.createElement('button');b.textContent=s.querySelector('b').textContent.split(',')[0];b.onclick=()=>{dgo(k);dRe()};dnav.appendChild(b)});
+function dgo(k){di=(k+DS.length)%DS.length;dtr.style.transform=`translateX(${-di*100}%)`;[...dnav.children].forEach((b,j)=>b.classList.toggle('on',j===di))}
+function dRe(){clearInterval(dT);dT=setInterval(()=>{if(!dHover&&!document.hidden)dgo(di+1)},5500)}
+dsl.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dHover=true});dsl.addEventListener('pointerleave',()=>dHover=false);
+let dx0=null;dsl.addEventListener('touchstart',e=>{dx0=e.touches[0].clientX},{passive:true});dsl.addEventListener('touchend',e=>{if(dx0===null)return;const dx=e.changedTouches[0].clientX-dx0;if(Math.abs(dx)>40){dgo(di+(dx<0?1:-1));dRe()}dx0=null});
+dgo(0);dRe();
 document.querySelectorAll('.nfc').forEach(el=>mkObs(([e])=>el.classList.toggle('paused',!e.isIntersecting)).observe(el));
-return()=>{clearInterval(timer);cancelAnimationFrame(lgRaf);OBS.forEach(o=>o.disconnect());document.removeEventListener('visibilitychange',onVis)};
+return()=>{clearInterval(timer);clearInterval(dT);cancelAnimationFrame(lgRaf);OBS.forEach(o=>o.disconnect());document.removeEventListener('visibilitychange',onVis)};
 }
