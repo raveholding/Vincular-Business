@@ -1,6 +1,6 @@
 import './home.css';
 import { Logo } from '@/components/Icono';
-import { Chat } from '@/components/Chat';
+import { WhatsAppBoton } from '@/components/WhatsApp';
 import { Home } from '@/components/Home';
 import { homeHtml } from '@/lib/home-html';
 import { CONTACTO, WA_PRUEBA, PORTAL } from '@/lib/sitio';
@@ -42,7 +42,7 @@ export default function Inicio() {
         <div className="wrap pie-fin">© {new Date().getFullYear()} Vincular Business · {CONTACTO.ciudad}</div>
       </footer>
 
-      <Chat />
+      <WhatsAppBoton />
     </>
   );
 }

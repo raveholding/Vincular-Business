@@ -581,3 +581,6 @@ html[data-tema=oscuro] .cinta-pista li{background:rgba(255,255,255,.08)}
 @media (max-width:1020px){.nfc-hero{grid-template-columns:1fr}.nfc-vis{order:-1}.nfc-vis svg{max-width:340px}.nfc-usos{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.nfc-usos{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.nfc-ondas path{animation:none;opacity:.6}}
+.wa-boton{position:fixed;right:20px;bottom:20px;z-index:70;display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 22px 0 18px;border-radius:999px;background:#25D366;color:#fff;font:800 .98rem var(--f),sans-serif;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.28);transition:transform .2s}
+.wa-boton:hover{transform:translateY(-2px)}.wa-boton svg{width:28px;height:28px}
+@media(max-width:640px){.wa-boton{width:58px;padding:0;justify-content:center}.wa-boton span{display:none}}
