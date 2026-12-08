@@ -375,3 +375,6 @@ main#main~.pie .micro{color:#a0a3ad}
 .v3 .dnav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:24px auto 0}
 .v3 .dnav button{all:unset;cursor:pointer;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:.88rem;color:#555}.v3 .dnav button.on{background:#111;color:#fff;border-color:#111}
 @media(max-width:860px){.v3 .ds{grid-template-columns:1fr;min-height:0}.v3 .ds .di{aspect-ratio:16/10}.v3 .ds .di>img{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.v3 .ds .dt{padding:4px 24px 28px}.v3 .ds .gphs{display:none}.v3 .ds b{font-size:1.35rem}.v3 .dnav button{padding:7px 12px;font-size:.8rem}}
+
+.v3 .v-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.v3 .v-logo svg{height:2.1em;width:auto;flex:none}
+@media(max-width:560px){.v3 .v-logo svg{height:1.8em}.v3 .v-logo{gap:8px}}
