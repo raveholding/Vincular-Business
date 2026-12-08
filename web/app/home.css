@@ -378,3 +378,13 @@ main#main~.pie .micro{color:#a0a3ad}
 
 .v3 .v-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.v3 .v-logo svg{height:2.1em;width:auto;flex:none}
 @media(max-width:560px){.v3 .v-logo svg{height:1.8em}.v3 .v-logo{gap:8px}}
+
+.vvisor{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:#0B0B0D;animation:vvin .25s ease}
+@keyframes vvin{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.vv-bar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#0B0B0D;border-bottom:1px solid #222;color:#f4f4f6;font-family:Inter,system-ui,sans-serif}
+.vv-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.vv-t b{font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vv-t span{font-size:.78rem;color:#9a9da8}
+.vv-cta{background:#FF841A;color:#1a0d00;font-weight:800;text-decoration:none;padding:10px 18px;border-radius:99px;font-size:.9rem;white-space:nowrap}
+.vv-x{all:unset;cursor:pointer;padding:10px 16px;border-radius:99px;border:1px solid #3a3b42;color:#fff;font-weight:700;font-size:.9rem;white-space:nowrap}.vv-x:hover{border-color:#fff}
+.vv-frame{flex:1;position:relative;overflow:hidden;background:#111}
+.vv-frame iframe{position:absolute;left:0;top:0;border:0;width:125%;height:125%;transform:scale(.8);transform-origin:0 0;background:#111}
+@media(max-width:860px){.vv-frame iframe{width:100%;height:100%;transform:none}.vv-t span{display:none}.vv-bar{padding:8px 10px;gap:8px}.vv-cta{padding:9px 12px;font-size:.8rem}.vv-x{padding:9px 12px;font-size:.8rem}}

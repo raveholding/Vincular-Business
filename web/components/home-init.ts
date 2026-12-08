@@ -79,6 +79,18 @@ function dRe(){clearInterval(dT);dT=setInterval(()=>{if(!dHover&&!document.hidde
 dsl.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dHover=true});dsl.addEventListener('pointerleave',()=>dHover=false);
 let dx0=null;dsl.addEventListener('touchstart',e=>{dx0=e.touches[0].clientX},{passive:true});dsl.addEventListener('touchend',e=>{if(dx0===null)return;const dx=e.changedTouches[0].clientX-dx0;if(Math.abs(dx)>40){dgo(di+(dx<0?1:-1));dRe()}dx0=null});
 dgo(0);dRe();
+/* ===== VISOR DE DEMOS: se abren dentro de la web y se cierran para seguir ===== */
+let vis2=null;const WAN='5493874484132';
+function cerrarVisor(){if(!vis2)return;vis2.remove();vis2=null;document.documentElement.style.overflow='';clearInterval(dT);dRe()}
+function abrirVisor(url,nombre){cerrarVisor();clearInterval(dT);
+ const msg=encodeURIComponent('Hola! Probé la demo de '+nombre+' y quiero el sistema para mi negocio.');
+ const v=document.createElement('div');v.className='vvisor';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label','Demo: '+nombre);
+ v.innerHTML=`<div class="vv-bar"><div class="vv-t"><b>Demo · ${nombre}</b><span>Datos de ejemplo: tocá todo, nada es real.</span></div><a class="vv-cta" href="https://wa.me/${WAN}?text=${msg}" target="_blank" rel="noopener">Quiero este sistema</a><button type="button" class="vv-x" aria-label="Cerrar la demo y volver a la web">Cerrar ✕</button></div><div class="vv-frame"><iframe src="${url}" title="Demo ${nombre}" allow="clipboard-write; fullscreen"></iframe></div>`;
+ document.body.appendChild(v);vis2=v;document.documentElement.style.overflow='hidden';
+ v.querySelector('.vv-x').addEventListener('click',cerrarVisor);v.querySelector('.vv-x').focus()}
+const onKey=e=>{if(e.key==='Escape')cerrarVisor()};document.addEventListener('keydown',onKey);
+dtr.addEventListener('click',e=>{const a=e.target.closest('a.ds');if(!a)return;e.preventDefault();abrirVisor(a.getAttribute('href'),a.querySelector('b').textContent)});
+
 document.querySelectorAll('.nfc').forEach(el=>mkObs(([e])=>el.classList.toggle('paused',!e.isIntersecting)).observe(el));
-return()=>{clearInterval(timer);clearInterval(dT);cancelAnimationFrame(lgRaf);OBS.forEach(o=>o.disconnect());document.removeEventListener('visibilitychange',onVis)};
+return()=>{cerrarVisor();document.removeEventListener('keydown',onKey);clearInterval(timer);clearInterval(dT);cancelAnimationFrame(lgRaf);OBS.forEach(o=>o.disconnect());document.removeEventListener('visibilitychange',onVis)};
 }
