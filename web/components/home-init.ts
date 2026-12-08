@@ -5,6 +5,9 @@ export function initHome(): () => void {
 const IMG={"vender": "/assets/v3/vender.webp", "caja": "/assets/v3/caja.webp", "stock": "/assets/v3/stock.webp", "tienda": "/assets/v3/tienda.webp", "clientes": "/assets/v3/clientes.webp", "g_ginicio": "/assets/v3/g_ginicio.webp", "m_inicio": "/assets/v3/m_inicio.webp", "c_vender": "/assets/v3/c_vender.webp", "d_inicio": "/assets/v3/d_inicio.webp", "g_inicio": "/assets/v3/g_inicio.webp", "g_progreso": "/assets/v3/g_progreso.webp"},LOGOS=["/assets/v3/logo-1.webp", "/assets/v3/logo-2.webp", "/assets/v3/logo-3.webp", "/assets/v3/logo-4.webp", "/assets/v3/logo-5.webp", "/assets/v3/logo-6.webp", "/assets/v3/logo-7.webp"];
 document.querySelectorAll('img[data-i]').forEach(m=>m.src=IMG[m.dataset.i]);
 document.getElementById('logos').innerHTML=[...LOGOS,...LOGOS].map(s=>`<img src="${s}" alt="">`).join('');
+const lgT=document.getElementById('logos');let lgX=0,lgP=false,lgRaf=0,lgLast=0;
+lgT.parentElement.addEventListener('pointerenter',()=>lgP=true);lgT.parentElement.addEventListener('pointerleave',()=>lgP=false);
+const lgStep=(ts)=>{const dt=lgLast?Math.min(ts-lgLast,50):0;lgLast=ts;const half=lgT.scrollWidth/2;if(!lgP&&!document.hidden&&half>0){lgX-=dt*0.05;if(-lgX>=half)lgX+=half;lgT.style.transform=`translate3d(${lgX}px,0,0)`}lgRaf=requestAnimationFrame(lgStep)};lgRaf=requestAnimationFrame(lgStep);
 const $=id=>document.getElementById(id);
 const OBS=[];const mkObs=(cb,o)=>{const x=new IntersectionObserver(cb,o);OBS.push(x);return x};
 ['pills','per','bpills','rtabs'].forEach(id=>{const e=$(id);if(e)e.innerHTML=''});
@@ -71,5 +74,5 @@ function pr(k){[...per.children].forEach((b,j)=>b.classList.toggle('on',j===k));
 pr(0);
 const tk=$('trk');if(!tk.dataset.o)tk.dataset.o=tk.innerHTML;tk.innerHTML=tk.dataset.o+tk.dataset.o;tk.querySelectorAll('img[data-i]').forEach(m=>m.src=IMG[m.dataset.i]);if(matchMedia('(prefers-reduced-motion:reduce)').matches){tk.style.animation='none';tk.parentElement.style.overflowX='auto'}
 document.querySelectorAll('.nfc').forEach(el=>mkObs(([e])=>el.classList.toggle('paused',!e.isIntersecting)).observe(el));
-return()=>{clearInterval(timer);OBS.forEach(o=>o.disconnect());document.removeEventListener('visibilitychange',onVis)};
+return()=>{clearInterval(timer);cancelAnimationFrame(lgRaf);OBS.forEach(o=>o.disconnect());document.removeEventListener('visibilitychange',onVis)};
 }

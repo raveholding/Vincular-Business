@@ -118,7 +118,7 @@
 .v3 .pz2 b{min-width:200px}
 .v3 .pz2 span{color:var(--mut)}
 .v3 .lmq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.v3 .ltr{display:flex;gap:56px;align-items:center;width:max-content;animation:lg 38s linear infinite}
+.v3 .ltr{display:flex;gap:56px;align-items:center;width:max-content;will-change:transform}
 .v3 .ltr img{height:64px;width:auto;border-radius:8px}
 .v3 .lmq:hover .ltr{animation-play-state:paused}
 @keyframes lg{to{transform:translateX(calc(-50% - 28px))}}
@@ -348,3 +348,10 @@ main#main~.pie .micro{color:#a0a3ad}
 .v3 .pills button{padding:9px 13px;font-size:.8rem;gap:6px}
 @media(max-width:560px){.v3 .pills button{padding:8px 11px;font-size:.74rem}}
 .v3 .pills{flex-wrap:wrap;justify-content:center;overflow:visible;border-radius:26px}
+
+.v3 .nfc{display:block}
+.v3 .pz2 div{display:grid;grid-template-columns:232px minmax(0,1fr);gap:18px;align-items:baseline;flex-wrap:nowrap}
+.v3 .pz2 b{min-width:0}
+@media(max-width:560px){.v3 .pz2 div{grid-template-columns:minmax(0,1fr);gap:4px}}
+.v3 .nul li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px}.v3 .nul b{min-width:0}
+@media(max-width:560px){.v3 .nul li{grid-template-columns:minmax(0,1fr);gap:4px}}
