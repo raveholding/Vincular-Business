@@ -119,7 +119,7 @@
 .v3 .pz2 span{color:var(--mut)}
 .v3 .lmq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .v3 .ltr{display:flex;gap:56px;align-items:center;width:max-content;will-change:transform}
-.v3 .ltr img{height:64px;width:auto;border-radius:8px}
+.v3 .ltr img{height:88px;width:auto;border-radius:8px}
 .v3 .lmq:hover .ltr{animation-play-state:paused}
 @keyframes lg{to{transform:translateX(calc(-50% - 28px))}}
 .v3 .fs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -355,3 +355,9 @@ main#main~.pie .micro{color:#a0a3ad}
 @media(max-width:560px){.v3 .pz2 div{grid-template-columns:minmax(0,1fr);gap:4px}}
 .v3 .nul li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px}.v3 .nul b{min-width:0}
 @media(max-width:560px){.v3 .nul li{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+.v3 .lmq{overflow:hidden!important;scrollbar-width:none}.v3 .lmq::-webkit-scrollbar{display:none}
+.v3 .fin h2{max-width:none;font-size:clamp(2rem,5vw,3.6rem)}
+.v3 .fin .chip{display:inline-block;margin-bottom:20px;padding:6px 16px;border-radius:99px;background:#FFE7D3;color:var(--ord);font:700 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.v3 .fin .v-lead{margin:0 auto 30px;text-align:center;max-width:58ch}
+@media(max-width:560px){.v3 .ltr img{height:68px}}
