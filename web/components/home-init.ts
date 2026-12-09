@@ -35,16 +35,16 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){let raf;hero.addEvent
 /* ===== ANTES / DESPUÉS ===== */
 const B=[
  {k:'/fiados',i:'s_fiados',m:`<div class="mock paper" style="position:absolute"><div>Juan Pérez — 4.500</div><div>Marta — 12.000 <span class="q">¿pagó?</span></div><div><s>Don Ruiz — 8.200</s> 5.000</div><div>Nené — 2.300 <span class="q">???</span></div><div>Carlos — 15.800</div></div>`,
-  a:[['Saldos en un cuaderno',6,72,'r'],['Nadie avisa quién debe',6,86,'r']],o:[['Saldo por cliente al día',58,74,'l'],['Aviso por WhatsApp en un toque',58,88,'l']]},
+  a:[['Saldos en un cuaderno',6,72,'r'],['Nadie avisa quién debe',6,86,'r']],o:[['Deuda total siempre al día',3,31,'u'],['Cta. cte. de cada cliente',1,80,'u'],['Aviso por WhatsApp en un toque',30,12,'r']]},
  {k:'/caja',i:'s_caja',m:`<div class="mock calc" style="position:absolute"><div class="v-n">Ayer:<br>+ 184.500<br>- 12.000 (¿?)</div><div class="d">0.000,00</div><div class="big">¡Faltan $2.300!</div></div>`,
-  a:[['Cierre con diferencias',6,72,'r'],['Sin saber quién cobró qué',6,86,'r']],o:[['Arqueo y cierre X y Z',58,74,'l'],['Cada peso con su responsable',58,88,'l']]},
+  a:[['Cierre con diferencias',6,72,'r'],['Sin saber quién cobró qué',6,86,'r']],o:[['Corte X y cierre Z en un paso',3,22,'u'],['Cada peso con su responsable',3,53,'d']]},
  {k:'/stock',i:'s_stock',m:`<div class="mock sheet" style="position:absolute"><table><tr><th></th><th>A · Producto</th><th>B · Stock</th><th>C · Precio</th></tr><tr><td>1</td><td>Yerba 1 kg</td><td class="r">0 ??</td><td class="y">4.200</td></tr><tr><td>2</td><td>Aceite 900 ml</td><td>12</td><td class="y">3.100 (viejo)</td></tr><tr><td>3</td><td>Fideos</td><td class="r">-3</td><td>1.150</td></tr><tr><td>4</td><td>Harina 000</td><td>8</td><td class="y">?</td></tr></table></div>`,
-  a:[['Planilla desactualizada',6,72,'r'],['Precios uno por uno',6,86,'r']],o:[['Avisos de stock bajo',58,74,'l'],['Cambio de precios en masa',58,88,'l']]}];
+  a:[['Planilla desactualizada',6,72,'r'],['Precios uno por uno',6,86,'r']],o:[['Avisos de stock bajo',3,20,'d'],['Precio y margen',37,20,'d']]}];
 const ba=$('ba'),baf=$('baf'),bbf=$('bbf'),bp=$('bpills');let cur=0;
 B.forEach((s,k)=>{const b=document.createElement('button');b.textContent=s.k;b.onclick=()=>show(k);bp.appendChild(b)});
 const chip=(c,cls)=>`<span class="co ${cls} ${c[3]}" style="${c[3]==='r'?'left':'right'}:${c[3]==='r'?c[1]:100-c[1]-0}%;top:${c[2]}%">${c[0]}</span>`;
 function show(k){cur=k;const s=B[k];[...bp.children].forEach((b,j)=>b.classList.toggle('on',j===k));
- baf.innerHTML=`<img src="${IMG[s.i]}" alt="">`+s.o.map(c=>`<span class="co ok l" style="right:3%;top:${c[2]}%">${c[0]}</span>`).join('');
+ baf.innerHTML=`<img src="${IMG[s.i]}" alt="">`+s.o.map(c=>`<span class="co ok ${c[3]}" style="right:${c[1]}%;top:${c[2]}%">${c[0]}</span>`).join('');
  bbf.innerHTML=s.m+s.a.map(c=>`<span class="co r" style="left:${c[1]===6?3:c[1]}%;top:${c[2]}%">${c[0]}</span>`).join('')}
 show(0);
 function setP(x){const r=ba.getBoundingClientRect();let p=(x-r.left)/r.width*100;p=Math.max(4,Math.min(96,p));ba.style.setProperty('--p',p)}

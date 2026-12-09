@@ -414,3 +414,11 @@ main#main~.pie .micro{color:#a0a3ad}
 .v3 .v-legal p a{color:var(--ord)}
 .v3 .botones-legales{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 8px}
 .v3 .botones-legales .v-btn{padding:12px 22px}
+
+/* globos verdes: la línea apunta a la función */
+.v3 .co.ok.u::after,.v3 .co.ok.d::after{width:2px;left:50%;top:auto}
+.v3 .co.ok.u::after{bottom:100%;height:30px}
+.v3 .co.ok.d::after{top:100%;height:30px}
+.v3 .co.ok.r::after{left:100%;right:auto}
+@media(max-width:700px){.v3 .co.ok{font-size:.52rem;padding:5px 6px}.v3 .co.ok.u::after,.v3 .co.ok.d::after{height:18px}.v3 .co.ok.r::after{width:14px}}
+@media(max-width:700px){.v3 .co.ok{white-space:normal;max-width:36%;line-height:1.15;text-align:center}}
