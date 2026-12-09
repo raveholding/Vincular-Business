@@ -177,7 +177,7 @@
 .v3 .head{text-align:center;margin-bottom:48px}
 .v3 .head .v-lead{margin:16px auto 0}
 .v3 .bawrap{max-width:860px;margin:auto;position:relative;padding:0 0 10px}
-.v3 .ba{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;box-shadow:0 40px 70px -35px rgba(40,20,0,.5),0 0 0 1px rgba(0,0,0,.08);background:#111;--p:50;touch-action:pan-y;cursor:ew-resize;user-select:none}
+.v3 .ba{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;box-shadow:0 40px 70px -35px rgba(40,20,0,.5),0 0 0 1px rgba(0,0,0,.08);background:#111;--p:30;touch-action:pan-y;cursor:ew-resize;user-select:none}
 .v3 .ba .af,.v3 .ba .bf{position:absolute;inset:0}
 .v3 .ba .af img{width:100%;height:100%;object-fit:cover;display:block}
 .v3 .ba .bf{clip-path:inset(0 calc(100% - var(--p)*1%) 0 0)}
@@ -390,8 +390,6 @@ main#main~.pie .micro{color:#a0a3ad}
 .vv-frame iframe{position:absolute;left:0;top:0;border:0;width:125%;height:125%;transform:scale(.8);transform-origin:0 0;background:#111}
 @media(max-width:860px){.vv-frame iframe{width:100%;height:100%;transform:none}.vv-t span{display:none}.vv-bar{padding:8px 10px;gap:8px}.vv-cta{padding:9px 12px;font-size:.8rem}.vv-x{padding:9px 12px;font-size:.8rem}}
 
-/* Del desorden al control: sólo la solución (captura clara con sus funciones) */
-.v3 .ba{cursor:default;background:#fff;touch-action:auto}.v3 .ba .bf,.v3 .ba .bar,.v3 .ba .lbl{display:none!important}
 
 /* ===== Pie y páginas legales con el mismo diseño ===== */
 .v3 .v-pie{background:#0B0B0D;color:#a0a3ad;padding:56px 0 26px;margin-top:0}

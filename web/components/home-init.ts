@@ -2,7 +2,7 @@
 // Interacciones de la portada: tablet por rubros, antes/después, rubros, planes y pasarelas. Devuelve la función de limpieza.
 export function initHome(): () => void {
 
-const IMG={"vender": "/assets/v3/vender.webp", "caja": "/assets/v3/caja.webp", "stock": "/assets/v3/stock.webp", "tienda": "/assets/v3/tienda.webp", "clientes": "/assets/v3/clientes.webp", "g_ginicio": "/assets/v3/g_ginicio.webp", "m_inicio": "/assets/v3/m_inicio.webp", "c_vender": "/assets/v3/c_vender.webp", "d_inicio": "/assets/v3/d_inicio.webp", "g_inicio": "/assets/v3/g_inicio.webp", "g_progreso": "/assets/v3/g_progreso.webp"},LOGOS=["/assets/v3/logo-1.webp", "/assets/v3/logo-2.webp", "/assets/v3/logo-3.webp", "/assets/v3/logo-4.webp", "/assets/v3/logo-5.webp", "/assets/v3/logo-6.webp", "/assets/v3/logo-7.webp"];
+const IMG={"s_fiados": "/assets/v3/s_fiados.webp", "s_caja": "/assets/v3/s_caja.webp", "s_stock": "/assets/v3/s_stock.webp", "vender": "/assets/v3/vender.webp?v=2", "caja": "/assets/v3/caja.webp?v=2", "stock": "/assets/v3/stock.webp?v=2", "tienda": "/assets/v3/tienda.webp?v=2", "clientes": "/assets/v3/clientes.webp?v=2", "g_ginicio": "/assets/v3/g_ginicio.webp", "m_inicio": "/assets/v3/m_inicio.webp?v=2", "c_vender": "/assets/v3/c_vender.webp?v=2", "d_inicio": "/assets/v3/d_inicio.webp?v=2", "g_inicio": "/assets/v3/g_inicio.webp", "g_progreso": "/assets/v3/g_progreso.webp"},LOGOS=["/assets/v3/logo-1.webp", "/assets/v3/logo-2.webp", "/assets/v3/logo-3.webp", "/assets/v3/logo-4.webp", "/assets/v3/logo-5.webp", "/assets/v3/logo-6.webp", "/assets/v3/logo-7.webp"];
 document.querySelectorAll('img[data-i]').forEach(m=>m.src=IMG[m.dataset.i]);
 document.getElementById('logos').innerHTML=[...LOGOS,...LOGOS].map(s=>`<img src="${s}" alt="">`).join('');
 const lgT=document.getElementById('logos');let lgX=0,lgP=false,lgRaf=0,lgLast=0;
@@ -34,11 +34,11 @@ const tab=$('tab');
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){let raf;hero.addEventListener('pointermove',e=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;tab.style.transform=`rotateY(${-14+x*10}deg) rotateX(${6-y*8}deg) rotateZ(1deg)`})})}
 /* ===== ANTES / DESPUÉS ===== */
 const B=[
- {k:'/fiados',i:'clientes',m:`<div class="mock paper" style="position:absolute"><div>Juan Pérez — 4.500</div><div>Marta — 12.000 <span class="q">¿pagó?</span></div><div><s>Don Ruiz — 8.200</s> 5.000</div><div>Nené — 2.300 <span class="q">???</span></div><div>Carlos — 15.800</div></div>`,
+ {k:'/fiados',i:'s_fiados',m:`<div class="mock paper" style="position:absolute"><div>Juan Pérez — 4.500</div><div>Marta — 12.000 <span class="q">¿pagó?</span></div><div><s>Don Ruiz — 8.200</s> 5.000</div><div>Nené — 2.300 <span class="q">???</span></div><div>Carlos — 15.800</div></div>`,
   a:[['Saldos en un cuaderno',6,72,'r'],['Nadie avisa quién debe',6,86,'r']],o:[['Saldo por cliente al día',58,74,'l'],['Aviso por WhatsApp en un toque',58,88,'l']]},
- {k:'/caja',i:'caja',m:`<div class="mock calc" style="position:absolute"><div class="v-n">Ayer:<br>+ 184.500<br>- 12.000 (¿?)</div><div class="d">0.000,00</div><div class="big">¡Faltan $2.300!</div></div>`,
+ {k:'/caja',i:'s_caja',m:`<div class="mock calc" style="position:absolute"><div class="v-n">Ayer:<br>+ 184.500<br>- 12.000 (¿?)</div><div class="d">0.000,00</div><div class="big">¡Faltan $2.300!</div></div>`,
   a:[['Cierre con diferencias',6,72,'r'],['Sin saber quién cobró qué',6,86,'r']],o:[['Arqueo y cierre X y Z',58,74,'l'],['Cada peso con su responsable',58,88,'l']]},
- {k:'/stock',i:'stock',m:`<div class="mock sheet" style="position:absolute"><table><tr><th></th><th>A · Producto</th><th>B · Stock</th><th>C · Precio</th></tr><tr><td>1</td><td>Yerba 1 kg</td><td class="r">0 ??</td><td class="y">4.200</td></tr><tr><td>2</td><td>Aceite 900 ml</td><td>12</td><td class="y">3.100 (viejo)</td></tr><tr><td>3</td><td>Fideos</td><td class="r">-3</td><td>1.150</td></tr><tr><td>4</td><td>Harina 000</td><td>8</td><td class="y">?</td></tr></table></div>`,
+ {k:'/stock',i:'s_stock',m:`<div class="mock sheet" style="position:absolute"><table><tr><th></th><th>A · Producto</th><th>B · Stock</th><th>C · Precio</th></tr><tr><td>1</td><td>Yerba 1 kg</td><td class="r">0 ??</td><td class="y">4.200</td></tr><tr><td>2</td><td>Aceite 900 ml</td><td>12</td><td class="y">3.100 (viejo)</td></tr><tr><td>3</td><td>Fideos</td><td class="r">-3</td><td>1.150</td></tr><tr><td>4</td><td>Harina 000</td><td>8</td><td class="y">?</td></tr></table></div>`,
   a:[['Planilla desactualizada',6,72,'r'],['Precios uno por uno',6,86,'r']],o:[['Avisos de stock bajo',58,74,'l'],['Cambio de precios en masa',58,88,'l']]}];
 const ba=$('ba'),baf=$('baf'),bbf=$('bbf'),bp=$('bpills');let cur=0;
 B.forEach((s,k)=>{const b=document.createElement('button');b.textContent=s.k;b.onclick=()=>show(k);bp.appendChild(b)});
@@ -49,7 +49,7 @@ function show(k){cur=k;const s=B[k];[...bp.children].forEach((b,j)=>b.classList.
 show(0);
 function setP(x){const r=ba.getBoundingClientRect();let p=(x-r.left)/r.width*100;p=Math.max(4,Math.min(96,p));ba.style.setProperty('--p',p)}
 let drag=false;ba.addEventListener('pointerdown',e=>{drag=true;ba.setPointerCapture(e.pointerId);setP(e.clientX)});ba.addEventListener('pointermove',e=>{if(drag)setP(e.clientX)});['pointerup','pointercancel'].forEach(t=>ba.addEventListener(t,()=>drag=false));
-let swept=false;mkObs(([e])=>{if(e.isIntersecting&&!swept&&!matchMedia('(prefers-reduced-motion:reduce)').matches){swept=true;let t=0;const f=()=>{t+=.02;ba.style.setProperty('--p',50+Math.sin(t*Math.PI*2)*22*(1-t));if(t<1)requestAnimationFrame(f);else ba.style.setProperty('--p',50)};f()}},{threshold:.5}).observe(ba);
+let swept=false;mkObs(([e])=>{if(e.isIntersecting&&!swept&&!matchMedia('(prefers-reduced-motion:reduce)').matches){swept=true;let t=0;const f=()=>{t+=.02;ba.style.setProperty('--p',30+Math.sin(t*Math.PI*2)*14*(1-t));if(t<1)requestAnimationFrame(f);else ba.style.setProperty('--p',30)};f()}},{threshold:.5}).observe(ba);
 /* ===== RUBROS ===== */
 const RB=[
  ['Comercios',['Precios desactualizados en la góndola','Fiados anotados en un cuaderno','No sabés cuánto ganaste en el día'],['Precios y etiquetas al día en un paso','Cuenta corriente con aviso por WhatsApp','Resumen de ventas y ganancia al cerrar la caja']],
