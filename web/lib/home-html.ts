@@ -12,6 +12,11 @@ const masDemos = () =>
     .map((d) => {
       const foto = d.img && !SIN_FOTO.has(d.id) ? `<img src="${d.img}?v=2" loading="lazy" alt="Demo ${esc(d.nombre)}">` : `<span class="dci-l">${esc(d.nombre.charAt(0))}</span>`;
       const ej = d.ejemplos.split(',').slice(0, 3).join(',').trim();
+      if (d.id === 'salud-estetica') {
+        const chips = [['estetica', 'Spa y estética'], ['peluqueria', 'Peluquería'], ['barberia', 'Barbería'], ['unas', 'Uñas y pestañas'], ['tatuajes', 'Tatuajes y piercing']]
+          .map(([k, n]) => `<a class="dr" data-t="${n}" href="${demoUrl(d).replace('#acceso', '?rubro=' + k + '#acceso')}">${n}</a>`).join('');
+        return `<div class="dc dcm"><div class="dci">${foto}</div><b>${esc(d.nombre)}</b><span class="dce">Elegí tu rubro y se abre la demo armada para vos</span><div class="drs">${chips}</div></div>`;
+      }
       return `<a class="dc" href="${demoUrl(d)}"><div class="dci">${foto}</div><b>${esc(d.nombre)}</b><span class="dce">${esc(ej)}</span><i class="dgo">Probar la demo →</i></a>`;
     })
     .join('') +

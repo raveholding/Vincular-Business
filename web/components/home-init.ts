@@ -93,7 +93,7 @@ function abrirVisor(url,nombre){cerrarVisor();clearInterval(dT);
  document.body.appendChild(v);vis2=v;document.documentElement.style.overflow='hidden';
  v.querySelector('.vv-x').addEventListener('click',cerrarVisor);v.querySelector('.vv-x').focus()}
 const onKey=e=>{if(e.key==='Escape')cerrarVisor()};document.addEventListener('keydown',onKey);
-dsl.parentElement.addEventListener('click',e=>{const a=e.target.closest('a.ds,a.dc');if(!a)return;e.preventDefault();abrirVisor(a.getAttribute('href'),a.querySelector('b').textContent)});
+dsl.parentElement.addEventListener('click',e=>{const a=e.target.closest('a.ds,a.dc,a.dr');if(!a)return;e.preventDefault();abrirVisor(a.getAttribute('href'),(a.dataset.t||a.querySelector('b').textContent))});
 
 document.querySelectorAll('.nfc').forEach(el=>mkObs(([e])=>el.classList.toggle('paused',!e.isIntersecting)).observe(el));
 return()=>{cerrarVisor();document.removeEventListener('keydown',onKey);clearInterval(timer);clearInterval(dT);cancelAnimationFrame(lgRaf);OBS.forEach(o=>o.disconnect());document.removeEventListener('visibilitychange',onVis)};
