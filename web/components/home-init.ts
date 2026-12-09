@@ -74,10 +74,11 @@ function pr(k){[...per.children].forEach((b,j)=>b.classList.toggle('on',j===k));
 pr(0);
 const dtr=$('dtr'),dnav=$('dnav'),dsl=$('dsl'),DS=[...dtr.children];let di=0,dT,dHover=false;
 DS.forEach((s,k)=>{const b=document.createElement('button');b.textContent=s.querySelector('b').textContent.split(',')[0];b.onclick=()=>{dgo(k);dRe()};dnav.appendChild(b)});
-function dgo(k){di=(k+DS.length)%DS.length;dtr.style.transform=`translateX(${-di*100}%)`;[...dnav.children].forEach((b,j)=>b.classList.toggle('on',j===di))}
+function dmark(){[...dnav.children].forEach((b,j)=>b.classList.toggle('on',j===di))}
+function dgo(k){di=(k+DS.length)%DS.length;dsl.scrollTo({left:di*dsl.clientWidth,behavior:'smooth'});dmark()}
+let dsc;dsl.addEventListener('scroll',()=>{const n=Math.round(dsl.scrollLeft/dsl.clientWidth);if(n!==di){di=n;dmark()}clearTimeout(dsc);dsc=setTimeout(dRe,4000)},{passive:true});
 function dRe(){clearInterval(dT);dT=setInterval(()=>{if(!dHover&&!document.hidden)dgo(di+1)},5500)}
 dsl.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dHover=true});dsl.addEventListener('pointerleave',()=>dHover=false);
-let dx0=null;dsl.addEventListener('touchstart',e=>{dx0=e.touches[0].clientX},{passive:true});dsl.addEventListener('touchend',e=>{if(dx0===null)return;const dx=e.changedTouches[0].clientX-dx0;if(Math.abs(dx)>40){dgo(di+(dx<0?1:-1));dRe()}dx0=null});
 dgo(0);dRe();
 /* ===== VISOR DE DEMOS: se abren dentro de la web y se cierran para seguir ===== */
 let vis2=null;const WAN='5493874484132';

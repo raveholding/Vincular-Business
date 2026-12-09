@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import { Logo } from '@/components/Icono';
+import '../home.css';
+import { V3Nav, Pie } from '@/components/V3';
+import { WhatsAppBoton } from '@/components/WhatsApp';
 import { CONTACTO, wa } from '@/lib/sitio';
 
 export const metadata: Metadata = {
@@ -14,20 +16,16 @@ const WA_BAJA = wa('Hola! Quiero dar de baja mi suscripción al Sistema Vincular
 export default function Legal() {
   return (
     <>
-      <header className="top">
-        <div className="wrap top-in">
-          <a href="/" aria-label="Vincular Business, ir al inicio"><Logo /></a>
-          <a className="btn btn-sec btn-chico" href="/">Volver al inicio</a>
-        </div>
-      </header>
-      <main id="main" className="sec">
-        <div className="wrap angosto legal">
-          <p className="sec-num"><span>§</span>Información legal</p>
-          <h1 className="h1-chico">Términos, privacidad y tus derechos</h1>
+      <div className="v3 v-legalpg">
+      <V3Nav />
+      <main id="main" className="v-legal">
+        <div className="w">
+          <span className="eyb">Información legal</span>
+          <h1>Términos, privacidad y tus derechos</h1>
 
           <div className="botones-legales">
-            <a id="arrepentimiento" className="btn btn-pri" href={WA_ARREP} target="_blank" rel="noopener noreferrer">Botón de arrepentimiento</a>
-            <a id="baja" className="btn btn-sec" href={WA_BAJA} target="_blank" rel="noopener noreferrer">Botón de baja</a>
+            <a id="arrepentimiento" className="v-btn p" href={WA_ARREP} target="_blank" rel="noopener noreferrer">Botón de arrepentimiento</a>
+            <a id="baja" className="v-btn s" href={WA_BAJA} target="_blank" rel="noopener noreferrer">Botón de baja</a>
           </div>
 
           <h2 id="terminos">Términos y condiciones</h2>
@@ -55,6 +53,9 @@ export default function Legal() {
           <p>Ante cualquier reclamo podés acudir a <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener noreferrer">Defensa del Consumidor</a>.</p>
         </div>
       </main>
+      <Pie />
+      </div>
+      <WhatsAppBoton />
     </>
   );
 }
