@@ -104,7 +104,7 @@ const TODAS_DEMOS: Demo[] = [
     repo: 'SVB-Demo.Estacionamiento', estado: 'lista', url: '/d/SVB-Demo.Estacionamiento/', acceso: 'Abre directo, con datos de ejemplo', destacado: 'Mapa de cocheras en vivo y cobro de salida en segundos' },
 ];
 // Capturas de las demos con la estética nueva (2026-12-06): web/public/demos/<id>.webp
-const CAPTURAS = new Set(["bazar", "camping", "carniceria", "centro-salud", "contable", "distribuidora", "estacionamiento", "gastronomia", "gimclub", "mayorista", "moda", "mostrador", "opticas", "salud-estetica", "servicio-tecnico", "taller"]);
+const CAPTURAS = new Set(["bazar", "camping", "carniceria", "centro-salud", "contable", "distribuidora", "estacionamiento", "gastronomia", "gimclub", "mayorista", "moda", "mostrador", "ong-cannabis", "opticas", "salud-estetica", "servicio-tecnico", "taller"]);
 export const DEMOS = TODAS_DEMOS.filter((d) => !d.oculta).map((d) => (CAPTURAS.has(d.id) ? { ...d, img: `/demos/${d.id}.webp` } : d));
 
 
