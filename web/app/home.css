@@ -447,4 +447,3 @@ main#main~.pie .micro{color:#a0a3ad}
 .v3 .dce{color:var(--mut);font-size:.88rem;padding:0 4px;line-height:1.35}
 .v3 .dc .dgo{margin-top:auto;padding:8px 4px 0;font-style:normal;font-weight:700;color:var(--ord);font-size:.92rem}
 @media(max-width:560px){.v3 .dgrid{grid-template-columns:1fr 1fr;gap:12px}.v3 .dc{padding:8px 8px 12px}.v3 .dc b{font-size:.92rem}.v3 .dce{font-size:.78rem}}
-.v3 .dcm{cursor:default}.v3 .drs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.v3 .dr{font-size:.82rem;font-weight:600;padding:6px 11px;border-radius:999px;background:#fff3e8;color:#c2410c;border:1px solid #f6d3b8;text-decoration:none}.v3 .dr:hover{background:#c2410c;color:#fff}
