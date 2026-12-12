@@ -15,6 +15,8 @@ const config = {
   async rewrites() {
     return [
       { source: '/gratis/usar', destination: '/pdv/index.html' },
+      // panel interno de la cartera del punto de venta gratis (sólo administradores)
+      { source: '/admin/cartera', destination: '/cartera/index.html' },
       // el portal vive en otro hosting: se muestra bajo nuestro dominio y no se ve el repositorio
       { source: '/d/:repo', destination: 'https://raveholding.github.io/:repo/' },
       { source: '/d/:repo/:path+', destination: 'https://raveholding.github.io/:repo/:path+' },
@@ -25,6 +27,8 @@ const config = {
   async headers() {
     return [
       { source: '/:path*', headers: seguridad },
+      { source: '/cartera/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'no-store' }] },
+      { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'no-store' }] },
       { source: '/pdv/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }, { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
       // las demos se piden siempre frescas: si no, se ve una versión vieja guardada en caché
       { source: '/d/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }, { key: 'CDN-Cache-Control', value: 'max-age=60' }, { key: 'Vercel-CDN-Cache-Control', value: 'max-age=60' }] },

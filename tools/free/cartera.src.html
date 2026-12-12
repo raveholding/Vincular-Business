@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src __VB_SUPABASE_URL__; base-uri 'none'; form-action 'none'">
+<title>Cartera Free · Vincular Business</title>
+<style>
+:root{--bg:#F6F4EF;--card:#fff;--line:#E7E0D4;--tx:#1d1a16;--mu:#6b645b;--or:#FF841A;--ord:#C2410C}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{display:flex;align-items:center;gap:12px;padding:14px 22px;background:#fff;border-bottom:1px solid var(--line)}header b{font-size:17px}header .sp{flex:1}
+main{max-width:1200px;margin:0 auto;padding:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.in{min-height:40px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:#fff}
+.btn{min-height:40px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:600 14px Inter,system-ui;background:#fff;cursor:pointer}
+.btn.pr{background:var(--or);border-color:var(--or);color:#fff}
+.f{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.f label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mu)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}.kp div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.kp small{color:var(--mu)}.kp b{display:block;font-size:26px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#FFF1E6;color:var(--ord)}.ok{background:#E6F6EC;color:#166534}.no{background:#F3F1EC;color:#6b645b}
+a{color:var(--ord)}.err{color:#B42318;min-height:1.2em}.wrap{overflow-x:auto}
+</style></head><body>
+<header><b>Cartera Free</b><span class="sp"></span><span id="who" style="color:var(--mu);font-size:13px"></span><button class="btn" id="out" hidden>Salir</button></header>
+<main id="app"></main>
+<script>
+(function(){
+const URL_='__VB_SUPABASE_URL__',KEY='__VB_SUPABASE_KEY__',LS='vb-cartera-sess';
+const RUB={almacen_kiosco:'Almacén / Kiosco',gastronomia:'Gastronomía',indumentaria:'Indumentaria',servicios:'Servicios',otro:'Otro'};
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sess=null;try{sess=JSON.parse(localStorage.getItem(LS)||'null');}catch(e){}
+const keep=s=>{sess={access_token:s.access_token,refresh_token:s.refresh_token,exp:Date.now()+((s.expires_in||3600)-60)*1e3,email:(s.user&&s.user.email)||(sess&&sess.email)};localStorage.setItem(LS,JSON.stringify(sess));};
+async function api(p,o){o=o||{};const h={apikey:KEY,'Content-Type':'application/json'};if(o.auth!==false&&sess)h.Authorization='Bearer '+sess.access_token;
+ const r=await fetch(URL_+p,{method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined});const t=await r.text();let d=null;try{d=t?JSON.parse(t):null;}catch(e){}
+ if(!r.ok){const e=new Error((d&&(d.msg||d.message||d.error_description))||'Error '+r.status);e.status=r.status;throw e;}return d;}
+async function fresh(){if(!sess)return false;if(Date.now()<sess.exp)return true;try{keep(await api('/auth/v1/token?grant_type=refresh_token',{m:'POST',auth:false,b:{refresh_token:sess.refresh_token}}));return true;}catch(e){sess=null;localStorage.removeItem(LS);return false;}}
+function login(msg){$('#out').hidden=true;$('#who').textContent='';
+ app.innerHTML=`<div class="card" style="max-width:420px;margin:40px auto"><h2 style="margin-top:0">Ingresar</h2><p style="color:var(--mu)">Sólo administradores de Vincular Business.</p>
+ <div class="f" style="flex-direction:column;align-items:stretch"><label>Correo<input class="in" id="em" type="email" autocomplete="email"></label><button class="btn pr" id="snd">Enviarme un código</button>
+ <label id="cl" hidden>Código de 6 dígitos<input class="in" id="cd" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><button class="btn pr" id="ok" hidden>Entrar</button><p class="err" id="er">${esc(msg||'')}</p></div></div>`;
+ $('#snd').onclick=async()=>{const em=$('#em').value.trim().toLowerCase();if(!em)return;try{await api('/auth/v1/otp',{m:'POST',auth:false,b:{email:em,create_user:false}});$('#cl').hidden=$('#ok').hidden=false;$('#snd').textContent='Reenviar código';$('#er').textContent='Te mandamos un código a '+em;}catch(e){$('#er').textContent='No se pudo enviar: '+e.message;}};
+ $('#ok').onclick=async()=>{try{keep(await api('/auth/v1/verify',{m:'POST',auth:false,b:{type:'email',email:$('#em').value.trim().toLowerCase(),token:$('#cd').value.trim()}}));main();}catch(e){$('#er').textContent='Código inválido o vencido.';}};}
+let ROWS=[];
+const d10=t=>t?new Date(t).toLocaleDateString('es-AR'):'—';
+const dt=t=>t?new Date(t).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'}):'—';
+const act=t=>{if(!t)return['Nunca','no'];const d=(Date.now()-Date.parse(t))/864e5;return d<=1?['Hoy','ok']:d<=7?['Esta semana','ok']:d<=30?['Este mes','']:['Inactivo','no'];};
+const waLink=w=>'https://wa.me/'+String(w||'').replace(/\D/g,'');
+async function main(){if(!(await fresh()))return login();
+ let ad;try{ad=await api('/rest/v1/free_admins?select=user_id');}catch(e){return login('Sesión vencida. Ingresá de nuevo.');}
+ if(!ad||!ad.length){return login('Este correo no es administrador de la cartera.');}
+ $('#who').textContent=sess.email||'';$('#out').hidden=false;
+ app.innerHTML=`<div class="kp" id="kp"></div><div class="card"><div class="f">
+ <label>Rubro<select class="in" id="fr"><option value="">Todos</option>${Object.entries(RUB).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+ <label>Registrados desde<input class="in" type="date" id="fd"></label><label>hasta<input class="in" type="date" id="fh"></label>
+ <label>Actividad<select class="in" id="fa"><option value="">Toda</option><option value="1">Hoy</option><option value="7">Últimos 7 días</option><option value="30">Últimos 30 días</option><option value="in">Inactivos (+30 días o nunca)</option></select></label>
+ <label>Aliados<select class="in" id="fp"><option value="">Todos</option><option value="1">Aceptó ofertas de aliados</option></select></label>
+ <label>Buscar<input class="in" id="fq" placeholder="Nombre, correo, WhatsApp, negocio"></label>
+ <button class="btn pr" id="csv">Exportar CSV / Excel</button></div></div>
+ <div class="card wrap"><table><thead><tr><th>Nombre</th><th>WhatsApp</th><th>Email</th><th>Rubro</th><th>Negocio</th><th>Registro</th><th>Última sincronización</th><th>Aliados</th></tr></thead><tbody id="tb"><tr><td colspan="8">Cargando…</td></tr></tbody></table></div>`;
+ ['fr','fd','fh','fa','fp'].forEach(i=>$('#'+i).onchange=draw);$('#fq').oninput=draw;$('#csv').onclick=csv;
+ try{ROWS=[];for(let o=0;;o+=1000){const r=await api('/rest/v1/free_users?select=*&order=created_at.desc&offset='+o+'&limit=1000');ROWS=ROWS.concat(r||[]);if(!r||r.length<1000)break;}}catch(e){$('#tb').innerHTML=`<tr><td colspan="8" class="err">${esc(e.message)}</td></tr>`;return;}
+ draw();}
+function filt(){const r=$('#fr').value,d=$('#fd').value,h=$('#fh').value,a=$('#fa').value,pa=$('#fp').value,q=$('#fq').value.trim().toLowerCase(),N=Date.now();
+ return ROWS.filter(x=>{if(r&&x.business_category!==r)return false;const c=Date.parse(x.created_at);if(d&&c<Date.parse(d+'T00:00:00'))return false;if(h&&c>Date.parse(h+'T23:59:59'))return false;
+  const ls=x.last_sync_at?Date.parse(x.last_sync_at):0;if(a==='in'){if(ls&&N-ls<=30*864e5)return false;}else if(a){if(!ls||N-ls>(+a)*864e5)return false;}
+  if(pa&&!x.consent_partners)return false;
+  if(q&&![x.full_name,x.email,x.whatsapp,x.business_name].join(' ').toLowerCase().includes(q))return false;return true;});}
+function draw(){const L=filt(),N=Date.now(),w=L.filter(x=>x.last_sync_at&&N-Date.parse(x.last_sync_at)<=7*864e5).length;
+ $('#kp').innerHTML=`<div><small>Cuentas (filtro)</small><b>${L.length}</b></div><div><small>Activas 7 días</small><b>${w}</b></div><div><small>Total registradas</small><b>${ROWS.length}</b></div><div><small>Aceptan aliados</small><b>${L.filter(x=>x.consent_partners).length}</b></div>`;
+ $('#tb').innerHTML=L.length?L.map(x=>{const [t,c]=act(x.last_sync_at);return`<tr><td><b>${esc(x.full_name)}</b></td><td><a href="${waLink(x.whatsapp)}" target="_blank" rel="noopener">${esc(x.whatsapp)}</a></td><td>${esc(x.email)}</td><td>${esc(RUB[x.business_category]||x.business_category)}</td><td>${esc(x.business_name||'—')}</td><td>${d10(x.created_at)}</td><td>${dt(x.last_sync_at)} <span class="tag ${c}">${t}</span></td><td>${x.consent_partners?'Sí':'No'}</td></tr>`;}).join(''):'<tr><td colspan="8">Sin resultados.</td></tr>';}
+function csv(){const L=filt(),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const lines=[['Nombre','WhatsApp','Enlace WhatsApp','Email','Rubro','Negocio','Fecha de Registro','Última Sincronización','Acepta aliados'].map(q).join(';')]
+  .concat(L.map(x=>[x.full_name,x.whatsapp,waLink(x.whatsapp),x.email,RUB[x.business_category]||x.business_category,x.business_name||'',d10(x.created_at),dt(x.last_sync_at),x.consent_partners?'Sí':'No'].map(q).join(';')));
+ const b=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cartera-free-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();}
+$('#out').onclick=()=>{sess=null;localStorage.removeItem(LS);login();};
+main();})();
+</script></body></html>
