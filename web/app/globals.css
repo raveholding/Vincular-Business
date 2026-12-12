@@ -530,6 +530,7 @@ html[data-tema=oscuro] .cinta-pista li{background:rgba(255,255,255,.08)}
 /* ---------- V27.71 · demos compactas (menos texto, más a la vista) ---------- */
 .demo{padding:18px;gap:10px}
 .demo ul,.demo-acceso{display:none}
+.demo.lista ul{display:grid}.demo.lista .demo-acceso{display:block}
 .demo .modelo{font-size:.95rem}
 .demo .ejemplos{font-size:.85rem;color:var(--mut)}
 @media (max-width:1020px){.demos{grid-template-columns:1fr 1fr}}

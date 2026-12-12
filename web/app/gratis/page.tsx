@@ -86,7 +86,7 @@ export default function Gratis() {
         <section className="sec alt">
           <div className="wrap">
             <div className="sec-head"><h2>Todo lo que necesitás <em>para vender</em></h2></div>
-            <div className="demo" style={{ maxWidth: 860, margin: '0 auto' }}>
+            <div className="demo lista" style={{ maxWidth: 860, margin: '0 auto' }}>
               <ul style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))' }}>{INCLUYE.map((x) => <li key={x}><Icono n="check" />{x}</li>)}</ul>
             </div>
           </div>
@@ -100,7 +100,7 @@ export default function Gratis() {
             </div>
             <div className="demos">
               {ESCALONES.map((e) => (
-                <article key={e.t} className={e.dest ? 'demo demo-dest' : 'demo'}>
+                <article key={e.t} className={e.dest ? 'demo lista demo-dest' : 'demo lista'}>
                   {e.badge && <p className="demo-badge">{e.badge}</p>}
                   <div className="demo-top"><h3>{e.t}</h3></div>
                   <p className="modelo">{e.s}</p>
