@@ -9,7 +9,8 @@ const LS_SESS='vb-nube-sess',LS_PEND='vb-nube-pend';
 const RUBROS=[['almacen_kiosco','Almacén / Kiosco'],['gastronomia','Gastronomía'],['indumentaria','Indumentaria'],['servicios','Servicios'],['otro','Otro']];
 const PAISES=[['+54','🇦🇷 +54'],['+598','🇺🇾 +598'],['+56','🇨🇱 +56'],['+595','🇵🇾 +595'],['+591','🇧🇴 +591'],['+55','🇧🇷 +55'],['+51','🇵🇪 +51'],['+57','🇨🇴 +57'],['+52','🇲🇽 +52'],['+34','🇪🇸 +34'],['+1','🇺🇸 +1']];
 const LEGAL='/legal#privacidad';
-let sess=null,prof=null,busy=false,tSync=null,lastErr='';
+let sess=null,prof=null,busy=false,tSync=null,lastErr='',GOOGLE=false;
+fetch(NB_URL+'/auth/v1/settings',{headers:{apikey:NB_KEY}}).then(r=>r.json()).then(j=>{GOOGLE=!!(j&&j.external&&j.external.google);}).catch(()=>{});
 const jget=k=>{try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};
 const jset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 const NBS=()=>{if(!S.nube)S.nube={on:false,last:0,salesUpTo:0};return S.nube;};
@@ -79,7 +80,7 @@ function form(pre,google){pre=pre||{};const p=pre.pais||'+54';
  <label style="display:flex;gap:.5rem;align-items:flex-start;margin:.2rem 0 .6rem;font-size:.88rem"><input type="checkbox" id="nbA" ${pre.partners?'checked':''}> <span>Quiero recibir ofertas de empresas aliadas de Vincular Business (opcional, podés darte de baja cuando quieras).</span></label>
  <p class="sm" id="nbErr" style="color:var(--no);min-height:1.2em;margin:.2rem 0"></p>
  <button class="btn pr" style="width:100%" id="nbGo">${google?'Terminar y respaldar datos':'Crear cuenta y respaldar datos'}</button>
- ${google?'':'<button type="button" class="btn" style="width:100%;margin-top:.5rem" id="nbG"><b style="color:#4285F4">G</b>&nbsp; Continuar con Google</button>'}
+ ${google||!GOOGLE?'':'<button type="button" class="btn" style="width:100%;margin-top:.5rem" id="nbG"><b style="color:#4285F4">G</b>&nbsp; Continuar con Google</button>'}
  </form>
  <p class="sm" style="margin-top:.8rem">🔒 Usamos tus datos para guardar tu respaldo y para avisarte novedades y mejoras de Vincular Business. Sólo los compartimos con empresas aliadas si marcás esa opción. <a href="${LEGAL}" target="_blank" rel="noopener">Más info</a></p>
  <div class="row" style="justify-content:flex-end"><button class="btn sm" data-x>Cancelar</button></div>`,m=>{
