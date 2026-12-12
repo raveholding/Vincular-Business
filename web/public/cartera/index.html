@@ -15,7 +15,7 @@ main{max-width:1200px;margin:0 auto;padding:22px}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}.kp div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.kp small{color:var(--mu)}.kp b{display:block;font-size:26px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
 .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#FFF1E6;color:var(--ord)}.ok{background:#E6F6EC;color:#166534}.no{background:#F3F1EC;color:#6b645b}
-a{color:var(--ord)}.err{color:#B42318;min-height:1.2em}.wrap{overflow-x:auto}
+a{color:var(--ord)}[hidden]{display:none!important}.err{color:#B42318;min-height:1.2em}.wrap{overflow-x:auto}
 </style></head><body>
 <header><b>Cartera Free</b><span class="sp"></span><span id="who" style="color:var(--mu);font-size:13px"></span><button class="btn" id="out" hidden>Salir</button></header>
 <main id="app"></main>
@@ -33,9 +33,9 @@ async function api(p,o){o=o||{};const h={apikey:KEY,'Content-Type':'application/
 async function fresh(){if(!sess)return false;if(Date.now()<sess.exp)return true;try{keep(await api('/auth/v1/token?grant_type=refresh_token',{m:'POST',auth:false,b:{refresh_token:sess.refresh_token}}));return true;}catch(e){sess=null;localStorage.removeItem(LS);return false;}}
 function login(msg){$('#out').hidden=true;$('#who').textContent='';
  app.innerHTML=`<div class="card" style="max-width:420px;margin:40px auto"><h2 style="margin-top:0">Ingresar</h2><p style="color:var(--mu)">Sólo administradores de Vincular Business.</p>
- <div class="f" style="flex-direction:column;align-items:stretch"><label>Correo<input class="in" id="em" type="email" autocomplete="email"></label><button class="btn pr" id="snd">Enviarme un código</button>
+ <div class="f" style="flex-direction:column;align-items:stretch"><label>Correo<input class="in" id="em" type="email" autocomplete="email"></label><button class="btn pr" id="snd">Enviarme el acceso por correo</button>
  <label id="cl" hidden>Código de 6 dígitos<input class="in" id="cd" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><button class="btn pr" id="ok" hidden>Entrar</button><p class="err" id="er">${esc(msg||'')}</p></div></div>`;
- $('#snd').onclick=async()=>{const em=$('#em').value.trim().toLowerCase();if(!em)return;try{await api('/auth/v1/otp',{m:'POST',auth:false,b:{email:em,create_user:false}});$('#cl').hidden=$('#ok').hidden=false;$('#snd').textContent='Reenviar código';$('#er').textContent='Te mandamos un código a '+em;}catch(e){$('#er').textContent='No se pudo enviar: '+e.message;}};
+ $('#snd').onclick=async()=>{const em=$('#em').value.trim().toLowerCase();if(!em)return;try{await api('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+location.pathname),{m:'POST',auth:false,b:{email:em,create_user:false}});$('#cl').hidden=$('#ok').hidden=false;$('#snd').textContent='Reenviar';$('#er').textContent='Te mandamos un correo a '+em+'. Abrilo en esta computadora y tocá el enlace (o escribí el código si trae uno).';}catch(e){$('#er').textContent='No se pudo enviar: '+e.message;}};
  $('#ok').onclick=async()=>{try{keep(await api('/auth/v1/verify',{m:'POST',auth:false,b:{type:'email',email:$('#em').value.trim().toLowerCase(),token:$('#cd').value.trim()}}));main();}catch(e){$('#er').textContent='Código inválido o vencido.';}};}
 let ROWS=[];
 const d10=t=>t?new Date(t).toLocaleDateString('es-AR'):'—';
@@ -69,6 +69,7 @@ function csv(){const L=filt(),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'
  const lines=[['Nombre','WhatsApp','Enlace WhatsApp','Email','Rubro','Negocio','Fecha de Registro','Última Sincronización','Acepta aliados'].map(q).join(';')]
   .concat(L.map(x=>[x.full_name,x.whatsapp,waLink(x.whatsapp),x.email,RUB[x.business_category]||x.business_category,x.business_name||'',d10(x.created_at),dt(x.last_sync_at),x.consent_partners?'Sí':'No'].map(q).join(';')));
  const b=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cartera-free-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();}
+if(/access_token=/.test(location.hash)){const q=new URLSearchParams(location.hash.slice(1));keep({access_token:q.get('access_token'),refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600});history.replaceState(null,'',location.pathname);}
 $('#out').onclick=()=>{sess=null;localStorage.removeItem(LS);login();};
 main();})();
 </script></body></html>
