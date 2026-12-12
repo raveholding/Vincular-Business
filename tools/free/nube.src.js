@@ -87,7 +87,7 @@ function form(pre,google){pre=pre||{};const p=pre.pais||'+54';
   const g=m.querySelector('#nbG');if(g)g.onclick=()=>{jset(LS_PEND,read(m,true));location.href=NB_URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname);};
   m.querySelector('#nbF').onsubmit=async e=>{e.preventDefault();const d=read(m),err=check(d,google);const E=m.querySelector('#nbErr');if(err){E.textContent=err;return;}
    const b=m.querySelector('#nbGo');b.disabled=true;b.textContent='Un momento…';jset(LS_PEND,d);
-   try{if(google){await alta(d);}else{await api('/auth/v1/otp',{m:'POST',auth:false,b:{email:d.email,create_user:true,data:{full_name:d.name}}});codigo(d);}}
+   try{if(google){await alta(d);}else{await api('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+location.pathname),{m:'POST',auth:false,b:{email:d.email,create_user:true,data:{full_name:d.name}}});codigo(d);}}
    catch(x){E.textContent=/rate|seconds/i.test(x.message)?'Esperá un minuto antes de pedir otro código.':'No se pudo continuar: '+x.message;b.disabled=false;b.textContent=google?'Terminar y respaldar datos':'Crear cuenta y respaldar datos';}};});}
 function read(m,soft){const v=id=>{const e=m.querySelector(id);return e?(e.type==='checkbox'?e.checked:e.value.trim()):'';};
  return{name:v('#nbN'),pais:v('#nbP'),wa:v('#nbW').replace(/\D/g,''),email:v('#nbE').toLowerCase(),rubro:v('#nbR'),terms:v('#nbT'),partners:v('#nbA')};}
@@ -95,14 +95,15 @@ function check(d){if(d.name.length<3||!/\s/.test(d.name))return'Escribí tu nomb
  const full=d.pais.replace('+','')+d.wa;if(d.wa.length<6||full.length<8||full.length>15)return'Revisá el número de WhatsApp (sin 0 ni 15).';
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email))return'Revisá el correo electrónico.';
  if(!d.rubro)return'Elegí el rubro de tu negocio.';if(!d.terms)return'Para crear la cuenta tenés que aceptar los términos y la privacidad.';return'';}
-function codigo(d){modal(`<h2>📩 Revisá tu correo</h2><p>Te mandamos un código de 6 dígitos a <b>${esc(d.email)}</b>.</p>
- <label class="f"><span>Código</span><input class="in" id="nbC" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="font-size:1.6rem;letter-spacing:.4em;text-align:center" autofocus></label>
+function codigo(d){modal(`<h2>📩 Revisá tu correo</h2><p>Te mandamos un correo a <b>${esc(d.email)}</b>. Abrilo <b>en este mismo dispositivo</b> y tocá el enlace para confirmar: vas a volver acá con el respaldo activado.</p>
+ <p class="sm">¿No llegó? Mirá en «Spam» o «Promociones». Si el correo trae un código de 6 dígitos, también podés escribirlo acá:</p>
+ <label class="f"><span>Código (opcional)</span><input class="in" id="nbC" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="font-size:1.6rem;letter-spacing:.4em;text-align:center" autofocus></label>
  <p class="sm" id="nbErr" style="color:var(--no);min-height:1.2em"></p>
  <button class="btn pr" style="width:100%" id="nbOk">Confirmar</button>
  <div class="row" style="justify-content:space-between;margin-top:.6rem"><button class="btn sm" id="nbBack">← Corregir datos</button><button class="btn sm" id="nbRe">Reenviar código</button></div>`,m=>{
   const E=m.querySelector('#nbErr'),C=m.querySelector('#nbC');
   m.querySelector('#nbBack').onclick=()=>form(d);
-  m.querySelector('#nbRe').onclick=async()=>{try{await api('/auth/v1/otp',{m:'POST',auth:false,b:{email:d.email,create_user:true}});toast('Código reenviado');}catch(x){E.textContent='Esperá un minuto antes de pedir otro código.';}};
+  m.querySelector('#nbRe').onclick=async()=>{try{await api('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+location.pathname),{m:'POST',auth:false,b:{email:d.email,create_user:true}});toast('Código reenviado');}catch(x){E.textContent='Esperá un minuto antes de pedir otro código.';}};
   const ok=async()=>{const t=C.value.replace(/\D/g,'');if(t.length<6){E.textContent='Son 6 dígitos.';return;}
    try{keep(await api('/auth/v1/verify',{m:'POST',auth:false,b:{type:'email',email:d.email,token:t}}));await alta(d);}
    catch(x){E.textContent=/expired|invalid/i.test(x.message)?'El código no es válido o venció. Pedí otro.':'No se pudo confirmar: '+x.message;}};
@@ -146,6 +147,8 @@ setInterval(()=>soon(0),5*60*1000);window.addEventListener('online',()=>soon(200
  const tb=document.getElementById('thBtn');if(tb&&tb.parentNode)tb.parentNode.insertBefore(chip,tb);
  const back=fromHash();if(!back)sess=jget(LS_SESS);paint();if(!sess)return;
  try{if(!(await fresh()))return paint();if(back||!sess.user)await me();await loadProf();}catch(e){return paint();}
- if(!prof){const u=sess.user||{},m=u.user_metadata||{},p=jget(LS_PEND)||{};form({name:m.full_name||m.name||p.name,email:u.email,pais:p.pais,wa:p.wa,rubro:p.rubro,terms:p.terms,partners:p.partners},true);return;}
+ if(!prof){const u=sess.user||{},m=u.user_metadata||{},p=jget(LS_PEND)||{};
+  if(p.terms&&p.email&&u.email&&p.email===String(u.email).toLowerCase()&&!check(p)){try{await alta(p);return;}catch(e){}}
+  form({name:m.full_name||m.name||p.name,email:u.email,pais:p.pais,wa:p.wa,rubro:p.rubro,terms:p.terms,partners:p.partners},true);return;}
  paint();banners();if(back&&vacio()&&await ofrecerRestaurar())return;if(back)listo();soon(3000);})();
 })();
