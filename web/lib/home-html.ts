@@ -14,7 +14,7 @@ const masDemos = () =>
       const ej = d.ejemplos.split(',').slice(0, 3).join(',').trim();
       if (d.id === 'salud-estetica') {
         return [['estetica', 'Spa y estética', 'Masajes, faciales, depilación'], ['barberia', 'Barbería', 'Cortes, fade, barba y perfilado'], ['peluqueria', 'Peluquería', 'Corte, color, tintura y peinados'], ['unas', 'Uñas y pestañas', 'Manicura, semipermanente, pestañas'], ['tatuajes', 'Tatuajes y piercing', 'Sesiones, señas y fichas del cliente']]
-          .map(([k, n, e]) => `<a class="dc" href="${demoUrl(d).replace('#acceso', '?rubro=' + k + '#acceso')}"><div class="dci"><img src="/demos/spa-${k}.webp?v=1" loading="lazy" alt="Demo ${n}"></div><b>${n}</b><span class="dce">${e}</span><i class="dgo">Probar la demo →</i></a>`).join('');
+          .map(([k, n, e]) => `<a class="dc" href="${demoUrl(d).replace('#acceso', '')}${demoUrl(d).includes('?') ? '&' : '?'}rubro=${k}#acceso"><div class="dci"><img src="/demos/spa-${k}.webp?v=1" loading="lazy" alt="Demo ${n}"></div><b>${n}</b><span class="dce">${e}</span><i class="dgo">Probar la demo →</i></a>`).join('');
       }
       return `<a class="dc" href="${demoUrl(d)}"><div class="dci">${foto}</div><b>${esc(d.nombre)}</b><span class="dce">${esc(ej)}</span><i class="dgo">Probar la demo →</i></a>`;
     })

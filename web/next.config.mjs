@@ -26,6 +26,8 @@ const config = {
     return [
       { source: '/:path*', headers: seguridad },
       { source: '/pdv/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }, { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
+      // las demos se piden siempre frescas: si no, se ve una versión vieja guardada en caché
+      { source: '/d/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }, { key: 'CDN-Cache-Control', value: 'max-age=60' }, { key: 'Vercel-CDN-Cache-Control', value: 'max-age=60' }] },
       { source: '/assets/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] },
       // las imágenes de /assets/img llevan el hash del contenido en el nombre: se pueden guardar un año
       { source: '/assets/img/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },

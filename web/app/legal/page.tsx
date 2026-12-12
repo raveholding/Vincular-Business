@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import '../home.css';
 import { V3Nav, Pie } from '@/components/V3';
 import { WhatsAppBoton } from '@/components/WhatsApp';
+import { NfcLlavero } from '@/components/NfcLlavero';
 import { CONTACTO, wa } from '@/lib/sitio';
 
 export const metadata: Metadata = {
@@ -55,6 +56,7 @@ export default function Legal() {
       </main>
       <Pie />
       </div>
+      <NfcLlavero />
       <WhatsAppBoton />
     </>
   );

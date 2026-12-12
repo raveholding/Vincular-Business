@@ -30,7 +30,8 @@ export type Demo = {
 };
 // las demos se abren bajo nuestro dominio (/d/…) para no mostrar el repositorio
 const PAGES = '/d';
-export const demoUrl = (d: Demo) => d.url ?? `${PAGES}/${d.repo}/#acceso`;
+const VER = (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || 'dev';
+export const demoUrl = (d: Demo) => (d.url ?? `${PAGES}/${d.repo}/#acceso`).replace(/\/?#acceso$/, `/?v=${VER}#acceso`);
 
 const TODAS_DEMOS: Demo[] = [
   { id: 'mostrador', nombre: 'Comercios de mostrador', modelo: 'Vendés al consumidor final, en el mostrador o con autoservicio',
