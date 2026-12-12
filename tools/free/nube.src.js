@@ -110,7 +110,7 @@ function codigo(d){modal(`<h2>📩 Revisá tu correo</h2><p>Te mandamos un corre
    catch(x){E.textContent=/expired|invalid/i.test(x.message)?'El código no es válido o venció. Pedí otro.':'No se pudo confirmar: '+x.message;}};
   m.querySelector('#nbOk').onclick=ok;C.onkeydown=e=>{if(e.key==='Enter')ok();};});}
 async function alta(d){const u=sess.user||await me();
- const row={id:u.id,full_name:d.name,whatsapp:d.pais+d.wa,email:(u.email||d.email).toLowerCase(),business_category:d.rubro,business_name:S.biz.name||null,tax_id_cuit:S.biz.cuit||null,
+ const row={id:u.id,full_name:d.name,whatsapp:d.pais==='+54'?'+549'+d.wa.replace(/^0/,'').replace(/^9/,''):d.pais+d.wa,email:(u.email||d.email).toLowerCase(),business_category:d.rubro,business_name:S.biz.name||null,tax_id_cuit:S.biz.cuit||null,
   auth_provider:(u.app_metadata&&u.app_metadata.provider)==='google'?'google':'email',consent_terms:true,consent_partners:!!d.partners,consent_at:new Date().toISOString()};
  await api('/rest/v1/free_users?on_conflict=id',{m:'POST',b:row,h:{Prefer:'resolution=merge-duplicates,return=minimal'}});
  jset(LS_PEND,null);await loadProf();

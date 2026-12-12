@@ -41,7 +41,7 @@ let ROWS=[];
 const d10=t=>t?new Date(t).toLocaleDateString('es-AR'):'—';
 const dt=t=>t?new Date(t).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'}):'—';
 const act=t=>{if(!t)return['Nunca','no'];const d=(Date.now()-Date.parse(t))/864e5;return d<=1?['Hoy','ok']:d<=7?['Esta semana','ok']:d<=30?['Este mes','']:['Inactivo','no'];};
-const waLink=w=>'https://wa.me/'+String(w||'').replace(/\D/g,'');
+const waLink=w=>{let n=String(w||'').replace(/\D/g,'');if(/^54(?!9)/.test(n))n='549'+n.slice(2);return 'https://wa.me/'+n;};
 async function main(){if(!(await fresh()))return login();
  let ad;try{ad=await api('/rest/v1/free_admins?select=user_id');}catch(e){return login('Sesión vencida. Ingresá de nuevo.');}
  if(!ad||!ad.length){return login('Este correo no es administrador de la cartera.');}

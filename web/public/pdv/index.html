@@ -833,7 +833,7 @@ function wizard(){$('#app').hidden=true;let w=$('#wz');if(!w){w=document.createE
   <li><b>Vos sos responsable de hacer copias de seguridad</b> (botón 💾 Copia) y guardarlas fuera de la computadora (pendrive, correo o Drive).</li>
   <li>Se entrega <b>«tal cual»</b>, sin garantías. Vincular Business no se responsabiliza por pérdidas de datos, fallas del equipo, virus o errores de carga.</li>
   <li>El ticket es un comprobante interno: <b>no reemplaza a la factura</b>.</li></ul>
-  <label class="row" style="gap:.5rem;align-items:flex-start;flex-wrap:nowrap;margin-top:.4rem;cursor:pointer"><input type="checkbox" id="wok" style="width:20px;height:20px;margin-top:2px"><span class="sm"><b>Leí y acepto.</b> Entiendo que mis datos quedan sólo en esta computadora y que hacer las copias de seguridad es mi responsabilidad.</span></label></div>
+  <label class="row" style="gap:.5rem;align-items:flex-start;flex-wrap:nowrap;margin-top:.4rem;cursor:pointer"><input type="checkbox" id="wok" style="width:20px;height:20px;margin-top:2px"><span class="sm"><b>Leí y acepto.</b> Entiendo que, si no activo el respaldo gratis en la nube, mis datos quedan sólo en esta computadora y hacer copias de seguridad es mi responsabilidad.</span></label></div>
  <label class="row" style="gap:.5rem;align-items:flex-start;flex-wrap:nowrap;margin-top:.7rem;cursor:pointer"><input type="checkbox" id="wnov" style="width:20px;height:20px;margin-top:2px"><span class="sm"><b>Quiero ayuda y novedades por WhatsApp</b> (opcional). Al empezar se abre WhatsApp con un mensaje para Vincular Business; lo enviás vos.</span></label>
  <div class="row" style="justify-content:flex-end;margin-top:1rem"><button class="btn" id="wrs">♻ Ya tengo una copia: restaurar</button><button class="btn pr lg" id="wgo">Empezar</button></div></div>
  <p class="mut sm" style="text-align:center">VB Punto de Venta ${APP.ver} · Vincular Business · vincularbusiness.com.ar</p></div>`;
@@ -967,7 +967,7 @@ function codigo(d){modal(`<h2>📩 Revisá tu correo</h2><p>Te mandamos un corre
    catch(x){E.textContent=/expired|invalid/i.test(x.message)?'El código no es válido o venció. Pedí otro.':'No se pudo confirmar: '+x.message;}};
   m.querySelector('#nbOk').onclick=ok;C.onkeydown=e=>{if(e.key==='Enter')ok();};});}
 async function alta(d){const u=sess.user||await me();
- const row={id:u.id,full_name:d.name,whatsapp:d.pais+d.wa,email:(u.email||d.email).toLowerCase(),business_category:d.rubro,business_name:S.biz.name||null,tax_id_cuit:S.biz.cuit||null,
+ const row={id:u.id,full_name:d.name,whatsapp:d.pais==='+54'?'+549'+d.wa.replace(/^0/,'').replace(/^9/,''):d.pais+d.wa,email:(u.email||d.email).toLowerCase(),business_category:d.rubro,business_name:S.biz.name||null,tax_id_cuit:S.biz.cuit||null,
   auth_provider:(u.app_metadata&&u.app_metadata.provider)==='google'?'google':'email',consent_terms:true,consent_partners:!!d.partners,consent_at:new Date().toISOString()};
  await api('/rest/v1/free_users?on_conflict=id',{m:'POST',b:row,h:{Prefer:'resolution=merge-duplicates,return=minimal'}});
  jset(LS_PEND,null);await loadProf();
