@@ -585,7 +585,7 @@ html[data-tema=oscuro] .cinta-pista li{background:rgba(255,255,255,.08)}
 .wa-boton:hover{transform:translateY(-2px)}.wa-boton svg{width:28px;height:28px}
 @media(max-width:640px){.wa-boton{width:58px;padding:0;justify-content:center}.wa-boton span{display:none}}
 /* llavero NFC flotante: cuelga de la argolla sobre el botón de WhatsApp y se balancea como un péndulo */
-.nfc-llavero{position:fixed;right:24px;bottom:92px;z-index:69;display:block;width:96px;line-height:0;text-decoration:none;
+.nfc-llavero{position:fixed;left:24px;bottom:92px;z-index:69;display:block;width:96px;line-height:0;text-decoration:none;
  transform-origin:47% 1.5%;animation:nfcPendulo 2.4s ease-in-out infinite alternate;
  filter:drop-shadow(0 12px 14px rgba(20,14,8,.26)) drop-shadow(0 2px 3px rgba(20,14,8,.18))}
 .nfc-llavero img{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:none;
@@ -594,8 +594,8 @@ html[data-tema=oscuro] .cinta-pista li{background:rgba(255,255,255,.08)}
 .nfc-llavero:hover img,.nfc-llavero:focus-visible img{scale:1.06}
 .nfc-llavero:focus-visible{outline:3px solid #FF841A;outline-offset:4px;border-radius:12px}
 /* balanceo base (ida y vuelta) */
-@keyframes nfcPendulo{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}
+@keyframes nfcPendulo{from{transform:rotate(13deg)}to{transform:rotate(-13deg)}}
 /* cada tanto un empujón extra que se amortigua, como si lo moviera el aire */
 @keyframes nfcEmpujon{0%,55%,100%{transform:rotate(0)}62%{transform:rotate(7deg)}70%{transform:rotate(-5deg)}78%{transform:rotate(3deg)}86%{transform:rotate(-1.5deg)}93%{transform:rotate(.5deg)}}
-@media(prefers-reduced-motion:reduce){.nfc-llavero{animation-duration:4s}@keyframes nfcPendulo{from{transform:rotate(4deg)}to{transform:rotate(-4deg)}}.nfc-llavero img{animation:none}}
-@media(max-width:600px){.nfc-llavero{width:78px;right:16px;bottom:86px}}
+@media(prefers-reduced-motion:reduce){.nfc-llavero{animation-duration:3.2s}.nfc-llavero img{animation:none}}
+@media(max-width:600px){.nfc-llavero{width:78px;left:14px;bottom:86px}}

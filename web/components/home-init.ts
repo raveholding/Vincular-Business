@@ -50,6 +50,9 @@ function show(k){cur=k;const s=B[k];[...bp.children].forEach((b,j)=>b.classList.
  const place=()=>{const br=ba.getBoundingClientRect();bbf.querySelectorAll('.mk').forEach(e=>e.remove());s.a.forEach(c=>{const el=bbf.querySelector(c[0]);if(!el)return;const r=el.getBoundingClientRect(),P=6;bbf.insertAdjacentHTML('beforeend',mk([(r.left-br.left-P)/br.width*100,(r.top-br.top-P)/br.height*100,(r.width+2*P)/br.width*100,(r.height+2*P)/br.height*100],0,c[1],c[2],'no'))})};
  requestAnimationFrame(place);if(!window.__baR){window.__baR=1;addEventListener('resize',()=>place())}}
 show(0);
+/* las marcas verdes (después) aparecen sólo cuando la cortina ya dejó ver esa parte, igual que las naranjas (antes) */
+const mkVis=()=>{const p=parseFloat(ba.style.getPropertyValue('--p')||getComputedStyle(ba).getPropertyValue('--p'))||45;baf.querySelectorAll('.mk').forEach(m=>{const l=parseFloat((m as HTMLElement).style.left);(m as HTMLElement).classList.toggle('vh',!(l>=p-.5))})};
+new MutationObserver(mkVis).observe(ba,{attributes:true,attributeFilter:["style"]});new MutationObserver(mkVis).observe(baf,{childList:true});mkVis();
 function setP(x){const r=ba.getBoundingClientRect();let p=(x-r.left)/r.width*100;p=Math.max(4,Math.min(96,p));ba.style.setProperty('--p',p)}
 let drag=false;ba.addEventListener('pointerdown',e=>{drag=true;ba.setPointerCapture(e.pointerId);setP(e.clientX)});ba.addEventListener('pointermove',e=>{if(drag)setP(e.clientX)});['pointerup','pointercancel'].forEach(t=>ba.addEventListener(t,()=>drag=false));
 let swept=false;mkObs(([e])=>{if(e.isIntersecting&&!swept&&!matchMedia('(prefers-reduced-motion:reduce)').matches){swept=true;let t=0;const f=()=>{t+=.02;ba.style.setProperty('--p',45+Math.sin(t*Math.PI*2)*12*(1-t));if(t<1)requestAnimationFrame(f);else ba.style.setProperty('--p',45)};f()}},{threshold:.5}).observe(ba);

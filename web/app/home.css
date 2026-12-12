@@ -425,9 +425,9 @@ main#main~.pie .micro{color:#a0a3ad}
 
 /* marcas: anillo sobre la función y rótulo al costado (no tapan el elemento) */
 .v3 .mk{position:absolute;z-index:4;pointer-events:none;border:2.5px solid #FF841A;border-radius:9px;box-shadow:0 0 0 4px rgba(255,132,26,.2);--c:#FF841A}
-.v3 .mk.ok{border-color:#1f9d62;box-shadow:0 0 0 4px rgba(31,157,98,.2);--c:#1f9d62}
+.v3 .mk.ok{transition:opacity .25s ease;border-color:#1f9d62;box-shadow:0 0 0 4px rgba(31,157,98,.2);--c:#1f9d62}
 .v3 .mk span{position:absolute;right:-3px;bottom:calc(100% + 9px);white-space:nowrap;background:var(--c);color:#1a0d00;font:700 .72rem/1 var(--mono);padding:7px 10px;border-radius:5px}
-.v3 .mk.ok span{color:#fff}
+.v3 .mk.ok span{color:#fff}.v3 .mk.vh{opacity:0}
 .v3 .mk.d span{bottom:auto;top:calc(100% + 9px)}
 .v3 .mk.ul span,.v3 .mk.u.l span{right:auto;left:-3px}
 .v3 .mk.no span,.v3 .mk.no.u span{right:auto;left:-3px}
