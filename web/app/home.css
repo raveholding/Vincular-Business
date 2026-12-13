@@ -3,7 +3,7 @@
 .v3{overflow-x:clip;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;scroll-behavior:smooth}
 .v3{overflow-x:clip;line-height:1.5}
 .v3 a{color:inherit}
-.v3 .w{max-width:1200px;margin:auto;padding:0 24px}
+.v3 .w{max-width:1560px;margin:auto;padding:0 clamp(20px,4vw,56px)}
 .v3 .v-btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:14px 26px;font-weight:700;text-decoration:none;font-size:1rem;border:1.5px solid transparent;transition:transform .2s,box-shadow .2s;cursor:pointer}
 .v3 .v-btn.p{background:var(--or);color:#1a0d00;box-shadow:0 10px 28px -10px rgba(255,132,26,.8)}
 .v3 .v-btn.p:hover{transform:translateY(-2px)}
