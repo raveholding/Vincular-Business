@@ -76,8 +76,8 @@ const TODAS_DEMOS: Demo[] = [
     repo: 'VB-Demo-ServicioTecnico', estado: 'lista', url: '/d/VB-Demo-ServicioTecnico/#acceso', acceso: 'Elegí un usuario para entrar', destacado: 'Nuevo: el cliente consulta el estado de su equipo con el número de orden' },
   { id: 'ong-cannabis', nombre: 'ONG de cannabis medicinal', modelo: 'Acompañás pacientes con REPROCANN, dispensás con trazabilidad y recibís donaciones',
     ejemplos: 'Asociaciones civiles, fundaciones y clubes de cannabis medicinal (Ley 27.350)',
-    puntos: ['Legajo único del paciente: ficha, REPROCANN con vencimientos e historia clínica', 'Dispensaciones con trazabilidad del lote, cultivo y stock', 'Donaciones voluntarias, caja, socios con tarjeta QR y personal'],
-    repo: 'VB-Demo-ONG', estado: 'lista', url: '/d/VB-Demo-ONG/', acceso: 'Abre el sitio · equipo: «Acceso del equipo», elegí un usuario', destacado: 'Nuevo: trazabilidad de cada dispensa y alertas de REPROCANN' },
+    puntos: ['Menú público con formulario de historia clínica y turnos', 'Legajo y carpeta de cada paciente en el Drive de la ONG', 'Dispensa con huella y trazabilidad de sala a paciente'],
+    repo: 'VB-Demo-ONG', estado: 'lista', url: '/d/VB-Demo-ONG/', acceso: 'Abre el menú público · equipo: «Acceso del equipo», entrá con la huella de un usuario', destacado: 'Nuevo: sistema completo con huella en cada paso' },
   { id: 'gimclub', nombre: 'Gimnasios, BOX, Academias', modelo: 'Socios o alumnos con cuota que entran y salen todos los días',
     ejemplos: 'Gimnasio, box y CrossFit, personal trainer, pilates y yoga, danza, artes marciales, club deportivo',
     puntos: ['App para cada socio: QR de ingreso, cuota y rutina con videos', 'Asistente de rutina y de alimentación con viandas del día', 'Cuotas, clases, academias con tutores e ingreso con llavero NFC'],
@@ -106,7 +106,7 @@ const TODAS_DEMOS: Demo[] = [
 ];
 // Capturas de las demos con la estética nueva (2026-12-06): web/public/demos/<id>.webp
 const CAPTURAS = new Set(["bazar", "camping", "carniceria", "centro-salud", "contable", "distribuidora", "estacionamiento", "gastronomia", "gimclub", "mayorista", "moda", "mostrador", "ong-cannabis", "opticas", "salud-estetica", "servicio-tecnico", "taller"]);
-export const DEMOS = TODAS_DEMOS.filter((d) => !d.oculta).map((d) => (CAPTURAS.has(d.id) ? { ...d, img: `/demos/${d.id}.webp` } : d));
+export const DEMOS = TODAS_DEMOS.filter((d) => !d.oculta).map((d) => (CAPTURAS.has(d.id) ? { ...d, img: `/demos/${d.id}.webp${d.id==='ong-cannabis'?'?v=2':''}` } : d));
 
 
 // ---------- Para vender más (portada) ----------
