@@ -470,3 +470,16 @@ main#main~.pie .micro{color:#a0a3ad}
 .v3 .pd-f img{width:100%;height:auto;display:block;-webkit-mask:linear-gradient(90deg,transparent 0,#000 14%,#000 92%,transparent),linear-gradient(transparent,#000 9%,#000 90%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 0,#000 14%,#000 92%,transparent),linear-gradient(transparent,#000 9%,#000 90%,transparent);mask-composite:intersect}
 @media(max-width:900px){.v3 .pd-g{grid-template-columns:1fr}.v3 .pd-f{order:-1}.v3 .pd-f img{max-width:520px;margin:0 auto;-webkit-mask:linear-gradient(transparent,#000 6%,#000 88%,transparent);mask:linear-gradient(transparent,#000 6%,#000 88%,transparent)}.v3 .pd-obj{justify-content:center}}
 @media(max-width:480px){.v3 .pd-obj{gap:18px}.v3 .pd-obj .card3d{width:190px}}
+
+/* ===== Llavero NFC colgado del botón «Hablemos» (barra de arriba, siempre visible) · 2026-12-15 ===== */
+.v3 .hb-w{position:relative;display:inline-flex}
+.v3 .hb-llavero{position:absolute;top:calc(100% - 10px);left:50%;width:76px;margin-left:-38px;line-height:0;z-index:31;
+ transform-origin:47% 2%;animation:hbPendulo 2.6s ease-in-out infinite alternate;
+ filter:drop-shadow(0 12px 12px rgba(20,14,8,.28)) drop-shadow(0 2px 3px rgba(20,14,8,.2))}
+.v3 .hb-llavero img{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:none;transition:scale .25s ease}
+.v3 .hb-llavero:hover,.v3 .hb-llavero:focus-visible{animation-play-state:paused}
+.v3 .hb-llavero:hover img,.v3 .hb-llavero:focus-visible img{scale:1.06}
+.v3 .hb-llavero:focus-visible{outline:3px solid #FF841A;outline-offset:4px;border-radius:12px}
+@keyframes hbPendulo{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}
+@media(prefers-reduced-motion:reduce){.v3 .hb-llavero{animation:none}}
+@media(max-width:700px){.v3 .hb-llavero{width:56px;margin-left:-28px;top:calc(100% - 8px)}@keyframes hbPendulo{from{transform:rotate(6deg)}to{transform:rotate(-6deg)}}}
