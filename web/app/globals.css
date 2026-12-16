@@ -586,7 +586,11 @@ html[data-tema=oscuro] .cinta-pista li{background:rgba(255,255,255,.08)}
 .wa-boton:hover{transform:translateY(-2px)}.wa-boton svg{width:28px;height:28px}
 @media(max-width:640px){.wa-boton{width:58px;padding:0;justify-content:center}.wa-boton span{display:none}}
 /* llavero NFC flotante: cuelga de la argolla sobre el botón de WhatsApp y se balancea como un péndulo */
-.nfc-llavero{position:fixed;left:24px;bottom:92px;z-index:69;display:block;width:96px;line-height:0;text-decoration:none;
+.nfc-llavero-caja{position:fixed;left:24px;bottom:92px;z-index:69;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
+.nfc-llavero-caja.ver{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease,visibility 0s}
+.nfc-llavero-x{position:absolute;right:-14px;top:-6px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:#fff;color:#111;font:700 18px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.2);z-index:2}
+.nfc-llavero-x:hover{background:#111;color:#fff}.nfc-llavero-x:focus-visible{outline:3px solid #FF841A;outline-offset:2px}
+.nfc-llavero{position:relative;display:block;width:96px;line-height:0;text-decoration:none;
  transform-origin:47% 1.5%;animation:nfcPendulo 2.4s ease-in-out infinite alternate;
  filter:drop-shadow(0 12px 14px rgba(20,14,8,.26)) drop-shadow(0 2px 3px rgba(20,14,8,.18))}
 .nfc-llavero img{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:none;
@@ -599,4 +603,5 @@ html[data-tema=oscuro] .cinta-pista li{background:rgba(255,255,255,.08)}
 /* cada tanto un empujón extra que se amortigua, como si lo moviera el aire */
 @keyframes nfcEmpujon{0%,55%,100%{transform:rotate(0)}62%{transform:rotate(7deg)}70%{transform:rotate(-5deg)}78%{transform:rotate(3deg)}86%{transform:rotate(-1.5deg)}93%{transform:rotate(.5deg)}}
 @media(prefers-reduced-motion:reduce){.nfc-llavero{animation-duration:3.2s}.nfc-llavero img{animation:none}}
-@media(max-width:600px){.nfc-llavero{width:78px;left:14px;bottom:86px}}
+@keyframes nfcPenduloS{from{transform:rotate(7deg)}to{transform:rotate(-7deg)}}
+@media(max-width:600px){.nfc-llavero-caja{left:14px;bottom:86px}.nfc-llavero{width:64px;animation-name:nfcPenduloS;animation-duration:3s}.nfc-llavero img{animation:none}.nfc-llavero-x{width:26px;height:26px;right:-12px;font-size:16px}}

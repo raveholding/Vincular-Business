@@ -447,3 +447,26 @@ main#main~.pie .micro{color:#a0a3ad}
 .v3 .dce{color:var(--mut);font-size:.88rem;padding:0 4px;line-height:1.35}
 .v3 .dc .dgo{margin-top:auto;padding:8px 4px 0;font-style:normal;font-weight:700;color:var(--ord);font-size:.92rem}
 @media(max-width:560px){.v3 .dgrid{grid-template-columns:1fr 1fr;gap:12px}.v3 .dc{padding:8px 8px 12px}.v3 .dc b{font-size:.92rem}.v3 .dce{font-size:.78rem}}
+
+/* ===== Portero digital (sección NFC) · 2026-12-15 ===== */
+.v3 .nfc.pd{padding:90px 0}
+.v3 .pd-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:40px;align-items:center}
+.v3 .pd-eyb{display:inline-block;border:1px solid #c45a12;background:rgba(255,106,0,.1);border-radius:999px;padding:.45em 1em;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;font-weight:700}
+.v3 .nfc.pd h2{font-size:clamp(2.1rem,4.2vw,3.6rem);line-height:1.08;margin-top:18px}
+.v3 .nfc.pd h2 em{display:block}
+.v3 .pd-ul{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:16px}
+.v3 .pd-ul li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center}
+.v3 .pd-ul svg{width:32px;height:32px;fill:none;stroke:#FF841A;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.v3 .pd-ul b{display:block;color:#fff;font-size:1.05rem}.v3 .pd-ul span{display:block;color:#a9acb6;font-size:.95rem}
+.v3 .pd-obj{display:flex;align-items:flex-end;gap:40px;margin-top:40px;perspective:1300px}
+.v3 .pd-obj figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.v3 .pd-obj figcaption{color:#c9ccd6;font-size:.95rem}
+.v3 .pd-obj .card3d{width:250px;border-radius:16px;padding:16px;transform:rotateX(18deg) rotateY(-24deg) rotateZ(7deg)}
+.v3 .pd-obj .card3d .cb{font-size:1rem}.v3 .pd-obj .card3d .cs{left:16px;bottom:15px;font-size:.6rem}.v3 .pd-obj .card3d svg{right:12px;top:13px;width:42px}
+.v3 .pd-obj .kc{position:relative;right:auto;top:auto}
+.v3 .pd-obj .kc .ring{width:40px;height:40px;border-width:5px;margin-bottom:-16px}.v3 .pd-obj .kc .ch{width:8px;height:22px;margin-bottom:-6px}
+.v3 .pd-obj .kc .fob{width:84px;height:104px}.v3 .pd-obj .kc .fob svg{width:36px}.v3 .pd-obj .kc .fob small{bottom:14px;font-size:.5rem}
+.v3 .pd-f{position:relative;align-self:stretch;display:flex;align-items:center}
+.v3 .pd-f img{width:100%;height:auto;display:block;-webkit-mask:linear-gradient(90deg,transparent 0,#000 14%,#000 92%,transparent),linear-gradient(transparent,#000 9%,#000 90%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 0,#000 14%,#000 92%,transparent),linear-gradient(transparent,#000 9%,#000 90%,transparent);mask-composite:intersect}
+@media(max-width:900px){.v3 .pd-g{grid-template-columns:1fr}.v3 .pd-f{order:-1}.v3 .pd-f img{max-width:520px;margin:0 auto;-webkit-mask:linear-gradient(transparent,#000 6%,#000 88%,transparent);mask:linear-gradient(transparent,#000 6%,#000 88%,transparent)}.v3 .pd-obj{justify-content:center}}
+@media(max-width:480px){.v3 .pd-obj{gap:18px}.v3 .pd-obj .card3d{width:190px}}
