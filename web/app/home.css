@@ -482,4 +482,4 @@ main#main~.pie .micro{color:#a0a3ad}
 .v3 .hb-llavero:focus-visible{outline:3px solid #FF841A;outline-offset:4px;border-radius:12px}
 @keyframes hbPendulo{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}
 @media(prefers-reduced-motion:reduce){.v3 .hb-llavero{animation:none}}
-@media(max-width:700px){.v3 .hb-llavero{width:56px;margin-left:-28px;top:calc(100% - 8px)}@keyframes hbPendulo{from{transform:rotate(6deg)}to{transform:rotate(-6deg)}}}
+@media(max-width:700px){.v3 .hb-llavero{width:32px;margin-left:-16px;top:calc(100% - 10px)}@keyframes hbPendulo{from{transform:rotate(6deg)}to{transform:rotate(-6deg)}}}
