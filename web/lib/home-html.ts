@@ -7,6 +7,7 @@ const PRINCIPALES = new Set(['gimclub', 'mostrador', 'carniceria', 'mayorista', 
 const SIN_FOTO = new Set<string>();
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const masDemos = () =>
+  !DEMOS.some((d) => !PRINCIPALES.has(d.id)) ? '' :
   '<div class="mas"><h3>Y más demos para tu rubro</h3><p class="v-lead">Tocá la tuya, entrá y probala con datos de ejemplo.</p><div class="dgrid">' +
   DEMOS.filter((d) => !PRINCIPALES.has(d.id))
     .map((d) => {
